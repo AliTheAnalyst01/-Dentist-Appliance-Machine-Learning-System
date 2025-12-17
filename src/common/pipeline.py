@@ -281,7 +281,7 @@ class pipeline(FlowMutator):  # noqa: N801
 
 
 @pipeline
-@project(name=config_expr("project.project"))
+@project(name="dental_appliance")
 class Pipeline(FlowSpec):
     """Foundation flow for pipelines that require access to the dataset and backend.
 

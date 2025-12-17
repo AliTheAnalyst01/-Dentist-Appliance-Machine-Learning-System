@@ -14,6 +14,13 @@ import pydantic
 from mlflow.models import set_model
 from mlflow.pyfunc.model import PythonModelContext
 
+from src.common.encoding import (
+    OffsetTargetEncoder,
+    EmbrasureTargetEncoder,
+    ThicknessTargetEncoder,
+    UndercutRuleBased,
+)
+
 
 class Input(pydantic.BaseModel):
     """Prediction input that will be received from the client.
@@ -63,17 +70,19 @@ class Model(mlflow.pyfunc.PythonModel):
         self.backend = None
 
     def load_context(self, context: PythonModelContext | None) -> None:
-        """Load and prepare the model context to make predictions.
-
-        This function is called only once as soon as the model is constructed. It loads
-        the transformers and the trained model specified as artifacts.
-        """
+        """Load and prepare the model context to make predictions."""
         self._configure_logging()
         self._initialize_backend()
         self._load_artifacts(context)
-
+        
+        # Initialize encoders (they should be saved as artifacts during training)
+        self.embrasure_encoder = EmbrasureTargetEncoder()
+        self.thickness_encoder = ThicknessTargetEncoder()
+        
+        # TODO: Load encoder states from artifacts if saved during training
+        # For now, they'll be initialized fresh (may need to save/load during training)
+        
         self.logger.info("Model is ready to receive requests")
-
     def predict(
         self,
         context,  # noqa: ARG002
@@ -139,33 +148,55 @@ class Model(mlflow.pyfunc.PythonModel):
     
     def process_output(self, output: np.ndarray) -> list[dict[str, Any]]:
         """Process the prediction received from the model.
-
-        This method is responsible for transforming the prediction received from the
-        model into a readable format that will be returned to the client.
-
-        For multi-output regression, the model returns predictions for all target
-        variables (offset, undercut, thickness, embrasure) simultaneously.
+        
+        Now handles:
+        - Offset: categorical prediction (7 categories) using target encoding
+        - Undercut: rule-based from offset
+        - Embrasure: target encoded (4 classes)
+        - Thickness: target encoded (2 classes: 1.0, 1.1)
         """
         self.logger.info("Processing prediction received from the model...")
 
         result = []
         if output is not None:
-            # For multi-output regression, output shape is (n_samples, n_targets)
-            # Assuming order: [offset, undercut, thickness, embrasure]
+            # Output shape: (n_samples, 3)
+            # [offset (1), embrasure (1), thickness (1)]
+            
             n_samples = output.shape[0]
             
-            # If output is 1D, reshape to 2D (single sample, multiple outputs)
+            # If output is 1D, reshape to 2D
             if output.ndim == 1:
                 output = output.reshape(1, -1)
             
-            # Extract predictions for each target variable
-            # Adjust indices based on your model's output order
+            offset_categories = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07]
+            
             for i in range(n_samples):
+                # Extract predictions
+                offset_pred = float(output[i, 0])
+                embrasure_pred_encoded = float(output[i, 1])
+                thickness_pred_encoded = float(output[i, 2])
+                
+                # Round offset to nearest category
+                offset_pred_rounded = min(offset_categories, key=lambda x: abs(x - offset_pred))
+                
+                # Decode embrasure (target encoded back to class)
+                embrasure_pred = self.embrasure_encoder.label_encoder.inverse_transform(
+                    [(embrasure_pred_encoded + 0.5).astype(int).clip(0, 3)[0]]
+                )[0]
+                
+                # Decode thickness (target encoded back to class)
+                thickness_pred = self.thickness_encoder.label_encoder.inverse_transform(
+                    [(thickness_pred_encoded + 0.5).astype(int).clip(0, 1)[0]]
+                )[0]
+                
+                # Calculate undercut using rule-based approach
+                undercut_pred = UndercutRuleBased.predict(offset_pred_rounded)
+                
                 prediction_dict = {
-                    "offset": float(output[i, 0]) if output.shape[1] > 0 else None,
-                    "undercut": float(output[i, 1]) if output.shape[1] > 1 else None,
-                    "thickness": float(output[i, 2]) if output.shape[1] > 2 else None,
-                    "embrasure": float(output[i, 3]) if output.shape[1] > 3 else None,
+                    "offset": offset_pred_rounded,
+                    "undercut": float(undercut_pred),
+                    "thickness": float(thickness_pred),
+                    "embrasure": int(embrasure_pred),
                 }
                 result.append(prediction_dict)
 

@@ -1,9 +1,9 @@
-project: dental_appliance  # Changed from "Dental_Appliance" to lowercase
+project: dental_appliance
 
 logging: logging.conf
 mlflow_tracking_uri: http://127.0.0.1:5000/
 
 backend:
-  module: src.inference.backend.Local  # Also fix the backend module path
+  module: src.inference.backend.Local
   database: data/appliance.db
   target: http://127.0.0.1:8080/invocations

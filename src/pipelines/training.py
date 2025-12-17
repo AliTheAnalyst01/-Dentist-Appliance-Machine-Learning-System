@@ -2,12 +2,20 @@ import os
 import sys
 import time
 from pathlib import Path
+import pandas as pd
+import numpy as np
 
 # Add project root to Python path for Metaflow tasks
 project_root = Path(__file__).parent.parent.parent
 if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
 
+from src.common.encoding import (
+    OffsetTargetEncoder,
+    EmbrasureTargetEncoder,
+    ThicknessTargetEncoder,
+    UndercutRuleBased,
+)
 from metaflow import (
     Parameter,
     card,
@@ -142,15 +150,25 @@ def build_model(model_type: str, input_shape: int, n_outputs: int = 4, **kwargs)
 
 
 def calculate_regression_metrics(y_true, y_pred):
-    """Calculate regression metrics for multi-output targets.
+    """Calculate regression metrics for multi-output model.
+    
+    Args:
+        y_true: True values (n_samples, n_outputs)
+        y_pred: Predicted values (n_samples, n_outputs)
     
     Returns:
-        Dictionary with metrics for each target and overall metrics
+        Dictionary of metrics
     """
     from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
     import numpy as np
     
-    target_names = ["offset", "undercut", "thickness", "embrasure"]
+    # Target names match the order in y_train: [offset, embrasure, thickness]
+    # Note: undercut is rule-based, not trained
+    target_names = ["offset", "embrasure", "thickness"]
+    
+    # Ensure we only iterate over the actual number of outputs
+    n_outputs = y_true.shape[1] if y_true.ndim > 1 else 1
+    target_names = target_names[:n_outputs]
     
     metrics = {}
     
@@ -390,13 +408,32 @@ class Training(Pipeline):
     @step
     def transform_fold(self):
         """Transform the data for cross-validation fold."""
+        import pandas as pd
+        import numpy as np
+        
         self.fold, (self.train_indices, self.test_indices) = self.input
         self.logger.info("Transforming fold %d...", self.fold)
 
         train_data = self.data.iloc[self.train_indices]
         test_data = self.data.iloc[self.test_indices]
 
-        # Prepare features (exclude targets and metadata)
+        # IMPORTANT: Ensure each subject has exactly 4 rows
+        subject_counts = train_data.groupby('subject_id').size()
+        subjects_with_4 = subject_counts[subject_counts == 4].index
+        train_data = train_data[train_data['subject_id'].isin(subjects_with_4)].copy()
+        
+        subject_counts_test = test_data.groupby('subject_id').size()
+        subjects_with_4_test = subject_counts_test[subject_counts_test == 4].index
+        test_data = test_data[test_data['subject_id'].isin(subjects_with_4_test)].copy()
+        
+        self.logger.info(f"Train: {len(train_data)} rows, {train_data['subject_id'].nunique()} subjects (4 rows each)")
+        self.logger.info(f"Test: {len(test_data)} rows, {test_data['subject_id'].nunique()} subjects (4 rows each)")
+        # After filtering for 4 rows per subject, drop rows with missing target values
+        train_data = train_data.dropna(subset=['offset', 'embrasure', 'thickness']).copy()
+        test_data = test_data.dropna(subset=['offset', 'embrasure', 'thickness']).copy()
+
+        self.logger.info(f"After dropping missing targets - Train: {len(train_data)} rows, Test: {len(test_data)} rows")
+        # Prepare features
         feature_cols = [
             "global_height_mm",
             "lingual_height_mm",
@@ -407,27 +444,83 @@ class Training(Pipeline):
             "buccal_undercut_mm",
         ]
         
-        target_cols = ["offset", "undercut", "thickness", "embrasure"]
-
         # Build and fit transformer
         self.features_transformer = build_features_transformer()
         
         X_train = train_data[feature_cols]
         X_test = test_data[feature_cols]
         
-        self.x_train = self.features_transformer.fit_transform(X_train)
-        self.x_test = self.features_transformer.transform(X_test)
+        # Transform features
+        X_train_transformed = self.features_transformer.fit_transform(X_train)
+        X_test_transformed = self.features_transformer.transform(X_test)
+        
+        # Convert back to DataFrame for target encoding
+        X_train_df = pd.DataFrame(
+            X_train_transformed,
+            columns=feature_cols,
+            index=X_train.index
+        )
+        X_test_df = pd.DataFrame(
+            X_test_transformed,
+            columns=feature_cols,
+            index=X_test.index
+        )
+        
+        # Initialize encoders
+        self.offset_encoder = OffsetTargetEncoder()
+        self.embrasure_encoder = EmbrasureTargetEncoder()
+        self.thickness_encoder = ThicknessTargetEncoder()
+        
+        # 1. Offset: Target encoding using averaged feature
+        X_train_encoded, y_train_offset = self.offset_encoder.fit_transform(
+            X_train_df, train_data["offset"]
+        )
+        X_test_encoded = self.offset_encoder.transform(X_test_df)
+        
+        # 2. Embrasure: Target encoding (4 classes) - uses height/contour features
+        X_train_encoded, y_train_embrasure = self.embrasure_encoder.fit_transform(
+            X_train_encoded, train_data["embrasure"]
+        )
+        X_test_encoded = self.embrasure_encoder.transform(X_test_encoded)
+        
+        # 3. Thickness: Target encoding (2 classes) - uses undercut features
+        X_train_encoded, y_train_thickness = self.thickness_encoder.fit_transform(
+            X_train_encoded, train_data["thickness"]
+        )
+        X_test_encoded = self.thickness_encoder.transform(X_test_encoded)
+        
+        # Final features with all target encodings
+        self.x_train = X_train_encoded.values
+        self.x_test = X_test_encoded.values
+        
+        # Prepare targets: [offset (1), embrasure (1), thickness (1)] = 3 outputs
+        # Note: undercut is NOT trained, it's rule-based from offset
+        self.y_train = np.column_stack([
+            y_train_offset.values.reshape(-1, 1),  # offset (1 column)
+            y_train_embrasure.reshape(-1, 1),  # embrasure (1 column - target encoded)
+            y_train_thickness.reshape(-1, 1),  # thickness (1 column - target encoded)
+        ])
+        
+        # For test, we need to encode targets too
+        y_test_embrasure = self.embrasure_encoder.label_encoder.transform(test_data["embrasure"])
+        y_test_thickness = self.thickness_encoder.label_encoder.transform(test_data["thickness"])
+        
+        self.y_test = np.column_stack([
+            y_test_embrasure.reshape(-1, 1),
+            y_test_thickness.reshape(-1, 1),
+        ])
+        
+        # Store original values for evaluation
+        self.y_train_offset_original = train_data["offset"].values
+        self.y_test_offset_original = test_data["offset"].values
+        self.y_test_undercut_original = test_data["undercut"].values
+        self.y_test_embrasure_original = test_data["embrasure"].values
+        self.y_test_thickness_original = test_data["thickness"].values
 
-        # Prepare targets
-        self.y_train = train_data[target_cols].values
-        self.y_test = test_data[target_cols].values
-
-        self.next(self.train_fold)
-    
+        self.next(self.train_fold)    
     @environment(vars=environment_variables)
     @card
     @step
-    
     def train_fold(self):
         """Train a model for cross-validation fold."""
         import mlflow
@@ -444,12 +537,14 @@ class Training(Pipeline):
             self.mlflow_fold_run_id = run.info.run_id
             mlflow.autolog(log_models=False)
 
-            # Build model
+            # Build model - now 7 outputs: offset (1) + embrasure (4) + thickness (2)
+            n_outputs = 3  # Changed from 4
+            
             if self.model_type == "neural_network":
                 self.model = build_model(
                     self.model_type,
                     self.x_train.shape[1],
-                    n_outputs=4,
+                    n_outputs=n_outputs,
                     learning_rate=self.learning_rate,
                 )
                 
@@ -465,16 +560,19 @@ class Training(Pipeline):
                 self.train_loss = history.history["loss"][-1]
                 self.train_mae = history.history["mae"][-1]
             else:
-                # Tree-based models
-                self.model = build_model(
+                # Tree-based models - need multi-output wrapper
+                from sklearn.multioutput import MultiOutputRegressor
+                
+                base_model = build_model(
                     self.model_type,
                     self.x_train.shape[1],
-                    n_outputs=4,
+                    n_outputs=1,  # Base model for single output
                     n_estimators=self.n_estimators,
                     max_depth=self.max_depth,
                     learning_rate=self.learning_rate,
                 )
                 
+                self.model = MultiOutputRegressor(base_model)
                 self.model.fit(self.x_train, self.y_train)
                 
                 # Calculate training metrics
@@ -491,23 +589,86 @@ class Training(Pipeline):
         )
 
         self.next(self.evaluate_fold)
+    
     @environment(vars=environment_variables)
     @card
     @step
-    
     def evaluate_fold(self):
         """Evaluate model for cross-validation fold."""
         import mlflow
         import numpy as np
+        from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 
         self.logger.info("Evaluating fold %d...", self.fold)
 
         # Make predictions
-        y_pred = self.model.predict(self.x_test)
+        y_pred_encoded = self.model.predict(self.x_test)
         
-        # Calculate metrics
-        metrics = calculate_regression_metrics(self.y_test, y_pred)
+        # Decode predictions
+        # y_pred_encoded shape: (n_samples, 3)
+        # [offset (1), embrasure (1), thickness (1)]
         
+        offset_pred = y_pred_encoded[:, 0]  # First column is offset
+        embrasure_pred_encoded = y_pred_encoded[:, 1]  # Second column is embrasure (target encoded)
+        thickness_pred_encoded = y_pred_encoded[:, 2]  # Third column is thickness (target encoded)
+        
+        # Round offset to nearest category
+        offset_categories = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07]
+        offset_pred_rounded = np.array([
+            min(offset_categories, key=lambda x: abs(x - o)) for o in offset_pred
+        ])
+        
+        # Decode embrasure (target encoded back to class)
+        embrasure_pred = self.embrasure_encoder.label_encoder.inverse_transform(
+            (embrasure_pred_encoded + 0.5).astype(int).clip(0, 3)
+        )
+        
+        # Decode thickness (target encoded back to class)
+        thickness_pred = self.thickness_encoder.label_encoder.inverse_transform(
+            (thickness_pred_encoded + 0.5).astype(int).clip(0, 1)
+        )
+        
+        # Calculate undercut using rule-based approach
+        undercut_pred = UndercutRuleBased.predict(offset_pred_rounded)
+        
+        # Get true values
+        offset_true = self.y_test_offset_original
+        undercut_true = self.y_test_undercut_original
+        embrasure_true = self.y_test_embrasure_original
+        thickness_true = self.y_test_thickness_original
+        
+        # Calculate metrics for each target
+        metrics = {}
+        for name, y_true, y_pred in [
+            ("offset", offset_true, offset_pred_rounded),
+            ("undercut", undercut_true, undercut_pred),
+            ("embrasure", embrasure_true, embrasure_pred),
+            ("thickness", thickness_true, thickness_pred),
+        ]:
+            metrics[f"{name}_rmse"] = np.sqrt(mean_squared_error(y_true, y_pred))
+            metrics[f"{name}_mae"] = mean_absolute_error(y_true, y_pred)
+            metrics[f"{name}_r2"] = r2_score(y_true, y_pred)
+        
+        # Overall metrics
+        metrics["overall_rmse"] = np.mean([
+            metrics["offset_rmse"],
+            metrics["undercut_rmse"],
+            metrics["embrasure_rmse"],
+            metrics["thickness_rmse"],
+        ])
+        metrics["overall_mae"] = np.mean([
+            metrics["offset_mae"],
+            metrics["undercut_mae"],
+            metrics["embrasure_mae"],
+            metrics["thickness_mae"],
+        ])
+        metrics["overall_r2"] = np.mean([
+            metrics["offset_r2"],
+            metrics["undercut_r2"],
+            metrics["embrasure_r2"],
+            metrics["thickness_r2"],
+        ])
+
         self.test_rmse = metrics["overall_rmse"]
         self.test_mae = metrics["overall_mae"]
         self.test_r2 = metrics["overall_r2"]
@@ -520,11 +681,9 @@ class Training(Pipeline):
             self.test_r2,
         )
 
-        # Log all metrics
         mlflow.log_metrics(metrics, run_id=self.mlflow_fold_run_id)
 
         self.next(self.average_scores)
-
     @card
     @step
     
