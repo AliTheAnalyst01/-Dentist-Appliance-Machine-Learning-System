@@ -1,0 +1,74 @@
+digest: f81a167a
+name: dataset
+profile: '{"num_rows": 264, "num_elements": 20856}'
+schema: '{"mlflow_colspec": [{"type": "double", "name": "Global Height", "required":
+  true}, {"type": "double", "name": "Lingual Height", "required": true}, {"type":
+  "double", "name": "Lingual Contour", "required": true}, {"type": "double", "name":
+  "Lingual Undercut", "required": true}, {"type": "double", "name": "Buccal Height",
+  "required": true}, {"type": "double", "name": "Buccal Contour", "required": true},
+  {"type": "double", "name": "Buccal Undercut", "required": true}, {"type": "double",
+  "name": "tooth_number", "required": true}, {"type": "double", "name": "tooth_position_ordinal",
+  "required": true}, {"type": "long", "name": "is_molar", "required": true}, {"type":
+  "long", "name": "is_bicuspid", "required": true}, {"type": "long", "name": "is_1st",
+  "required": true}, {"type": "long", "name": "is_2nd", "required": true}, {"type":
+  "double", "name": "Global Height_quadrant_median", "required": true}, {"type": "double",
+  "name": "Global Height_quadrant_min", "required": true}, {"type": "double", "name":
+  "Global Height_quadrant_max", "required": true}, {"type": "double", "name": "Global
+  Height_quadrant_std", "required": true}, {"type": "double", "name": "Lingual Height_quadrant_median",
+  "required": true}, {"type": "double", "name": "Lingual Height_quadrant_min", "required":
+  true}, {"type": "double", "name": "Lingual Height_quadrant_max", "required": true},
+  {"type": "double", "name": "Lingual Height_quadrant_std", "required": true}, {"type":
+  "double", "name": "Buccal Height_quadrant_median", "required": true}, {"type": "double",
+  "name": "Buccal Height_quadrant_min", "required": true}, {"type": "double", "name":
+  "Buccal Height_quadrant_max", "required": true}, {"type": "double", "name": "Buccal
+  Height_quadrant_std", "required": true}, {"type": "double", "name": "Lingual Contour_quadrant_median",
+  "required": true}, {"type": "double", "name": "Lingual Contour_quadrant_min", "required":
+  true}, {"type": "double", "name": "Lingual Contour_quadrant_max", "required": true},
+  {"type": "double", "name": "Lingual Contour_quadrant_std", "required": true}, {"type":
+  "double", "name": "Buccal Contour_quadrant_median", "required": true}, {"type":
+  "double", "name": "Buccal Contour_quadrant_min", "required": true}, {"type": "double",
+  "name": "Buccal Contour_quadrant_max", "required": true}, {"type": "double", "name":
+  "Buccal Contour_quadrant_std", "required": true}, {"type": "double", "name": "Lingual
+  Undercut_quadrant_median", "required": true}, {"type": "double", "name": "Lingual
+  Undercut_quadrant_min", "required": true}, {"type": "double", "name": "Lingual Undercut_quadrant_max",
+  "required": true}, {"type": "double", "name": "Lingual Undercut_quadrant_std", "required":
+  true}, {"type": "double", "name": "Buccal Undercut_quadrant_median", "required":
+  true}, {"type": "double", "name": "Buccal Undercut_quadrant_min", "required": true},
+  {"type": "double", "name": "Buccal Undercut_quadrant_max", "required": true}, {"type":
+  "double", "name": "Buccal Undercut_quadrant_std", "required": true}, {"type": "double",
+  "name": "Buccal Height_quadrant_mean", "required": true}, {"type": "double", "name":
+  "Lingual Height_quadrant_mean", "required": true}, {"type": "double", "name": "Lingual
+  Contour_quadrant_mean", "required": true}, {"type": "double", "name": "Buccal Contour_quadrant_mean",
+  "required": true}, {"type": "double", "name": "Lingual Undercut_quadrant_mean",
+  "required": true}, {"type": "double", "name": "Buccal Undercut_quadrant_mean", "required":
+  true}, {"type": "double", "name": "lingual_contour_gradient", "required": true},
+  {"type": "double", "name": "buccal_contour_gradient", "required": true}, {"type":
+  "double", "name": "quadrant_height_cv", "required": true}, {"type": "double", "name":
+  "quadrant_height_range", "required": true}, {"type": "double", "name": "tooth_spacing_proxy",
+  "required": true}, {"type": "double", "name": "quadrant_avg_spacing", "required":
+  true}, {"type": "double", "name": "lingual_to_buccal_contour_ratio", "required":
+  true}, {"type": "double", "name": "contour_asymmetry", "required": true}, {"type":
+  "double", "name": "contour_balance", "required": true}, {"type": "double", "name":
+  "lingual_contour_to_height", "required": true}, {"type": "double", "name": "buccal_contour_to_height",
+  "required": true}, {"type": "double", "name": "global_contour_avg", "required":
+  true}, {"type": "double", "name": "contour_to_global_height", "required": true},
+  {"type": "long", "name": "is_molar_tooth", "required": true}, {"type": "long", "name":
+  "is_premolar_tooth", "required": true}, {"type": "double", "name": "molar_avg_height",
+  "required": true}, {"type": "double", "name": "molar_avg_undercut", "required":
+  true}, {"type": "double", "name": "premolar_avg_height", "required": true}, {"type":
+  "double", "name": "premolar_avg_undercut", "required": true}, {"type": "double",
+  "name": "molar_premolar_height_ratio", "required": true}, {"type": "double", "name":
+  "molar_premolar_height_diff", "required": true}, {"type": "double", "name": "tooth_position_in_quadrant",
+  "required": true}, {"type": "long", "name": "is_first_tooth_in_quadrant", "required":
+  true}, {"type": "long", "name": "is_last_tooth_in_quadrant", "required": true},
+  {"type": "double", "name": "Global Height_quadrant_zscore", "required": true}, {"type":
+  "double", "name": "Global Height_quadrant_percentile", "required": true}, {"type":
+  "double", "name": "Lingual Height_quadrant_zscore", "required": true}, {"type":
+  "double", "name": "Lingual Height_quadrant_percentile", "required": true}, {"type":
+  "double", "name": "Buccal Height_quadrant_zscore", "required": true}, {"type": "double",
+  "name": "Buccal Height_quadrant_percentile", "required": true}, {"type": "double",
+  "name": "height_quadrant_mean_interaction", "required": true}, {"type": "double",
+  "name": "height_quadrant_std_interaction", "required": true}]}'
+source: '{"tags": {"mlflow.user": "faizan", "mlflow.source.name": "src/pipelines/training.py",
+  "mlflow.source.type": "LOCAL", "mlflow.source.git.commit": "255ad8862f8aa1071e2d63bd4deab714955daf4a"}}'
+source_type: code

@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/0/0f0c466bfcd942ee9044c9bba6d5a72f/artifacts
+end_time: 1765990656913
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 0f0c466bfcd942ee9044c9bba6d5a72f
+run_name: cross-validation-fold-2
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765990498562
+status: 4
+tags: []
+user_id: faizan

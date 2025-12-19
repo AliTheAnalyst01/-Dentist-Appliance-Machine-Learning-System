@@ -1,0 +1,9 @@
+digest: 962b7d53
+name: dataset
+profile: '{"features_shape": [1161, 7], "features_size": 8127, "features_nbytes":
+  32508}'
+schema: '{"mlflow_tensorspec": {"features": "[{\"type\": \"tensor\", \"tensor-spec\":
+  {\"dtype\": \"float32\", \"shape\": [-1, 7]}}]", "targets": null}}'
+source: '{"tags": {"mlflow.user": "faizan", "mlflow.source.name": "src/pipelines/training.py",
+  "mlflow.source.type": "LOCAL", "mlflow.source.git.commit": "b6ea85d6379a58746c6d55f6b54d2cb4a54ca4a6"}}'
+source_type: code

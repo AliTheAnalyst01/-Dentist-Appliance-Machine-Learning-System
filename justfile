@@ -32,6 +32,11 @@ test:
 @mlflow:
     uv run -- mlflow server --host 127.0.0.1 --port 5000
 
+# Run Metaflow UI server
+[group('setup')]
+@metaflow-ui:
+    uv run -- python -m metaflow.ui.app
+
 # Set up required environment variables
 [group('setup')]
 @env:

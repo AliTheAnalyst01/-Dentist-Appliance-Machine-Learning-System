@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/0/acc463fb1ded4994a14fed4d925cc3ce/artifacts
+end_time: 1765990927073
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: acc463fb1ded4994a14fed4d925cc3ce
+run_name: '1765990729568258'
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765990731501
+status: 3
+tags: []
+user_id: faizan
