@@ -1,0 +1,404 @@
+Metaflow 2.18.0 executing Training for user:faizan
+Project: dental_appliance, Branch: user.faizan
+Validating your flow...
+    The graph looks good!
+Running pylint...
+    Pylint is happy!
+2025-12-27 21:34:17.313 Workflow starting (run-id 1766853257312504):
+2025-12-27 21:34:17.320 [1766853257312504/start/1 (pid 160791)] Task is starting.
+2025-12-27 21:34:18.520 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,519 [INFO] MLflow tracking server: http://127.0.0.1:5000/
+2025-12-27 21:34:18.520 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,520 [INFO] Model type: adaboost
+2025-12-27 21:34:18.520 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,520 [INFO] Quadrant: MXL
+2025-12-27 21:34:18.520 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,520 [INFO] Running flow in development mode.
+2025-12-27 21:34:18.523 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,523 [INFO] Loaded dataset: 1452 rows, 15 columns
+2025-12-27 21:34:18.524 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,524 [INFO] Removed index column 'Unnamed: 0'
+2025-12-27 21:34:18.524 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,524 [INFO] ✅ No missing values found - dataset is complete
+2025-12-27 21:34:18.526 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,526 [INFO] Filtered data for quadrant MXL: 372 rows (from 1452 total)
+2025-12-27 21:34:18.526 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,526 [INFO] Dataset prepared: 372 samples
+2025-12-27 21:34:18.527 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,527 [INFO] Quadrant distribution: {'MXL': 372}
+2025-12-27 21:34:18.527 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,527 [INFO] Unique subjects: 96
+2025-12-27 21:34:18.764 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,764 [INFO] ✅ Created new MLflow experiment: Dental_Appliance_adaboost_MXL (ID: 125064348217338107)
+2025-12-27 21:34:18.764 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,764 [INFO] ℹ️  MLflow autologging disabled (using manual safe_log_metrics). Set MLFLOW_AUTOLOG_ENABLED=1 to enable autologging.
+2025-12-27 21:34:18.839 [1766853257312504/start/1 (pid 160791)] 2025-12-27 21:34:18,838 [INFO] ✅ MLflow run started: 2c24f8ad72da42818f1ccfa5a1ecf56d
+2025-12-27 21:34:20.913 [1766853257312504/start/1 (pid 160791)] 🏃 View run 1766853257312504 at: http://127.0.0.1:5000/#/experiments/0/runs/2c24f8ad72da42818f1ccfa5a1ecf56d
+2025-12-27 21:34:21.152 [1766853257312504/start/1 (pid 160791)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:21.153 [1766853257312504/start/1 (pid 160791)] Task finished successfully.
+2025-12-27 21:34:21.155 [1766853257312504/cross_validation/2 (pid 161014)] Task is starting.
+2025-12-27 21:34:21.156 [1766853257312504/transform/3 (pid 161015)] Task is starting.
+2025-12-27 21:34:22.387 [1766853257312504/cross_validation/2 (pid 161014)] 2025-12-27 21:34:22,387 [INFO] Filtered to subjects with exactly 4 rows (single quadrant mode)
+2025-12-27 21:34:22.388 [1766853257312504/cross_validation/2 (pid 161014)] 2025-12-27 21:34:22,387 [INFO] 5-fold CV on 87 subjects
+2025-12-27 21:34:22.388 [1766853257312504/cross_validation/2 (pid 161014)] 2025-12-27 21:34:22,388 [INFO] Fold 0 - train subjects: 65, test subjects: 22, train rows: 260, test rows: 88
+2025-12-27 21:34:22.388 [1766853257312504/cross_validation/2 (pid 161014)] 2025-12-27 21:34:22,388 [INFO] Fold 1 - train subjects: 65, test subjects: 22, train rows: 260, test rows: 88
+2025-12-27 21:34:22.388 [1766853257312504/cross_validation/2 (pid 161014)] 2025-12-27 21:34:22,388 [INFO] Fold 2 - train subjects: 65, test subjects: 22, train rows: 260, test rows: 88
+2025-12-27 21:34:22.389 [1766853257312504/cross_validation/2 (pid 161014)] 2025-12-27 21:34:22,389 [INFO] Fold 3 - train subjects: 66, test subjects: 21, train rows: 264, test rows: 84
+2025-12-27 21:34:22.410 [1766853257312504/transform/3 (pid 161015)] 2025-12-27 21:34:22,410 [INFO] Transforming entire dataset for final model training with TARGET ENCODING...
+2025-12-27 21:34:22.414 [1766853257312504/transform/3 (pid 161015)] Warning: No categorical columns found. Calling 'transform' will only return input data.
+2025-12-27 21:34:22.416 [1766853257312504/transform/3 (pid 161015)] 2025-12-27 21:34:22,416 [INFO] ✓ Target encoded offset: classes=[0.02 0.03 0.04 0.05 0.06 0.07], encoded_range=[3.006419, 5.519032]
+2025-12-27 21:34:22.469 [1766853257312504/transform/3 (pid 161015)] 2025-12-27 21:34:22,468 [INFO] ✓ Target encoded thickness: classes=[1.  1.1], encoded_range=[0.143371, 0.605434]
+2025-12-27 21:34:22.512 [1766853257312504/transform/3 (pid 161015)] 2025-12-27 21:34:22,512 [INFO] ✓ Target encoded embrasure: classes=[1 2 3 4], encoded_range=[5.446160, 7.066012]
+2025-12-27 21:34:22.514 [1766853257312504/transform/3 (pid 161015)] 2025-12-27 21:34:22,514 [INFO] Transformation complete: X shape=(372, 26)
+2025-12-27 21:34:24.879 [1766853257312504/cross_validation/2 (pid 161014)] Foreach yields 4 child steps.
+2025-12-27 21:34:24.879 [1766853257312504/cross_validation/2 (pid 161014)] Task finished successfully.
+2025-12-27 21:34:24.881 [1766853257312504/transform_fold/4 (pid 161418)] Task is starting.
+2025-12-27 21:34:24.883 [1766853257312504/transform_fold/5 (pid 161419)] Task is starting.
+2025-12-27 21:34:24.884 [1766853257312504/transform_fold/6 (pid 161420)] Task is starting.
+2025-12-27 21:34:24.885 [1766853257312504/transform_fold/7 (pid 161421)] Task is starting.
+2025-12-27 21:34:25.032 [1766853257312504/transform/3 (pid 161015)] Task finished successfully.
+2025-12-27 21:34:25.035 [1766853257312504/train/8 (pid 161500)] Task is starting.
+2025-12-27 21:34:26.291 [1766853257312504/transform_fold/5 (pid 161419)] 2025-12-27 21:34:26,291 [INFO] Transforming fold 1 with TARGET ENCODING...
+2025-12-27 21:34:26.292 [1766853257312504/transform_fold/5 (pid 161419)] 2025-12-27 21:34:26,292 [INFO] ✓ Split completed: Train=260 rows, Test=88 rows
+2025-12-27 21:34:26.295 [1766853257312504/transform_fold/5 (pid 161419)] 2025-12-27 21:34:26,295 [INFO] 🎯 CLASSIFIER MODE: Using one-hot encoding for targets
+2025-12-27 21:34:26.302 [1766853257312504/transform_fold/5 (pid 161419)] 2025-12-27 21:34:26,302 [INFO] ✅ One-hot encoded offset: 5 classes, train shape: (260, 5), test shape: (88, 5)
+2025-12-27 21:34:26.308 [1766853257312504/transform_fold/5 (pid 161419)] 2025-12-27 21:34:26,308 [INFO] ✅ One-hot encoded thickness: 2 classes, train shape: (260, 2), test shape: (88, 2)
+2025-12-27 21:34:26.314 [1766853257312504/transform_fold/5 (pid 161419)] 2025-12-27 21:34:26,314 [INFO] ✅ One-hot encoded embrasure: 4 classes, train shape: (260, 4), test shape: (88, 4)
+2025-12-27 21:34:26.317 [1766853257312504/transform_fold/5 (pid 161419)] 2025-12-27 21:34:26,317 [INFO] ✓ Scaling completed: fit on train, applied to test
+2025-12-27 21:34:26.318 [1766853257312504/transform_fold/5 (pid 161419)] 2025-12-27 21:34:26,318 [INFO] ✓ Offset class weights: {2:1.294, 3:0.762, 4:1.844, 5:0.448, 6:6.341} (sample_weight_range=[0.451, 6.394])
+2025-12-27 21:34:26.318 [1766853257312504/transform_fold/5 (pid 161419)] 2025-12-27 21:34:26,318 [INFO] ✓ offset: classes=[2, 3, 4, 5, 6], proportions={2:0.154, 3:0.262, 4:0.108, 5:0.446, 6:0.031}, weight_range=[0.451, 6.394]
+2025-12-27 21:34:26.318 [1766853257312504/transform_fold/5 (pid 161419)] 2025-12-27 21:34:26,318 [INFO] ✓ thickness: classes=[1.0, 1.1], proportions={1.0:0.846, 1.1:0.154}, weight_range=[0.591, 3.250]
+2025-12-27 21:34:26.319 [1766853257312504/transform_fold/5 (pid 161419)] 2025-12-27 21:34:26,319 [INFO] ✓ embrasure: classes=[1, 2, 3, 4], proportions={1:0.246, 2:0.492, 3:0.215, 4:0.046}, weight_range=[0.508, 5.417]
+2025-12-27 21:34:26.320 [1766853257312504/transform_fold/6 (pid 161420)] 2025-12-27 21:34:26,320 [INFO] Transforming fold 2 with TARGET ENCODING...
+2025-12-27 21:34:26.322 [1766853257312504/transform_fold/6 (pid 161420)] 2025-12-27 21:34:26,322 [INFO] ✓ Split completed: Train=260 rows, Test=88 rows
+2025-12-27 21:34:26.326 [1766853257312504/transform_fold/6 (pid 161420)] 2025-12-27 21:34:26,326 [INFO] 🎯 CLASSIFIER MODE: Using one-hot encoding for targets
+2025-12-27 21:34:26.333 [1766853257312504/transform_fold/6 (pid 161420)] 2025-12-27 21:34:26,333 [INFO] ✅ One-hot encoded offset: 5 classes, train shape: (260, 5), test shape: (88, 5)
+2025-12-27 21:34:26.340 [1766853257312504/transform_fold/6 (pid 161420)] 2025-12-27 21:34:26,340 [INFO] ✅ One-hot encoded thickness: 2 classes, train shape: (260, 2), test shape: (88, 2)
+2025-12-27 21:34:26.344 [1766853257312504/transform_fold/7 (pid 161421)] 2025-12-27 21:34:26,344 [INFO] Transforming fold 3 with TARGET ENCODING...
+2025-12-27 21:34:26.345 [1766853257312504/transform_fold/7 (pid 161421)] 2025-12-27 21:34:26,345 [INFO] ✓ Split completed: Train=264 rows, Test=84 rows
+2025-12-27 21:34:26.347 [1766853257312504/transform_fold/6 (pid 161420)] 2025-12-27 21:34:26,346 [INFO] ✅ One-hot encoded embrasure: 4 classes, train shape: (260, 4), test shape: (88, 4)
+2025-12-27 21:34:26.349 [1766853257312504/transform_fold/6 (pid 161420)] 2025-12-27 21:34:26,349 [INFO] ✓ Scaling completed: fit on train, applied to test
+2025-12-27 21:34:26.349 [1766853257312504/transform_fold/6 (pid 161420)] 2025-12-27 21:34:26,349 [INFO] ✓ Offset class weights: {2:0.996, 3:1.079, 4:1.079, 5:0.481, 6:12.381} (sample_weight_range=[0.487, 12.535])
+2025-12-27 21:34:26.350 [1766853257312504/transform_fold/6 (pid 161420)] 2025-12-27 21:34:26,350 [INFO] ✓ offset: classes=[2, 3, 4, 5, 6], proportions={2:0.200, 3:0.185, 4:0.185, 5:0.415, 6:0.015}, weight_range=[0.487, 12.535]
+2025-12-27 21:34:26.350 [1766853257312504/transform_fold/6 (pid 161420)] 2025-12-27 21:34:26,350 [INFO] ✓ thickness: classes=[1.0, 1.1], proportions={1.0:0.800, 1.1:0.200}, weight_range=[0.625, 2.500]
+2025-12-27 21:34:26.350 [1766853257312504/transform_fold/7 (pid 161421)] 2025-12-27 21:34:26,350 [INFO] 🎯 CLASSIFIER MODE: Using one-hot encoding for targets
+2025-12-27 21:34:26.350 [1766853257312504/transform_fold/6 (pid 161420)] 2025-12-27 21:34:26,350 [INFO] ✓ embrasure: classes=[1, 2, 3, 4], proportions={1:0.277, 2:0.538, 3:0.154, 4:0.031}, weight_range=[0.464, 8.125]
+2025-12-27 21:34:26.351 [1766853257312504/transform_fold/6 (pid 161420)] 2025-12-27 21:34:26,351 [INFO] ✓ Transformation complete - Train: 260 samples, Test: 88 samples
+2025-12-27 21:34:26.355 [1766853257312504/transform_fold/4 (pid 161418)] 2025-12-27 21:34:26,354 [INFO] Transforming fold 0 with TARGET ENCODING...
+2025-12-27 21:34:26.356 [1766853257312504/transform_fold/4 (pid 161418)] 2025-12-27 21:34:26,356 [INFO] ✓ Split completed: Train=260 rows, Test=88 rows
+2025-12-27 21:34:26.361 [1766853257312504/transform_fold/4 (pid 161418)] 2025-12-27 21:34:26,361 [INFO] 🎯 CLASSIFIER MODE: Using one-hot encoding for targets
+2025-12-27 21:34:26.362 [1766853257312504/transform_fold/7 (pid 161421)] 2025-12-27 21:34:26,362 [INFO] ✅ One-hot encoded offset: 5 classes, train shape: (264, 5), test shape: (84, 5)
+2025-12-27 21:34:26.368 [1766853257312504/transform_fold/4 (pid 161418)] 2025-12-27 21:34:26,368 [INFO] ✅ One-hot encoded offset: 5 classes, train shape: (260, 5), test shape: (88, 5)
+2025-12-27 21:34:26.374 [1766853257312504/transform_fold/4 (pid 161418)] 2025-12-27 21:34:26,374 [INFO] ✅ One-hot encoded thickness: 2 classes, train shape: (260, 2), test shape: (88, 2)
+2025-12-27 21:34:26.374 [1766853257312504/transform_fold/7 (pid 161421)] 2025-12-27 21:34:26,374 [INFO] ✅ One-hot encoded thickness: 2 classes, train shape: (264, 2), test shape: (84, 2)
+2025-12-27 21:34:26.381 [1766853257312504/transform_fold/4 (pid 161418)] 2025-12-27 21:34:26,381 [INFO] ✅ One-hot encoded embrasure: 4 classes, train shape: (260, 4), test shape: (88, 4)
+2025-12-27 21:34:26.382 [1766853257312504/transform_fold/7 (pid 161421)] 2025-12-27 21:34:26,382 [INFO] ✅ One-hot encoded embrasure: 4 classes, train shape: (264, 4), test shape: (84, 4)
+2025-12-27 21:34:26.384 [1766853257312504/transform_fold/4 (pid 161418)] 2025-12-27 21:34:26,384 [INFO] ✓ Scaling completed: fit on train, applied to test
+2025-12-27 21:34:26.384 [1766853257312504/transform_fold/7 (pid 161421)] 2025-12-27 21:34:26,384 [INFO] ✓ Scaling completed: fit on train, applied to test
+2025-12-27 21:34:26.384 [1766853257312504/transform_fold/4 (pid 161418)] 2025-12-27 21:34:26,384 [INFO] ✓ Offset class weights: {2:1.436, 3:0.864, 4:1.079, 5:0.499, 6:4.262} (sample_weight_range=[0.502, 4.289])
+2025-12-27 21:34:26.384 [1766853257312504/transform_fold/4 (pid 161418)] 2025-12-27 21:34:26,384 [INFO] ✓ offset: classes=[2, 3, 4, 5, 6], proportions={2:0.138, 3:0.231, 4:0.185, 5:0.400, 6:0.046}, weight_range=[0.502, 4.289]
+2025-12-27 21:34:26.384 [1766853257312504/transform_fold/7 (pid 161421)] 2025-12-27 21:34:26,384 [INFO] ✓ Offset class weights: {2:1.313, 3:0.822, 4:1.195, 5:0.507, 6:4.328} (sample_weight_range=[0.510, 4.355])
+2025-12-27 21:34:26.385 [1766853257312504/transform_fold/7 (pid 161421)] 2025-12-27 21:34:26,385 [INFO] ✓ offset: classes=[2, 3, 4, 5, 6], proportions={2:0.152, 3:0.242, 4:0.167, 5:0.394, 6:0.045}, weight_range=[0.510, 4.355]
+2025-12-27 21:34:26.385 [1766853257312504/transform_fold/4 (pid 161418)] 2025-12-27 21:34:26,385 [INFO] ✓ thickness: classes=[1.0, 1.1], proportions={1.0:0.862, 1.1:0.138}, weight_range=[0.580, 3.611]
+2025-12-27 21:34:26.385 [1766853257312504/transform_fold/7 (pid 161421)] 2025-12-27 21:34:26,385 [INFO] ✓ thickness: classes=[1.0, 1.1], proportions={1.0:0.848, 1.1:0.152}, weight_range=[0.589, 3.300]
+2025-12-27 21:34:26.385 [1766853257312504/transform_fold/4 (pid 161418)] 2025-12-27 21:34:26,385 [INFO] ✓ embrasure: classes=[1, 2, 3, 4], proportions={1:0.246, 2:0.600, 3:0.123, 4:0.031}, weight_range=[0.417, 8.125]
+2025-12-27 21:34:26.385 [1766853257312504/transform_fold/4 (pid 161418)] 2025-12-27 21:34:26,385 [INFO] ✓ Transformation complete - Train: 260 samples, Test: 88 samples
+2025-12-27 21:34:26.386 [1766853257312504/transform_fold/7 (pid 161421)] 2025-12-27 21:34:26,386 [INFO] ✓ embrasure: classes=[1, 2, 3, 4], proportions={1:0.242, 2:0.576, 3:0.152, 4:0.030}, weight_range=[0.434, 8.250]
+2025-12-27 21:34:26.386 [1766853257312504/transform_fold/7 (pid 161421)] 2025-12-27 21:34:26,386 [INFO] ✓ Transformation complete - Train: 264 samples, Test: 84 samples
+2025-12-27 21:34:26.471 [1766853257312504/train/8 (pid 161500)] 2025-12-27 21:34:26,471 [INFO] Training final adaboost model on target-encoded values...
+2025-12-27 21:34:26.578 [1766853257312504/transform_fold/5 (pid 161419)] 2025-12-27 21:34:26,319 [INFO] ✓ Transformation complete - Train: 260 samples, Test: 88 samples
+2025-12-27 21:34:26.579 [1766853257312504/transform_fold/5 (pid 161419)] Task finished successfully.
+2025-12-27 21:34:26.582 [1766853257312504/train_fold/9 (pid 161714)] Task is starting.
+2025-12-27 21:34:26.609 [1766853257312504/transform_fold/6 (pid 161420)] Task finished successfully.
+2025-12-27 21:34:26.611 [1766853257312504/train_fold/10 (pid 161715)] Task is starting.
+2025-12-27 21:34:26.673 [1766853257312504/transform_fold/7 (pid 161421)] Task finished successfully.
+2025-12-27 21:34:26.679 [1766853257312504/train_fold/11 (pid 161754)] Task is starting.
+2025-12-27 21:34:26.680 [1766853257312504/transform_fold/4 (pid 161418)] Task finished successfully.
+2025-12-27 21:34:26.690 [1766853257312504/train_fold/12 (pid 161755)] Task is starting.
+2025-12-27 21:34:27.032 [1766853257312504/train/8 (pid 161500)] 🏃 View run 1766853257312504 at: http://127.0.0.1:5000/#/experiments/0/runs/2c24f8ad72da42818f1ccfa5a1ecf56d
+2025-12-27 21:34:28.061 [1766853257312504/train_fold/10 (pid 161715)] 2025-12-27 21:34:28,061 [INFO] Training fold 2 with ADABOOST CLASSIFIERS...
+2025-12-27 21:34:28.067 [1766853257312504/train_fold/9 (pid 161714)] 2025-12-27 21:34:28,067 [INFO] Training fold 1 with ADABOOST CLASSIFIERS...
+2025-12-27 21:34:28.127 [1766853257312504/train_fold/12 (pid 161755)] 2025-12-27 21:34:28,127 [INFO] Training fold 0 with ADABOOST CLASSIFIERS...
+2025-12-27 21:34:28.170 [1766853257312504/train_fold/11 (pid 161754)] 2025-12-27 21:34:28,170 [INFO] Training fold 3 with ADABOOST CLASSIFIERS...
+2025-12-27 21:34:28.405 [1766853257312504/train_fold/9 (pid 161714)] 2025-12-27 21:34:28,405 [INFO] ✅ Nested run created for fold 1: 4b441e7f56ec42acb12b50240f0a82f0
+2025-12-27 21:34:28.405 [1766853257312504/train_fold/9 (pid 161714)] 2025-12-27 21:34:28,405 [INFO] 🔧 HYPERPARAMETER TUNING ENABLED - Using Optuna + MLflow
+2025-12-27 21:34:28.405 [1766853257312504/train_fold/9 (pid 161714)] 2025-12-27 21:34:28,405 [INFO] Optimizing hyperparameters for offset...
+2025-12-27 21:34:28.407 [1766853257312504/train_fold/9 (pid 161714)] 2025-12-27 21:34:28,407 [WARNING] ⚠️  Could not stratify offset, using random split
+2025-12-27 21:34:28.436 [1766853257312504/train_fold/9 (pid 161714)] [I 2025-12-27 21:34:28,436] A new study created in memory with name: offset_hyperopt_adaboost
+2025-12-27 21:34:28.436 [1766853257312504/train_fold/9 (pid 161714)] 2025-12-27 21:34:28,435 [INFO] 🔍 Starting hyperparameter optimization for offset using adaboost...
+2025-12-27 21:34:28.475 [1766853257312504/train_fold/10 (pid 161715)] 2025-12-27 21:34:28,475 [INFO] ✅ Nested run created for fold 2: c9a719136ed04cdb840e7cec1b94be3d
+2025-12-27 21:34:28.475 [1766853257312504/train_fold/10 (pid 161715)] 2025-12-27 21:34:28,475 [INFO] 🔧 HYPERPARAMETER TUNING ENABLED - Using Optuna + MLflow
+2025-12-27 21:34:28.475 [1766853257312504/train_fold/10 (pid 161715)] 2025-12-27 21:34:28,475 [INFO] Optimizing hyperparameters for offset...
+2025-12-27 21:34:28.480 [1766853257312504/train_fold/10 (pid 161715)] 2025-12-27 21:34:28,480 [WARNING] ⚠️  Could not stratify offset, using random split
+2025-12-27 21:34:28.508 [1766853257312504/train_fold/10 (pid 161715)] 2025-12-27 21:34:28,508 [INFO] 🔍 Starting hyperparameter optimization for offset using adaboost...
+2025-12-27 21:34:28.509 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:28,509] A new study created in memory with name: offset_hyperopt_adaboost
+2025-12-27 21:34:28.509 [1766853257312504/train_fold/10 (pid 161715)] 2025-12-27 21:34:28,509 [INFO] Running 20 trials for offset using adaboost with early stopping...
+2025-12-27 21:34:28.537 [1766853257312504/train_fold/12 (pid 161755)] 2025-12-27 21:34:28,536 [INFO] ✅ Nested run created for fold 0: 55a01e3786d44bff830a6f565622f063
+2025-12-27 21:34:28.537 [1766853257312504/train_fold/12 (pid 161755)] 2025-12-27 21:34:28,537 [INFO] 🔧 HYPERPARAMETER TUNING ENABLED - Using Optuna + MLflow
+2025-12-27 21:34:28.537 [1766853257312504/train_fold/12 (pid 161755)] 2025-12-27 21:34:28,537 [INFO] Optimizing hyperparameters for offset...
+2025-12-27 21:34:28.539 [1766853257312504/train_fold/12 (pid 161755)] 2025-12-27 21:34:28,539 [WARNING] ⚠️  Could not stratify offset, using random split
+2025-12-27 21:34:28.551 [1766853257312504/train_fold/11 (pid 161754)] 2025-12-27 21:34:28,551 [INFO] ✅ Nested run created for fold 3: 78d98873c8be4e3790229e837f6bcd9c
+2025-12-27 21:34:28.552 [1766853257312504/train_fold/11 (pid 161754)] 2025-12-27 21:34:28,551 [INFO] 🔧 HYPERPARAMETER TUNING ENABLED - Using Optuna + MLflow
+2025-12-27 21:34:28.552 [1766853257312504/train_fold/11 (pid 161754)] 2025-12-27 21:34:28,552 [INFO] Optimizing hyperparameters for offset...
+2025-12-27 21:34:28.553 [1766853257312504/train_fold/11 (pid 161754)] 2025-12-27 21:34:28,553 [WARNING] ⚠️  Could not stratify offset, using random split
+2025-12-27 21:34:28.561 [1766853257312504/train_fold/12 (pid 161755)] 2025-12-27 21:34:28,561 [INFO] 🔍 Starting hyperparameter optimization for offset using adaboost...
+2025-12-27 21:34:28.561 [1766853257312504/train_fold/12 (pid 161755)] [I 2025-12-27 21:34:28,561] A new study created in memory with name: offset_hyperopt_adaboost
+2025-12-27 21:34:28.561 [1766853257312504/train_fold/12 (pid 161755)] 2025-12-27 21:34:28,561 [INFO] Running 20 trials for offset using adaboost with early stopping...
+2025-12-27 21:34:28.577 [1766853257312504/train_fold/11 (pid 161754)] 2025-12-27 21:34:28,577 [INFO] 🔍 Starting hyperparameter optimization for offset using adaboost...
+2025-12-27 21:34:28.577 [1766853257312504/train_fold/11 (pid 161754)] [I 2025-12-27 21:34:28,577] A new study created in memory with name: offset_hyperopt_adaboost
+2025-12-27 21:34:28.577 [1766853257312504/train_fold/11 (pid 161754)] 2025-12-27 21:34:28,577 [INFO] Running 20 trials for offset using adaboost with early stopping...
+2025-12-27 21:34:28.619 [1766853257312504/train_fold/9 (pid 161714)] 2025-12-27 21:34:28,436 [INFO] Running 20 trials for offset using adaboost with early stopping...
+2025-12-27 21:34:28.619 [1766853257312504/train_fold/9 (pid 161714)] 🏃 View run optuna_trial_0 at: http://127.0.0.1:5000/#/experiments/0/runs/bfb03d5e686745b88e31153b6c9898d3
+2025-12-27 21:34:28.629 [1766853257312504/train_fold/9 (pid 161714)] [I 2025-12-27 21:34:28,629] Trial 0 finished with value: 0.5384615384615384 and parameters: {'max_depth': 2, 'n_estimators': 193, 'learning_rate': 0.48343714531846416}. Best is trial 0 with value: 0.5384615384615384.
+2025-12-27 21:34:28.863 [1766853257312504/train_fold/11 (pid 161754)] 🏃 View run optuna_trial_0 at: http://127.0.0.1:5000/#/experiments/0/runs/9745db6223ae47089a436a8be8513399
+2025-12-27 21:34:28.874 [1766853257312504/train_fold/11 (pid 161754)] [I 2025-12-27 21:34:28,874] Trial 0 finished with value: 0.4716981132075472 and parameters: {'max_depth': 2, 'n_estimators': 193, 'learning_rate': 0.48343714531846416}. Best is trial 0 with value: 0.4716981132075472.
+2025-12-27 21:34:28.903 [1766853257312504/train_fold/9 (pid 161714)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:28.903 [1766853257312504/train_fold/9 (pid 161714)] 🏃 View run optuna_trial_1 at: http://127.0.0.1:5000/#/experiments/0/runs/6d3da18bcc9e4abc82db8a1158c85eb7
+2025-12-27 21:34:28.914 [1766853257312504/train_fold/9 (pid 161714)] [I 2025-12-27 21:34:28,914] Trial 1 finished with value: 0.40384615384615385 and parameters: {'max_depth': 3, 'n_estimators': 73, 'learning_rate': 0.022853255256339213}. Best is trial 0 with value: 0.5384615384615384.
+2025-12-27 21:34:28.920 [1766853257312504/train_fold/9 (pid 161714)] [W 2025-12-27 21:34:28,919] Trial 2 failed with parameters: {'max_depth': 1, 'n_estimators': 180, 'learning_rate': 0.24164826029897515} because of the following error: ValueError('BaseClassifier in AdaBoostClassifier ensemble is worse than random, ensemble can not be fit.').
+2025-12-27 21:34:28.928 [1766853257312504/train_fold/9 (pid 161714)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:28.929 [1766853257312504/train_fold/9 (pid 161714)] 🏃 View run cross-validation-fold-1 at: http://127.0.0.1:5000/#/experiments/0/runs/4b441e7f56ec42acb12b50240f0a82f0
+2025-12-27 21:34:28.949 [1766853257312504/train_fold/9 (pid 161714)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:28.949 [1766853257312504/train_fold/9 (pid 161714)] 🏃 View run 1766853257312504 at: http://127.0.0.1:5000/#/experiments/0/runs/2c24f8ad72da42818f1ccfa5a1ecf56d
+2025-12-27 21:34:28.962 [1766853257312504/train_fold/9 (pid 161714)] Traceback (most recent call last):
+2025-12-27 21:34:28.962 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 205, in _run_trial
+2025-12-27 21:34:28.962 [1766853257312504/train_fold/9 (pid 161714)] value_or_values = func(trial)
+2025-12-27 21:34:28.962 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^
+2025-12-27 21:34:28.962 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1295, in objective
+2025-12-27 21:34:28.962 [1766853257312504/train_fold/9 (pid 161714)] model.fit(X_train, y_train_classes, sample_weight=sample_weight)
+2025-12-27 21:34:28.962 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/base.py", line 1389, in wrapper
+2025-12-27 21:34:28.962 [1766853257312504/train_fold/9 (pid 161714)] return fit_method(estimator, *args, **kwargs)
+2025-12-27 21:34:28.962 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:28.962 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/ensemble/_weight_boosting.py", line 167, in fit
+2025-12-27 21:34:28.963 [1766853257312504/train_fold/9 (pid 161714)] sample_weight, estimator_weight, estimator_error = self._boost(
+2025-12-27 21:34:28.963 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^^
+2025-12-27 21:34:28.963 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/ensemble/_weight_boosting.py", line 594, in _boost
+2025-12-27 21:34:28.963 [1766853257312504/train_fold/9 (pid 161714)] raise ValueError(
+2025-12-27 21:34:28.963 [1766853257312504/train_fold/9 (pid 161714)] ValueError: BaseClassifier in AdaBoostClassifier ensemble is worse than random, ensemble can not be fit.
+2025-12-27 21:34:28.963 [1766853257312504/train_fold/9 (pid 161714)] [W 2025-12-27 21:34:28,920] Trial 2 failed with value None.
+2025-12-27 21:34:28.963 [1766853257312504/train_fold/9 (pid 161714)] <flow Training step train_fold[1] (input: (1, (array([   0,   ...)> failed:
+2025-12-27 21:34:28.968 [1766853257312504/train_fold/9 (pid 161714)] Internal error
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] Traceback (most recent call last):
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli.py", line 658, in main
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] start(auto_envvar_prefix="METAFLOW", obj=state)
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 829, in __call__
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] return self.main(args, kwargs)
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 782, in main
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] rv = self.invoke(ctx)
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^^^^^^
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli_components/utils.py", line 69, in invoke
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] return _process_result(sub_ctx.command.invoke(sub_ctx))
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 1066, in invoke
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] return ctx.invoke(self.callback, ctx.params)
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 610, in invoke
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] return callback(args, kwargs)
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/tracing/__init__.py", line 27, in wrapper_func
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] return func(args, kwargs)
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:28.970 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/decorators.py", line 21, in new_func
+2025-12-27 21:34:28.971 [1766853257312504/train_fold/9 (pid 161714)] return f(get_current_context(), args, kwargs)
+2025-12-27 21:34:29.027 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_0 at: http://127.0.0.1:5000/#/experiments/0/runs/f300b7170a744004a844213a77053398
+2025-12-27 21:34:29.040 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:29,040] Trial 0 finished with value: 0.5384615384615384 and parameters: {'max_depth': 2, 'n_estimators': 193, 'learning_rate': 0.48343714531846416}. Best is trial 0 with value: 0.5384615384615384.
+2025-12-27 21:34:29.053 [1766853257312504/train_fold/12 (pid 161755)] 🏃 View run optuna_trial_0 at: http://127.0.0.1:5000/#/experiments/0/runs/8383c8bb8e0b4c608e2bd096db3132ff
+2025-12-27 21:34:29.062 [1766853257312504/train_fold/12 (pid 161755)] [I 2025-12-27 21:34:29,062] Trial 0 finished with value: 0.40384615384615385 and parameters: {'max_depth': 2, 'n_estimators': 193, 'learning_rate': 0.48343714531846416}. Best is trial 0 with value: 0.40384615384615385.
+2025-12-27 21:34:29.121 [1766853257312504/train_fold/11 (pid 161754)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:29.122 [1766853257312504/train_fold/11 (pid 161754)] 🏃 View run optuna_trial_1 at: http://127.0.0.1:5000/#/experiments/0/runs/bb5674ddceb1465e826a3c6e573cb72d
+2025-12-27 21:34:29.129 [1766853257312504/train_fold/11 (pid 161754)] [I 2025-12-27 21:34:29,129] Trial 1 finished with value: 0.4339622641509434 and parameters: {'max_depth': 3, 'n_estimators': 73, 'learning_rate': 0.022853255256339213}. Best is trial 0 with value: 0.4716981132075472.
+2025-12-27 21:34:29.133 [1766853257312504/train_fold/11 (pid 161754)] [W 2025-12-27 21:34:29,132] Trial 2 failed with parameters: {'max_depth': 1, 'n_estimators': 180, 'learning_rate': 0.24164826029897515} because of the following error: ValueError('BaseClassifier in AdaBoostClassifier ensemble is worse than random, ensemble can not be fit.').
+2025-12-27 21:34:29.143 [1766853257312504/train_fold/11 (pid 161754)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:29.143 [1766853257312504/train_fold/11 (pid 161754)] 🏃 View run cross-validation-fold-3 at: http://127.0.0.1:5000/#/experiments/0/runs/78d98873c8be4e3790229e837f6bcd9c
+2025-12-27 21:34:29.162 [1766853257312504/train_fold/11 (pid 161754)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:29.162 [1766853257312504/train_fold/11 (pid 161754)] 🏃 View run 1766853257312504 at: http://127.0.0.1:5000/#/experiments/0/runs/2c24f8ad72da42818f1ccfa5a1ecf56d
+2025-12-27 21:34:29.173 [1766853257312504/train_fold/11 (pid 161754)] Traceback (most recent call last):
+2025-12-27 21:34:29.173 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 205, in _run_trial
+2025-12-27 21:34:29.173 [1766853257312504/train_fold/11 (pid 161754)] value_or_values = func(trial)
+2025-12-27 21:34:29.173 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^
+2025-12-27 21:34:29.173 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1295, in objective
+2025-12-27 21:34:29.173 [1766853257312504/train_fold/11 (pid 161754)] model.fit(X_train, y_train_classes, sample_weight=sample_weight)
+2025-12-27 21:34:29.173 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/base.py", line 1389, in wrapper
+2025-12-27 21:34:29.174 [1766853257312504/train_fold/11 (pid 161754)] return fit_method(estimator, *args, **kwargs)
+2025-12-27 21:34:29.174 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:29.174 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/ensemble/_weight_boosting.py", line 167, in fit
+2025-12-27 21:34:29.174 [1766853257312504/train_fold/11 (pid 161754)] sample_weight, estimator_weight, estimator_error = self._boost(
+2025-12-27 21:34:29.174 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^^
+2025-12-27 21:34:29.174 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/ensemble/_weight_boosting.py", line 594, in _boost
+2025-12-27 21:34:29.174 [1766853257312504/train_fold/11 (pid 161754)] raise ValueError(
+2025-12-27 21:34:29.174 [1766853257312504/train_fold/11 (pid 161754)] ValueError: BaseClassifier in AdaBoostClassifier ensemble is worse than random, ensemble can not be fit.
+2025-12-27 21:34:29.174 [1766853257312504/train_fold/11 (pid 161754)] [W 2025-12-27 21:34:29,133] Trial 2 failed with value None.
+2025-12-27 21:34:29.174 [1766853257312504/train_fold/11 (pid 161754)] <flow Training step train_fold[3] (input: (3, (array([   0,   ...)> failed:
+2025-12-27 21:34:29.181 [1766853257312504/train_fold/11 (pid 161754)] Internal error
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] Traceback (most recent call last):
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli.py", line 658, in main
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] start(auto_envvar_prefix="METAFLOW", obj=state)
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 829, in __call__
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] return self.main(args, kwargs)
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 782, in main
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] rv = self.invoke(ctx)
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^^^^^^
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli_components/utils.py", line 69, in invoke
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] return _process_result(sub_ctx.command.invoke(sub_ctx))
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 1066, in invoke
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] return ctx.invoke(self.callback, ctx.params)
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 610, in invoke
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] return callback(args, kwargs)
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/tracing/__init__.py", line 27, in wrapper_func
+2025-12-27 21:34:29.183 [1766853257312504/train_fold/11 (pid 161754)] return func(args, kwargs)
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli_components/step_cmd.py", line 167, in step
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] task.run_step(
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 852, in run_step
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] self._exec_step_function(step_func, orig_step_func)
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 142, in _exec_step_function
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] raise raised_exception
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/user_decorators/user_step_decorator.py", line 656, in post_step
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] self._generator.throw(exception)
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/src/common/pipeline.py", line 192, in mlflow
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] yield
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/user_decorators/user_step_decorator.py", line 656, in post_step
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] self._generator.throw(exception)
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/src/common/pipeline.py", line 183, in logging
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] yield
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 108, in _exec_step_function
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] step_function()
+2025-12-27 21:34:29.278 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1828, in train_fold
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] best_params = self.optimize_hyperparameters(
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1473, in optimize_hyperparameters
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] study.optimize(objective, n_trials=20, show_progress_bar=False)
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/study.py", line 490, in optimize
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] _optimize(
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 67, in _optimize
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] _optimize_sequential(
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 164, in _optimize_sequential
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] frozen_trial_id = _run_trial(study, func, catch)
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 262, in _run_trial
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] raise func_err
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 205, in _run_trial
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] value_or_values = func(trial)
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1295, in objective
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] model.fit(X_train, y_train_classes, sample_weight=sample_weight)
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/base.py", line 1389, in wrapper
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] return fit_method(estimator, args, kwargs)
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/ensemble/_weight_boosting.py", line 167, in fit
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] sample_weight, estimator_weight, estimator_error = self._boost(
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] ^^^^^^^^^^^^
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/ensemble/_weight_boosting.py", line 594, in _boost
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] raise ValueError(
+2025-12-27 21:34:29.279 [1766853257312504/train_fold/9 (pid 161714)] ValueError: BaseClassifier in AdaBoostClassifier ensemble is worse than random, ensemble can not be fit.
+2025-12-27 21:34:29.280 [1766853257312504/train_fold/9 (pid 161714)] 
+2025-12-27 21:34:29.280 [1766853257312504/train_fold/9 (pid 161714)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:29.280 [1766853257312504/train_fold/9 (pid 161714)] Task failed.
+2025-12-27 21:34:29.280 Workflow failed.
+2025-12-27 21:34:29.280 Terminating 4 active tasks...
+2025-12-27 21:34:29.280 [1766853257312504/train_fold/11 (pid 161754)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:34:29.280 [1766853257312504/train_fold/11 (pid 161754)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:34:29.280 [1766853257312504/train_fold/10 (pid 161715)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:34:29.280 [1766853257312504/train_fold/10 (pid 161715)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:34:29.280 [1766853257312504/train_fold/12 (pid 161755)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:34:29.280 [1766853257312504/train_fold/12 (pid 161755)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:34:29.280 [1766853257312504/train/8 (pid 161500)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:34:29.280 [1766853257312504/train/8 (pid 161500)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:34:34.000 Killing 2 remaining tasks after having waited for 5 seconds -- some tasks may not exit cleanly
+2025-12-27 21:34:34.000 Flushing logs...
+2025-12-27 21:34:34.000 [1766853257312504/train/8 (pid 161500)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.000 [1766853257312504/train/8 (pid 161500)] Task finished successfully.
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:29,369] Trial 1 finished with value: 0.4807692307692308 and parameters: {'max_depth': 3, 'n_estimators': 73, 'learning_rate': 0.022853255256339213}. Best is trial 0 with value: 0.5384615384615384.
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/decorators.py", line 21, in new_func
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] return f(get_current_context(), args, kwargs)
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli_components/step_cmd.py", line 167, in step
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] task.run_step(
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 852, in run_step
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] self._exec_step_function(step_func, orig_step_func)
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 142, in _exec_step_function
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] raise raised_exception
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/user_decorators/user_step_decorator.py", line 656, in post_step
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] self._generator.throw(exception)
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/src/common/pipeline.py", line 192, in mlflow
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] yield
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/user_decorators/user_step_decorator.py", line 656, in post_step
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] self._generator.throw(exception)
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/src/common/pipeline.py", line 183, in logging
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] yield
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 108, in _exec_step_function
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] step_function()
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1828, in train_fold
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] best_params = self.optimize_hyperparameters(
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1473, in optimize_hyperparameters
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] study.optimize(objective, n_trials=20, show_progress_bar=False)
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/study.py", line 490, in optimize
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] _optimize(
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 67, in _optimize
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] _optimize_sequential(
+2025-12-27 21:34:34.001 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 164, in _optimize_sequential
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] frozen_trial_id = _run_trial(study, func, catch)
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 262, in _run_trial
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] raise func_err
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 205, in _run_trial
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] value_or_values = func(trial)
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1295, in objective
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] model.fit(X_train, y_train_classes, sample_weight=sample_weight)
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/base.py", line 1389, in wrapper
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] return fit_method(estimator, args, kwargs)
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/ensemble/_weight_boosting.py", line 167, in fit
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] sample_weight, estimator_weight, estimator_error = self._boost(
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] ^^^^^^^^^^^^
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/ensemble/_weight_boosting.py", line 594, in _boost
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] raise ValueError(
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] ValueError: BaseClassifier in AdaBoostClassifier ensemble is worse than random, ensemble can not be fit.
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] 
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/11 (pid 161754)] Task failed.
+2025-12-27 21:34:34.002 This failed task will not be retried.
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/12 (pid 161755)] [I 2025-12-27 21:34:29,405] Trial 1 finished with value: 0.4230769230769231 and parameters: {'max_depth': 3, 'n_estimators': 73, 'learning_rate': 0.022853255256339213}. Best is trial 1 with value: 0.4230769230769231.
+2025-12-27 21:34:34.002 [1766853257312504/train_fold/12 (pid 161755)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.003 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_1 at: http://127.0.0.1:5000/#/experiments/0/runs/96385966f789444f8d9a93007145236f
+2025-12-27 21:34:34.003 [1766853257312504/train_fold/12 (pid 161755)] 🏃 View run optuna_trial_1 at: http://127.0.0.1:5000/#/experiments/0/runs/e23743d204384a22812146e459e76afd
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:29,828] Trial 2 finished with value: 0.2692307692307692 and parameters: {'max_depth': 1, 'n_estimators': 180, 'learning_rate': 0.24164826029897515}. Best is trial 0 with value: 0.5384615384615384.
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:30,064] Trial 3 finished with value: 0.5769230769230769 and parameters: {'max_depth': 4, 'n_estimators': 53, 'learning_rate': 1.7052641538983098}. Best is trial 3 with value: 0.5769230769230769.
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:30,416] Trial 4 finished with value: 0.46153846153846156 and parameters: {'max_depth': 5, 'n_estimators': 82, 'learning_rate': 0.026205032550962556}. Best is trial 3 with value: 0.5769230769230769.
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:30,766] Trial 5 finished with value: 0.28846153846153844 and parameters: {'max_depth': 1, 'n_estimators': 95, 'learning_rate': 0.16124278458562616}. Best is trial 3 with value: 0.5769230769230769.
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:31,034] Trial 6 finished with value: 0.5384615384615384 and parameters: {'max_depth': 3, 'n_estimators': 93, 'learning_rate': 0.25579488960947366}. Best is trial 3 with value: 0.5769230769230769.
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:31,332] Trial 7 finished with value: 0.2692307692307692 and parameters: {'max_depth': 1, 'n_estimators': 94, 'learning_rate': 0.0696641898141374}. Best is trial 3 with value: 0.5769230769230769.
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:31,740] Trial 8 finished with value: 0.4423076923076923 and parameters: {'max_depth': 3, 'n_estimators': 168, 'learning_rate': 0.028804169778805514}. Best is trial 3 with value: 0.5769230769230769.
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:32,106] Trial 9 finished with value: 0.4807692307692308 and parameters: {'max_depth': 3, 'n_estimators': 139, 'learning_rate': 0.012790390175145836}. Best is trial 3 with value: 0.5769230769230769.
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:32,314] Trial 10 finished with value: 0.5 and parameters: {'max_depth': 5, 'n_estimators': 50, 'learning_rate': 1.701899747427118}. Best is trial 3 with value: 0.5769230769230769.
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:32,796] Trial 11 finished with value: 0.5 and parameters: {'max_depth': 4, 'n_estimators': 198, 'learning_rate': 1.412500155424464}. Best is trial 3 with value: 0.5769230769230769.
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:33,162] Trial 12 finished with value: 0.5384615384615384 and parameters: {'max_depth': 2, 'n_estimators': 144, 'learning_rate': 0.6355581083532834}. Best is trial 3 with value: 0.5769230769230769.
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:33,523] Trial 13 finished with value: 0.5192307692307693 and parameters: {'max_depth': 4, 'n_estimators': 120, 'learning_rate': 0.6094684666401575}. Best is trial 3 with value: 0.5769230769230769.
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] [I 2025-12-27 21:34:33,894] Trial 14 finished with value: 0.5576923076923077 and parameters: {'max_depth': 2, 'n_estimators': 122, 'learning_rate': 0.7003797309320725}. Best is trial 3 with value: 0.5769230769230769.
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.011 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_2 at: http://127.0.0.1:5000/#/experiments/0/runs/177a162e76e54971956ab06a78160832
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_3 at: http://127.0.0.1:5000/#/experiments/0/runs/1a7220d204a244268cd635e82275b876
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_4 at: http://127.0.0.1:5000/#/experiments/0/runs/d434334190c74b43811f1b68ed460e7e
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_5 at: http://127.0.0.1:5000/#/experiments/0/runs/a8bcf1af19b8440f9c4c45289ac4b11c
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_6 at: http://127.0.0.1:5000/#/experiments/0/runs/43c1e44030e24e9cb8f1dac96b4423a0
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_7 at: http://127.0.0.1:5000/#/experiments/0/runs/fefb0c75dcce4b6ab7334b6cfef4aff8
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_8 at: http://127.0.0.1:5000/#/experiments/0/runs/f1188699a17f4022b6650a4184bdd3fa
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_9 at: http://127.0.0.1:5000/#/experiments/0/runs/9b518575dae64c15aa5d2c4620899c93
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_10 at: http://127.0.0.1:5000/#/experiments/0/runs/9948acb31a6f43c2b687d910c3aadb1a
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_11 at: http://127.0.0.1:5000/#/experiments/0/runs/040a69b1f2c14372b9060d08f72d3ef3
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_12 at: http://127.0.0.1:5000/#/experiments/0/runs/b7102fb9c8fb4e45b19ae365af51628d
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_13 at: http://127.0.0.1:5000/#/experiments/0/runs/b8fb1deb1ce24b4eb6d21433cb205cd1
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🏃 View run optuna_trial_14 at: http://127.0.0.1:5000/#/experiments/0/runs/6420a153976e4694bd3ff2aac698abae
+2025-12-27 21:34:34.012 [1766853257312504/train_fold/10 (pid 161715)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:34:34.012 This failed task will not be retried.
+    Step failure:
+    Step train_fold (task-id 9) failed.
+

@@ -1,0 +1,886 @@
+Metaflow 2.18.0 executing Training for user:faizan
+Project: dental_appliance, Branch: user.faizan
+Validating your flow...
+    The graph looks good!
+Running pylint...
+    Pylint is happy!
+2025-12-27 21:31:55.031 Workflow starting (run-id 1766853115030326):
+2025-12-27 21:31:55.037 [1766853115030326/start/1 (pid 143485)] Task is starting.
+2025-12-27 21:31:56.293 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,292 [INFO] MLflow tracking server: http://127.0.0.1:5000/
+2025-12-27 21:31:56.326 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,326 [INFO] Model type: lightgbm
+2025-12-27 21:31:56.326 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,326 [INFO] Quadrant: MXL
+2025-12-27 21:31:56.329 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,326 [INFO] Running flow in development mode.
+2025-12-27 21:31:56.330 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,329 [INFO] Loaded dataset: 1452 rows, 15 columns
+2025-12-27 21:31:56.330 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,330 [INFO] Removed index column 'Unnamed: 0'
+2025-12-27 21:31:56.331 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,331 [INFO] ✅ No missing values found - dataset is complete
+2025-12-27 21:31:56.333 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,333 [INFO] Filtered data for quadrant MXL: 372 rows (from 1452 total)
+2025-12-27 21:31:56.333 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,333 [INFO] Dataset prepared: 372 samples
+2025-12-27 21:31:56.333 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,333 [INFO] Quadrant distribution: {'MXL': 372}
+2025-12-27 21:31:56.333 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,333 [INFO] Unique subjects: 96
+2025-12-27 21:31:56.573 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,573 [INFO] ✅ Created new MLflow experiment: Dental_Appliance_lightgbm_MXL (ID: 211408752995720904)
+2025-12-27 21:31:56.647 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,573 [INFO] ℹ️  MLflow autologging disabled (using manual safe_log_metrics). Set MLFLOW_AUTOLOG_ENABLED=1 to enable autologging.
+2025-12-27 21:31:56.647 [1766853115030326/start/1 (pid 143485)] 2025-12-27 21:31:56,647 [INFO] ✅ MLflow run started: a10cac043d514c95830fff07d1bc2402
+2025-12-27 21:31:58.816 [1766853115030326/start/1 (pid 143485)] 🏃 View run 1766853115030326 at: http://127.0.0.1:5000/#/experiments/0/runs/a10cac043d514c95830fff07d1bc2402
+2025-12-27 21:31:59.085 [1766853115030326/start/1 (pid 143485)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:31:59.085 [1766853115030326/start/1 (pid 143485)] Task finished successfully.
+2025-12-27 21:31:59.087 [1766853115030326/cross_validation/2 (pid 143726)] Task is starting.
+2025-12-27 21:31:59.089 [1766853115030326/transform/3 (pid 143727)] Task is starting.
+2025-12-27 21:32:00.355 [1766853115030326/transform/3 (pid 143727)] 2025-12-27 21:32:00,354 [INFO] Transforming entire dataset for final model training with TARGET ENCODING...
+2025-12-27 21:32:00.356 [1766853115030326/cross_validation/2 (pid 143726)] 2025-12-27 21:32:00,356 [INFO] Filtered to subjects with exactly 4 rows (single quadrant mode)
+2025-12-27 21:32:00.356 [1766853115030326/cross_validation/2 (pid 143726)] 2025-12-27 21:32:00,356 [INFO] 5-fold CV on 87 subjects
+2025-12-27 21:32:00.357 [1766853115030326/cross_validation/2 (pid 143726)] 2025-12-27 21:32:00,356 [INFO] Fold 0 - train subjects: 65, test subjects: 22, train rows: 260, test rows: 88
+2025-12-27 21:32:00.357 [1766853115030326/cross_validation/2 (pid 143726)] 2025-12-27 21:32:00,357 [INFO] Fold 1 - train subjects: 65, test subjects: 22, train rows: 260, test rows: 88
+2025-12-27 21:32:00.357 [1766853115030326/cross_validation/2 (pid 143726)] 2025-12-27 21:32:00,357 [INFO] Fold 2 - train subjects: 65, test subjects: 22, train rows: 260, test rows: 88
+2025-12-27 21:32:00.357 [1766853115030326/cross_validation/2 (pid 143726)] 2025-12-27 21:32:00,357 [INFO] Fold 3 - train subjects: 66, test subjects: 21, train rows: 264, test rows: 84
+2025-12-27 21:32:00.358 [1766853115030326/transform/3 (pid 143727)] Warning: No categorical columns found. Calling 'transform' will only return input data.
+2025-12-27 21:32:00.360 [1766853115030326/transform/3 (pid 143727)] 2025-12-27 21:32:00,360 [INFO] ✓ Target encoded offset: classes=[0.02 0.03 0.04 0.05 0.06 0.07], encoded_range=[3.006419, 5.519032]
+2025-12-27 21:32:00.415 [1766853115030326/transform/3 (pid 143727)] 2025-12-27 21:32:00,410 [INFO] ✓ Target encoded thickness: classes=[1.  1.1], encoded_range=[0.143371, 0.605434]
+2025-12-27 21:32:00.458 [1766853115030326/transform/3 (pid 143727)] 2025-12-27 21:32:00,457 [INFO] ✓ Target encoded embrasure: classes=[1 2 3 4], encoded_range=[5.446160, 7.066012]
+2025-12-27 21:32:00.461 [1766853115030326/transform/3 (pid 143727)] 2025-12-27 21:32:00,461 [INFO] Transformation complete: X shape=(372, 26)
+2025-12-27 21:32:02.937 [1766853115030326/cross_validation/2 (pid 143726)] Foreach yields 4 child steps.
+2025-12-27 21:32:02.937 [1766853115030326/cross_validation/2 (pid 143726)] Task finished successfully.
+2025-12-27 21:32:02.940 [1766853115030326/transform_fold/4 (pid 144107)] Task is starting.
+2025-12-27 21:32:02.941 [1766853115030326/transform_fold/5 (pid 144108)] Task is starting.
+2025-12-27 21:32:02.942 [1766853115030326/transform_fold/6 (pid 144109)] Task is starting.
+2025-12-27 21:32:02.943 [1766853115030326/transform_fold/7 (pid 144110)] Task is starting.
+2025-12-27 21:32:03.075 [1766853115030326/transform/3 (pid 143727)] Task finished successfully.
+2025-12-27 21:32:03.078 [1766853115030326/train/8 (pid 144187)] Task is starting.
+2025-12-27 21:32:04.410 [1766853115030326/transform_fold/6 (pid 144109)] 2025-12-27 21:32:04,409 [INFO] Transforming fold 2 with TARGET ENCODING...
+2025-12-27 21:32:04.411 [1766853115030326/transform_fold/6 (pid 144109)] 2025-12-27 21:32:04,411 [INFO] ✓ Split completed: Train=260 rows, Test=88 rows
+2025-12-27 21:32:04.412 [1766853115030326/transform_fold/4 (pid 144107)] 2025-12-27 21:32:04,412 [INFO] Transforming fold 0 with TARGET ENCODING...
+2025-12-27 21:32:04.413 [1766853115030326/transform_fold/4 (pid 144107)] 2025-12-27 21:32:04,413 [INFO] ✓ Split completed: Train=260 rows, Test=88 rows
+2025-12-27 21:32:04.413 [1766853115030326/transform_fold/6 (pid 144109)] 2025-12-27 21:32:04,413 [INFO] 🎯 CLASSIFIER MODE: Using one-hot encoding for targets
+2025-12-27 21:32:04.415 [1766853115030326/transform_fold/4 (pid 144107)] 2025-12-27 21:32:04,415 [INFO] 🎯 CLASSIFIER MODE: Using one-hot encoding for targets
+2025-12-27 21:32:04.420 [1766853115030326/transform_fold/6 (pid 144109)] 2025-12-27 21:32:04,420 [INFO] ✅ One-hot encoded offset: 5 classes, train shape: (260, 5), test shape: (88, 5)
+2025-12-27 21:32:04.423 [1766853115030326/transform_fold/4 (pid 144107)] 2025-12-27 21:32:04,423 [INFO] ✅ One-hot encoded offset: 5 classes, train shape: (260, 5), test shape: (88, 5)
+2025-12-27 21:32:04.427 [1766853115030326/transform_fold/6 (pid 144109)] 2025-12-27 21:32:04,426 [INFO] ✅ One-hot encoded thickness: 2 classes, train shape: (260, 2), test shape: (88, 2)
+2025-12-27 21:32:04.429 [1766853115030326/transform_fold/4 (pid 144107)] 2025-12-27 21:32:04,429 [INFO] ✅ One-hot encoded thickness: 2 classes, train shape: (260, 2), test shape: (88, 2)
+2025-12-27 21:32:04.438 [1766853115030326/transform_fold/4 (pid 144107)] 2025-12-27 21:32:04,437 [INFO] ✅ One-hot encoded embrasure: 4 classes, train shape: (260, 4), test shape: (88, 4)
+2025-12-27 21:32:04.438 [1766853115030326/transform_fold/6 (pid 144109)] 2025-12-27 21:32:04,438 [INFO] ✅ One-hot encoded embrasure: 4 classes, train shape: (260, 4), test shape: (88, 4)
+2025-12-27 21:32:04.441 [1766853115030326/transform_fold/4 (pid 144107)] 2025-12-27 21:32:04,441 [INFO] ✓ Scaling completed: fit on train, applied to test
+2025-12-27 21:32:04.441 [1766853115030326/transform_fold/4 (pid 144107)] 2025-12-27 21:32:04,441 [INFO] ✓ Offset class weights: {2:1.436, 3:0.864, 4:1.079, 5:0.499, 6:4.262} (sample_weight_range=[0.502, 4.289])
+2025-12-27 21:32:04.441 [1766853115030326/transform_fold/4 (pid 144107)] 2025-12-27 21:32:04,441 [INFO] ✓ offset: classes=[2, 3, 4, 5, 6], proportions={2:0.138, 3:0.231, 4:0.185, 5:0.400, 6:0.046}, weight_range=[0.502, 4.289]
+2025-12-27 21:32:04.442 [1766853115030326/transform_fold/4 (pid 144107)] 2025-12-27 21:32:04,442 [INFO] ✓ thickness: classes=[1.0, 1.1], proportions={1.0:0.862, 1.1:0.138}, weight_range=[0.580, 3.611]
+2025-12-27 21:32:04.442 [1766853115030326/transform_fold/4 (pid 144107)] 2025-12-27 21:32:04,442 [INFO] ✓ embrasure: classes=[1, 2, 3, 4], proportions={1:0.246, 2:0.600, 3:0.123, 4:0.031}, weight_range=[0.417, 8.125]
+2025-12-27 21:32:04.443 [1766853115030326/transform_fold/4 (pid 144107)] 2025-12-27 21:32:04,442 [INFO] ✓ Transformation complete - Train: 260 samples, Test: 88 samples
+2025-12-27 21:32:04.443 [1766853115030326/transform_fold/6 (pid 144109)] 2025-12-27 21:32:04,443 [INFO] ✓ Scaling completed: fit on train, applied to test
+2025-12-27 21:32:04.443 [1766853115030326/transform_fold/6 (pid 144109)] 2025-12-27 21:32:04,443 [INFO] ✓ Offset class weights: {2:0.996, 3:1.079, 4:1.079, 5:0.481, 6:12.381} (sample_weight_range=[0.487, 12.535])
+2025-12-27 21:32:04.444 [1766853115030326/transform_fold/6 (pid 144109)] 2025-12-27 21:32:04,444 [INFO] ✓ offset: classes=[2, 3, 4, 5, 6], proportions={2:0.200, 3:0.185, 4:0.185, 5:0.415, 6:0.015}, weight_range=[0.487, 12.535]
+2025-12-27 21:32:04.445 [1766853115030326/transform_fold/6 (pid 144109)] 2025-12-27 21:32:04,444 [INFO] ✓ thickness: classes=[1.0, 1.1], proportions={1.0:0.800, 1.1:0.200}, weight_range=[0.625, 2.500]
+2025-12-27 21:32:04.445 [1766853115030326/transform_fold/6 (pid 144109)] 2025-12-27 21:32:04,445 [INFO] ✓ embrasure: classes=[1, 2, 3, 4], proportions={1:0.277, 2:0.538, 3:0.154, 4:0.031}, weight_range=[0.464, 8.125]
+2025-12-27 21:32:04.445 [1766853115030326/transform_fold/6 (pid 144109)] 2025-12-27 21:32:04,445 [INFO] ✓ Transformation complete - Train: 260 samples, Test: 88 samples
+2025-12-27 21:32:04.475 [1766853115030326/transform_fold/5 (pid 144108)] 2025-12-27 21:32:04,474 [INFO] Transforming fold 1 with TARGET ENCODING...
+2025-12-27 21:32:04.476 [1766853115030326/transform_fold/5 (pid 144108)] 2025-12-27 21:32:04,476 [INFO] ✓ Split completed: Train=260 rows, Test=88 rows
+2025-12-27 21:32:04.477 [1766853115030326/transform_fold/7 (pid 144110)] 2025-12-27 21:32:04,477 [INFO] Transforming fold 3 with TARGET ENCODING...
+2025-12-27 21:32:04.478 [1766853115030326/transform_fold/7 (pid 144110)] 2025-12-27 21:32:04,478 [INFO] ✓ Split completed: Train=264 rows, Test=84 rows
+2025-12-27 21:32:04.479 [1766853115030326/transform_fold/5 (pid 144108)] 2025-12-27 21:32:04,479 [INFO] 🎯 CLASSIFIER MODE: Using one-hot encoding for targets
+2025-12-27 21:32:04.481 [1766853115030326/transform_fold/7 (pid 144110)] 2025-12-27 21:32:04,481 [INFO] 🎯 CLASSIFIER MODE: Using one-hot encoding for targets
+2025-12-27 21:32:04.486 [1766853115030326/transform_fold/5 (pid 144108)] 2025-12-27 21:32:04,486 [INFO] ✅ One-hot encoded offset: 5 classes, train shape: (260, 5), test shape: (88, 5)
+2025-12-27 21:32:04.488 [1766853115030326/transform_fold/7 (pid 144110)] 2025-12-27 21:32:04,488 [INFO] ✅ One-hot encoded offset: 5 classes, train shape: (264, 5), test shape: (84, 5)
+2025-12-27 21:32:04.492 [1766853115030326/transform_fold/5 (pid 144108)] 2025-12-27 21:32:04,492 [INFO] ✅ One-hot encoded thickness: 2 classes, train shape: (260, 2), test shape: (88, 2)
+2025-12-27 21:32:04.495 [1766853115030326/transform_fold/7 (pid 144110)] 2025-12-27 21:32:04,495 [INFO] ✅ One-hot encoded thickness: 2 classes, train shape: (264, 2), test shape: (84, 2)
+2025-12-27 21:32:04.499 [1766853115030326/transform_fold/5 (pid 144108)] 2025-12-27 21:32:04,499 [INFO] ✅ One-hot encoded embrasure: 4 classes, train shape: (260, 4), test shape: (88, 4)
+2025-12-27 21:32:04.502 [1766853115030326/transform_fold/7 (pid 144110)] 2025-12-27 21:32:04,502 [INFO] ✅ One-hot encoded embrasure: 4 classes, train shape: (264, 4), test shape: (84, 4)
+2025-12-27 21:32:04.503 [1766853115030326/transform_fold/5 (pid 144108)] 2025-12-27 21:32:04,503 [INFO] ✓ Scaling completed: fit on train, applied to test
+2025-12-27 21:32:04.503 [1766853115030326/transform_fold/5 (pid 144108)] 2025-12-27 21:32:04,503 [INFO] ✓ Offset class weights: {2:1.294, 3:0.762, 4:1.844, 5:0.448, 6:6.341} (sample_weight_range=[0.451, 6.394])
+2025-12-27 21:32:04.503 [1766853115030326/transform_fold/5 (pid 144108)] 2025-12-27 21:32:04,503 [INFO] ✓ offset: classes=[2, 3, 4, 5, 6], proportions={2:0.154, 3:0.262, 4:0.108, 5:0.446, 6:0.031}, weight_range=[0.451, 6.394]
+2025-12-27 21:32:04.504 [1766853115030326/transform_fold/5 (pid 144108)] 2025-12-27 21:32:04,503 [INFO] ✓ thickness: classes=[1.0, 1.1], proportions={1.0:0.846, 1.1:0.154}, weight_range=[0.591, 3.250]
+2025-12-27 21:32:04.504 [1766853115030326/transform_fold/5 (pid 144108)] 2025-12-27 21:32:04,504 [INFO] ✓ embrasure: classes=[1, 2, 3, 4], proportions={1:0.246, 2:0.492, 3:0.215, 4:0.046}, weight_range=[0.508, 5.417]
+2025-12-27 21:32:04.504 [1766853115030326/transform_fold/5 (pid 144108)] 2025-12-27 21:32:04,504 [INFO] ✓ Transformation complete - Train: 260 samples, Test: 88 samples
+2025-12-27 21:32:04.505 [1766853115030326/transform_fold/7 (pid 144110)] 2025-12-27 21:32:04,505 [INFO] ✓ Scaling completed: fit on train, applied to test
+2025-12-27 21:32:04.505 [1766853115030326/transform_fold/7 (pid 144110)] 2025-12-27 21:32:04,505 [INFO] ✓ Offset class weights: {2:1.313, 3:0.822, 4:1.195, 5:0.507, 6:4.328} (sample_weight_range=[0.510, 4.355])
+2025-12-27 21:32:04.505 [1766853115030326/transform_fold/7 (pid 144110)] 2025-12-27 21:32:04,505 [INFO] ✓ offset: classes=[2, 3, 4, 5, 6], proportions={2:0.152, 3:0.242, 4:0.167, 5:0.394, 6:0.045}, weight_range=[0.510, 4.355]
+2025-12-27 21:32:04.506 [1766853115030326/transform_fold/7 (pid 144110)] 2025-12-27 21:32:04,505 [INFO] ✓ thickness: classes=[1.0, 1.1], proportions={1.0:0.848, 1.1:0.152}, weight_range=[0.589, 3.300]
+2025-12-27 21:32:04.506 [1766853115030326/transform_fold/7 (pid 144110)] 2025-12-27 21:32:04,506 [INFO] ✓ embrasure: classes=[1, 2, 3, 4], proportions={1:0.242, 2:0.576, 3:0.152, 4:0.030}, weight_range=[0.434, 8.250]
+2025-12-27 21:32:04.506 [1766853115030326/transform_fold/7 (pid 144110)] 2025-12-27 21:32:04,506 [INFO] ✓ Transformation complete - Train: 264 samples, Test: 84 samples
+2025-12-27 21:32:04.676 [1766853115030326/train/8 (pid 144187)] 2025-12-27 21:32:04,676 [INFO] Training final lightgbm model on target-encoded values...
+2025-12-27 21:32:04.722 [1766853115030326/transform_fold/6 (pid 144109)] Task finished successfully.
+2025-12-27 21:32:04.724 [1766853115030326/train_fold/9 (pid 144425)] Task is starting.
+2025-12-27 21:32:04.725 [1766853115030326/transform_fold/4 (pid 144107)] Task finished successfully.
+2025-12-27 21:32:04.726 [1766853115030326/train_fold/10 (pid 144426)] Task is starting.
+2025-12-27 21:32:04.779 [1766853115030326/transform_fold/5 (pid 144108)] Task finished successfully.
+2025-12-27 21:32:04.784 [1766853115030326/train_fold/11 (pid 144465)] Task is starting.
+2025-12-27 21:32:04.785 [1766853115030326/transform_fold/7 (pid 144110)] Task finished successfully.
+2025-12-27 21:32:04.796 [1766853115030326/train_fold/12 (pid 144466)] Task is starting.
+2025-12-27 21:32:05.402 [1766853115030326/train/8 (pid 144187)] 🏃 View run 1766853115030326 at: http://127.0.0.1:5000/#/experiments/0/runs/a10cac043d514c95830fff07d1bc2402
+2025-12-27 21:32:06.359 [1766853115030326/train_fold/9 (pid 144425)] 2025-12-27 21:32:06,359 [INFO] Training fold 2 with LIGHTGBM CLASSIFIERS...
+2025-12-27 21:32:06.473 [1766853115030326/train_fold/10 (pid 144426)] 2025-12-27 21:32:06,472 [INFO] Training fold 0 with LIGHTGBM CLASSIFIERS...
+2025-12-27 21:32:06.510 [1766853115030326/train_fold/11 (pid 144465)] 2025-12-27 21:32:06,510 [INFO] Training fold 1 with LIGHTGBM CLASSIFIERS...
+2025-12-27 21:32:06.553 [1766853115030326/train_fold/12 (pid 144466)] 2025-12-27 21:32:06,553 [INFO] Training fold 3 with LIGHTGBM CLASSIFIERS...
+2025-12-27 21:32:06.646 [1766853115030326/train_fold/9 (pid 144425)] 2025-12-27 21:32:06,646 [INFO] ✅ Nested run created for fold 2: 8451fd3a675944669b0864edd678b263
+2025-12-27 21:32:06.646 [1766853115030326/train_fold/9 (pid 144425)] 2025-12-27 21:32:06,646 [INFO] 🔧 HYPERPARAMETER TUNING ENABLED - Using Optuna + MLflow
+2025-12-27 21:32:06.646 [1766853115030326/train_fold/9 (pid 144425)] 2025-12-27 21:32:06,646 [INFO] Optimizing hyperparameters for offset...
+2025-12-27 21:32:06.648 [1766853115030326/train_fold/9 (pid 144425)] 2025-12-27 21:32:06,648 [WARNING] ⚠️  Could not stratify offset, using random split
+2025-12-27 21:32:06.732 [1766853115030326/train_fold/9 (pid 144425)] 2025-12-27 21:32:06,732 [INFO] 🔍 Starting hyperparameter optimization for offset using lightgbm...
+2025-12-27 21:32:06.733 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:06,733] A new study created in memory with name: offset_hyperopt_lightgbm
+2025-12-27 21:32:06.733 [1766853115030326/train_fold/9 (pid 144425)] 2025-12-27 21:32:06,733 [INFO] Running 20 trials for offset using lightgbm with early stopping...
+2025-12-27 21:32:06.773 [1766853115030326/train_fold/10 (pid 144426)] 2025-12-27 21:32:06,773 [INFO] ✅ Nested run created for fold 0: cf3535f65e66438ab5d29c74f1e76e22
+2025-12-27 21:32:06.773 [1766853115030326/train_fold/10 (pid 144426)] 2025-12-27 21:32:06,773 [INFO] 🔧 HYPERPARAMETER TUNING ENABLED - Using Optuna + MLflow
+2025-12-27 21:32:06.773 [1766853115030326/train_fold/10 (pid 144426)] 2025-12-27 21:32:06,773 [INFO] Optimizing hyperparameters for offset...
+2025-12-27 21:32:06.775 [1766853115030326/train_fold/10 (pid 144426)] 2025-12-27 21:32:06,775 [WARNING] ⚠️  Could not stratify offset, using random split
+2025-12-27 21:32:06.832 [1766853115030326/train_fold/11 (pid 144465)] 2025-12-27 21:32:06,831 [INFO] ✅ Nested run created for fold 1: e2d1542903f3430cbb8cf3c670ae7279
+2025-12-27 21:32:06.832 [1766853115030326/train_fold/11 (pid 144465)] 2025-12-27 21:32:06,832 [INFO] 🔧 HYPERPARAMETER TUNING ENABLED - Using Optuna + MLflow
+2025-12-27 21:32:06.832 [1766853115030326/train_fold/11 (pid 144465)] 2025-12-27 21:32:06,832 [INFO] Optimizing hyperparameters for offset...
+2025-12-27 21:32:06.834 [1766853115030326/train_fold/11 (pid 144465)] 2025-12-27 21:32:06,834 [WARNING] ⚠️  Could not stratify offset, using random split
+2025-12-27 21:32:06.874 [1766853115030326/train_fold/10 (pid 144426)] 2025-12-27 21:32:06,874 [INFO] 🔍 Starting hyperparameter optimization for offset using lightgbm...
+2025-12-27 21:32:06.875 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:06,875] A new study created in memory with name: offset_hyperopt_lightgbm
+2025-12-27 21:32:06.875 [1766853115030326/train_fold/10 (pid 144426)] 2025-12-27 21:32:06,875 [INFO] Running 20 trials for offset using lightgbm with early stopping...
+2025-12-27 21:32:06.894 [1766853115030326/train_fold/12 (pid 144466)] 2025-12-27 21:32:06,894 [INFO] ✅ Nested run created for fold 3: 257417ab32a8424da6d1794e8dd7ad60
+2025-12-27 21:32:06.894 [1766853115030326/train_fold/12 (pid 144466)] 2025-12-27 21:32:06,894 [INFO] 🔧 HYPERPARAMETER TUNING ENABLED - Using Optuna + MLflow
+2025-12-27 21:32:06.895 [1766853115030326/train_fold/12 (pid 144466)] 2025-12-27 21:32:06,894 [INFO] Optimizing hyperparameters for offset...
+2025-12-27 21:32:06.897 [1766853115030326/train_fold/12 (pid 144466)] 2025-12-27 21:32:06,897 [WARNING] ⚠️  Could not stratify offset, using random split
+2025-12-27 21:32:06.946 [1766853115030326/train_fold/11 (pid 144465)] 2025-12-27 21:32:06,946 [INFO] 🔍 Starting hyperparameter optimization for offset using lightgbm...
+2025-12-27 21:32:06.947 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:06,947] A new study created in memory with name: offset_hyperopt_lightgbm
+2025-12-27 21:32:06.950 [1766853115030326/train_fold/11 (pid 144465)] 2025-12-27 21:32:06,947 [INFO] Running 20 trials for offset using lightgbm with early stopping...
+2025-12-27 21:32:07.000 [1766853115030326/train_fold/12 (pid 144466)] 2025-12-27 21:32:07,000 [INFO] 🔍 Starting hyperparameter optimization for offset using lightgbm...
+2025-12-27 21:32:07.001 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:07,001] A new study created in memory with name: offset_hyperopt_lightgbm
+2025-12-27 21:32:07.002 [1766853115030326/train_fold/12 (pid 144466)] 2025-12-27 21:32:07,002 [INFO] Running 20 trials for offset using lightgbm with early stopping...
+2025-12-27 21:32:07.773 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_0 at: http://127.0.0.1:5000/#/experiments/0/runs/1983737742634ad4bd5753ffc7145bc3
+2025-12-27 21:32:07.786 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:07,786] Trial 0 finished with value: 0.5576923076923077 and parameters: {'n_estimators': 250, 'max_depth': 8, 'learning_rate': 0.08960785365368121, 'num_leaves': 68, 'min_child_samples': 9, 'subsample': 0.662397808134481, 'colsample_bytree': 0.6232334448672797, 'reg_alpha': 1.745734676972377, 'reg_lambda': 1.2421185223120967}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:08.046 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_0 at: http://127.0.0.1:5000/#/experiments/0/runs/27f2630b1f3843ab9fdc5a4d5acd1193
+2025-12-27 21:32:08.064 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:08,064] Trial 0 finished with value: 0.5769230769230769 and parameters: {'n_estimators': 250, 'max_depth': 8, 'learning_rate': 0.08960785365368121, 'num_leaves': 68, 'min_child_samples': 9, 'subsample': 0.662397808134481, 'colsample_bytree': 0.6232334448672797, 'reg_alpha': 1.745734676972377, 'reg_lambda': 1.2421185223120967}. Best is trial 0 with value: 0.5769230769230769.
+2025-12-27 21:32:08.100 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_0 at: http://127.0.0.1:5000/#/experiments/0/runs/7b8232a0d8164ee3b81f31040eabc4de
+2025-12-27 21:32:08.110 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:08,110] Trial 0 finished with value: 0.46153846153846156 and parameters: {'n_estimators': 250, 'max_depth': 8, 'learning_rate': 0.08960785365368121, 'num_leaves': 68, 'min_child_samples': 9, 'subsample': 0.662397808134481, 'colsample_bytree': 0.6232334448672797, 'reg_alpha': 1.745734676972377, 'reg_lambda': 1.2421185223120967}. Best is trial 0 with value: 0.46153846153846156.
+2025-12-27 21:32:08.215 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_0 at: http://127.0.0.1:5000/#/experiments/0/runs/1c4a400bc5574de28fdbc8a4953bc827
+2025-12-27 21:32:08.229 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:08,227] Trial 0 finished with value: 0.5094339622641509 and parameters: {'n_estimators': 250, 'max_depth': 8, 'learning_rate': 0.08960785365368121, 'num_leaves': 68, 'min_child_samples': 9, 'subsample': 0.662397808134481, 'colsample_bytree': 0.6232334448672797, 'reg_alpha': 1.745734676972377, 'reg_lambda': 1.2421185223120967}. Best is trial 0 with value: 0.5094339622641509.
+2025-12-27 21:32:08.570 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:08.571 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_1 at: http://127.0.0.1:5000/#/experiments/0/runs/c5bc22767cf74b0fbd0f9240d6c926f1
+2025-12-27 21:32:08.582 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:08,582] Trial 1 finished with value: 0.5384615384615384 and parameters: {'n_estimators': 383, 'max_depth': 3, 'learning_rate': 0.18276027831785724, 'num_leaves': 87, 'min_child_samples': 10, 'subsample': 0.6727299868828402, 'colsample_bytree': 0.6733618039413735, 'reg_alpha': 0.6780602616231216, 'reg_lambda': 1.097037220101252}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:08.756 [1766853115030326/train/8 (pid 144187)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:08.756 [1766853115030326/train/8 (pid 144187)] Task finished successfully.
+2025-12-27 21:32:09.113 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:09.113 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_1 at: http://127.0.0.1:5000/#/experiments/0/runs/7f0ac1e53acf4723820cf57b8f7bd7e4
+2025-12-27 21:32:09.134 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:09,133] Trial 1 finished with value: 0.5576923076923077 and parameters: {'n_estimators': 383, 'max_depth': 3, 'learning_rate': 0.18276027831785724, 'num_leaves': 87, 'min_child_samples': 10, 'subsample': 0.6727299868828402, 'colsample_bytree': 0.6733618039413735, 'reg_alpha': 0.6780602616231216, 'reg_lambda': 1.097037220101252}. Best is trial 0 with value: 0.5769230769230769.
+2025-12-27 21:32:09.161 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:09.161 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_1 at: http://127.0.0.1:5000/#/experiments/0/runs/5bafdbd4170a4ad1bb7baf83d8f8ac4f
+2025-12-27 21:32:09.171 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:09,170] Trial 1 finished with value: 0.4230769230769231 and parameters: {'n_estimators': 383, 'max_depth': 3, 'learning_rate': 0.18276027831785724, 'num_leaves': 87, 'min_child_samples': 10, 'subsample': 0.6727299868828402, 'colsample_bytree': 0.6733618039413735, 'reg_alpha': 0.6780602616231216, 'reg_lambda': 1.097037220101252}. Best is trial 0 with value: 0.46153846153846156.
+2025-12-27 21:32:09.252 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:09.252 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_1 at: http://127.0.0.1:5000/#/experiments/0/runs/ac0c4e5d77484b929be1be18380fa921
+2025-12-27 21:32:09.263 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:09,263] Trial 1 finished with value: 0.49056603773584906 and parameters: {'n_estimators': 383, 'max_depth': 3, 'learning_rate': 0.18276027831785724, 'num_leaves': 87, 'min_child_samples': 10, 'subsample': 0.6727299868828402, 'colsample_bytree': 0.6733618039413735, 'reg_alpha': 0.6780602616231216, 'reg_lambda': 1.097037220101252}. Best is trial 0 with value: 0.5094339622641509.
+2025-12-27 21:32:09.534 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:09.534 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_2 at: http://127.0.0.1:5000/#/experiments/0/runs/1c830a7b274d4dcf98fe7a532ebc4125
+2025-12-27 21:32:09.545 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:09,545] Trial 2 finished with value: 0.5384615384615384 and parameters: {'n_estimators': 273, 'max_depth': 4, 'learning_rate': 0.06252287916406217, 'num_leaves': 31, 'min_child_samples': 12, 'subsample': 0.7465447373174767, 'colsample_bytree': 0.7824279936868144, 'reg_alpha': 1.5918343266467259, 'reg_lambda': 0.4793801861008835}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:10.251 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:10.251 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_2 at: http://127.0.0.1:5000/#/experiments/0/runs/bd921e74997d48d2abfab5555171d525
+2025-12-27 21:32:10.263 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:10,263] Trial 2 finished with value: 0.5769230769230769 and parameters: {'n_estimators': 273, 'max_depth': 4, 'learning_rate': 0.06252287916406217, 'num_leaves': 31, 'min_child_samples': 12, 'subsample': 0.7465447373174767, 'colsample_bytree': 0.7824279936868144, 'reg_alpha': 1.5918343266467259, 'reg_lambda': 0.4793801861008835}. Best is trial 0 with value: 0.5769230769230769.
+2025-12-27 21:32:10.334 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:10.335 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_2 at: http://127.0.0.1:5000/#/experiments/0/runs/b2f557a46dd94013bc0cdf4347c3aa4c
+2025-12-27 21:32:10.346 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:10,346] Trial 2 finished with value: 0.4230769230769231 and parameters: {'n_estimators': 273, 'max_depth': 4, 'learning_rate': 0.06252287916406217, 'num_leaves': 31, 'min_child_samples': 12, 'subsample': 0.7465447373174767, 'colsample_bytree': 0.7824279936868144, 'reg_alpha': 1.5918343266467259, 'reg_lambda': 0.4793801861008835}. Best is trial 0 with value: 0.46153846153846156.
+2025-12-27 21:32:10.502 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:10.502 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_2 at: http://127.0.0.1:5000/#/experiments/0/runs/858aa775885c4e42b045f9c2d74309fa
+2025-12-27 21:32:10.512 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:10,512] Trial 2 finished with value: 0.5094339622641509 and parameters: {'n_estimators': 273, 'max_depth': 4, 'learning_rate': 0.06252287916406217, 'num_leaves': 31, 'min_child_samples': 12, 'subsample': 0.7465447373174767, 'colsample_bytree': 0.7824279936868144, 'reg_alpha': 1.5918343266467259, 'reg_lambda': 0.4793801861008835}. Best is trial 0 with value: 0.5094339622641509.
+2025-12-27 21:32:12.329 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:12.329 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_3 at: http://127.0.0.1:5000/#/experiments/0/runs/2688319f74034c06961d782065049b9e
+2025-12-27 21:32:12.341 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:12,340] Trial 3 finished with value: 0.5576923076923077 and parameters: {'n_estimators': 306, 'max_depth': 6, 'learning_rate': 0.011492999300221412, 'num_leaves': 69, 'min_child_samples': 9, 'subsample': 0.6260206371941118, 'colsample_bytree': 0.9795542149013333, 'reg_alpha': 1.9347008628416629, 'reg_lambda': 1.6359549614212763}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:12.981 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:12.981 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_3 at: http://127.0.0.1:5000/#/experiments/0/runs/4c2311d532774afda39b0e516dbafd4d
+2025-12-27 21:32:12.993 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:12,992] Trial 3 finished with value: 0.6153846153846154 and parameters: {'n_estimators': 306, 'max_depth': 6, 'learning_rate': 0.011492999300221412, 'num_leaves': 69, 'min_child_samples': 9, 'subsample': 0.6260206371941118, 'colsample_bytree': 0.9795542149013333, 'reg_alpha': 1.9347008628416629, 'reg_lambda': 1.6359549614212763}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:13.166 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:13.166 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_4 at: http://127.0.0.1:5000/#/experiments/0/runs/8ab9a5fcc39b4dc3917773183795d230
+2025-12-27 21:32:13.177 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:13,177] Trial 4 finished with value: 0.5192307692307693 and parameters: {'n_estimators': 222, 'max_depth': 3, 'learning_rate': 0.07766184280392888, 'num_leaves': 55, 'min_child_samples': 8, 'subsample': 0.798070764044508, 'colsample_bytree': 0.6137554084460873, 'reg_alpha': 1.8277087639496858, 'reg_lambda': 0.5916819650400321}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:13.527 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:13.527 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_3 at: http://127.0.0.1:5000/#/experiments/0/runs/2b408934b7cb462c948abe09323eabf6
+2025-12-27 21:32:13.538 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:13,538] Trial 3 finished with value: 0.5283018867924528 and parameters: {'n_estimators': 306, 'max_depth': 6, 'learning_rate': 0.011492999300221412, 'num_leaves': 69, 'min_child_samples': 9, 'subsample': 0.6260206371941118, 'colsample_bytree': 0.9795542149013333, 'reg_alpha': 1.9347008628416629, 'reg_lambda': 1.6359549614212763}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:13.819 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:13.820 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_4 at: http://127.0.0.1:5000/#/experiments/0/runs/ce6643db96b04b8b834b1db09972dafa
+2025-12-27 21:32:13.830 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:13,830] Trial 4 finished with value: 0.5961538461538461 and parameters: {'n_estimators': 222, 'max_depth': 3, 'learning_rate': 0.07766184280392888, 'num_leaves': 55, 'min_child_samples': 8, 'subsample': 0.798070764044508, 'colsample_bytree': 0.6137554084460873, 'reg_alpha': 1.8277087639496858, 'reg_lambda': 0.5916819650400321}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:14.276 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:14.276 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_3 at: http://127.0.0.1:5000/#/experiments/0/runs/7d25cef7c5354a7dabe988ca993f6d63
+2025-12-27 21:32:14.289 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:14,289] Trial 3 finished with value: 0.46153846153846156 and parameters: {'n_estimators': 306, 'max_depth': 6, 'learning_rate': 0.011492999300221412, 'num_leaves': 69, 'min_child_samples': 9, 'subsample': 0.6260206371941118, 'colsample_bytree': 0.9795542149013333, 'reg_alpha': 1.9347008628416629, 'reg_lambda': 1.6359549614212763}. Best is trial 0 with value: 0.46153846153846156.
+2025-12-27 21:32:14.429 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:14.430 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_4 at: http://127.0.0.1:5000/#/experiments/0/runs/38204ebe35574d48877df3a021c5a837
+2025-12-27 21:32:14.442 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:14,442] Trial 4 finished with value: 0.5283018867924528 and parameters: {'n_estimators': 222, 'max_depth': 3, 'learning_rate': 0.07766184280392888, 'num_leaves': 55, 'min_child_samples': 8, 'subsample': 0.798070764044508, 'colsample_bytree': 0.6137554084460873, 'reg_alpha': 1.8277087639496858, 'reg_lambda': 0.5916819650400321}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:14.791 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:14.791 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_5 at: http://127.0.0.1:5000/#/experiments/0/runs/562f6ccadf5f4ebe9bdc5b14c03ffc1d
+2025-12-27 21:32:14.803 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:14,802] Trial 5 finished with value: 0.5384615384615384 and parameters: {'n_estimators': 365, 'max_depth': 4, 'learning_rate': 0.04749239763680407, 'num_leaves': 64, 'min_child_samples': 9, 'subsample': 0.9878338511058234, 'colsample_bytree': 0.9100531293444458, 'reg_alpha': 1.8850479889719594, 'reg_lambda': 1.8001719658125328}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:15.151 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:15.151 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_4 at: http://127.0.0.1:5000/#/experiments/0/runs/c2bdc6f30de446ab9f391a309aeb0fd1
+2025-12-27 21:32:15.162 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:15,162] Trial 4 finished with value: 0.4807692307692308 and parameters: {'n_estimators': 222, 'max_depth': 3, 'learning_rate': 0.07766184280392888, 'num_leaves': 55, 'min_child_samples': 8, 'subsample': 0.798070764044508, 'colsample_bytree': 0.6137554084460873, 'reg_alpha': 1.8277087639496858, 'reg_lambda': 0.5916819650400321}. Best is trial 4 with value: 0.4807692307692308.
+2025-12-27 21:32:15.223 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:15.223 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_5 at: http://127.0.0.1:5000/#/experiments/0/runs/5da1173c335f46098b366fcee2f3a273
+2025-12-27 21:32:15.234 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:15,234] Trial 5 finished with value: 0.5769230769230769 and parameters: {'n_estimators': 365, 'max_depth': 4, 'learning_rate': 0.04749239763680407, 'num_leaves': 64, 'min_child_samples': 9, 'subsample': 0.9878338511058234, 'colsample_bytree': 0.9100531293444458, 'reg_alpha': 1.8850479889719594, 'reg_lambda': 1.8001719658125328}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:16.079 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:16.079 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_5 at: http://127.0.0.1:5000/#/experiments/0/runs/38ef2dc596b64fb490c5e615003406b4
+2025-12-27 21:32:16.091 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:16,091] Trial 5 finished with value: 0.5283018867924528 and parameters: {'n_estimators': 365, 'max_depth': 4, 'learning_rate': 0.04749239763680407, 'num_leaves': 64, 'min_child_samples': 9, 'subsample': 0.9878338511058234, 'colsample_bytree': 0.9100531293444458, 'reg_alpha': 1.8850479889719594, 'reg_lambda': 1.8001719658125328}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:16.867 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:16.867 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_5 at: http://127.0.0.1:5000/#/experiments/0/runs/ae353d045d50400b8fcc395c87f717c5
+2025-12-27 21:32:16.880 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:16,879] Trial 5 finished with value: 0.5192307692307693 and parameters: {'n_estimators': 365, 'max_depth': 4, 'learning_rate': 0.04749239763680407, 'num_leaves': 64, 'min_child_samples': 9, 'subsample': 0.9878338511058234, 'colsample_bytree': 0.9100531293444458, 'reg_alpha': 1.8850479889719594, 'reg_lambda': 1.8001719658125328}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:19.459 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:19.459 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_6 at: http://127.0.0.1:5000/#/experiments/0/runs/e7a4537b9fac44f3ab6583292cf40000
+2025-12-27 21:32:19.471 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:19,471] Trial 6 finished with value: 0.5384615384615384 and parameters: {'n_estimators': 339, 'max_depth': 8, 'learning_rate': 0.01303561122512888, 'num_leaves': 35, 'min_child_samples': 6, 'subsample': 0.7301321323053057, 'colsample_bytree': 0.7554709158757928, 'reg_alpha': 0.6155631603704022, 'reg_lambda': 1.6746012673886657}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:19.866 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:19.866 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_6 at: http://127.0.0.1:5000/#/experiments/0/runs/674b5bd2e53f49038b54a53f6e378cc9
+2025-12-27 21:32:19.877 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:19,877] Trial 6 finished with value: 0.5576923076923077 and parameters: {'n_estimators': 339, 'max_depth': 8, 'learning_rate': 0.01303561122512888, 'num_leaves': 35, 'min_child_samples': 6, 'subsample': 0.7301321323053057, 'colsample_bytree': 0.7554709158757928, 'reg_alpha': 0.6155631603704022, 'reg_lambda': 1.6746012673886657}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:20.839 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:20.839 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_7 at: http://127.0.0.1:5000/#/experiments/0/runs/629d778c3e8a4d71b0b7b9db9a11f16e
+2025-12-27 21:32:20.849 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:20,849] Trial 7 finished with value: 0.5384615384615384 and parameters: {'n_estimators': 243, 'max_depth': 4, 'learning_rate': 0.05082341959721458, 'num_leaves': 31, 'min_child_samples': 25, 'subsample': 0.6298202574719083, 'colsample_bytree': 0.9947547746402069, 'reg_alpha': 1.5672650616636492, 'reg_lambda': 0.4775597949149275}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:20.982 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:20.982 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_7 at: http://127.0.0.1:5000/#/experiments/0/runs/256a9ea3896048558992cc3bebc4a31c
+2025-12-27 21:32:20.999 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:20,998] Trial 7 finished with value: 0.5769230769230769 and parameters: {'n_estimators': 243, 'max_depth': 4, 'learning_rate': 0.05082341959721458, 'num_leaves': 31, 'min_child_samples': 25, 'subsample': 0.6298202574719083, 'colsample_bytree': 0.9947547746402069, 'reg_alpha': 1.5672650616636492, 'reg_lambda': 0.4775597949149275}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:21.119 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:21.119 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_6 at: http://127.0.0.1:5000/#/experiments/0/runs/bf5800b713f84819940ca82a62ff66cb
+2025-12-27 21:32:21.130 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:21,130] Trial 6 finished with value: 0.5094339622641509 and parameters: {'n_estimators': 339, 'max_depth': 8, 'learning_rate': 0.01303561122512888, 'num_leaves': 35, 'min_child_samples': 6, 'subsample': 0.7301321323053057, 'colsample_bytree': 0.7554709158757928, 'reg_alpha': 0.6155631603704022, 'reg_lambda': 1.6746012673886657}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:21.525 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:21.525 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_8 at: http://127.0.0.1:5000/#/experiments/0/runs/d414b191e9b0464eb98b86b876b98183
+2025-12-27 21:32:21.536 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:21,536] Trial 8 finished with value: 0.5576923076923077 and parameters: {'n_estimators': 102, 'max_depth': 7, 'learning_rate': 0.08310795711416077, 'num_leaves': 79, 'min_child_samples': 25, 'subsample': 0.6296178606936361, 'colsample_bytree': 0.7433862914177091, 'reg_alpha': 0.3201512130977464, 'reg_lambda': 1.7398965091636278}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:21.709 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:21.710 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_6 at: http://127.0.0.1:5000/#/experiments/0/runs/7db0b3a70b424239823ccb358ce80298
+2025-12-27 21:32:21.720 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:21,720] Trial 6 finished with value: 0.4423076923076923 and parameters: {'n_estimators': 339, 'max_depth': 8, 'learning_rate': 0.01303561122512888, 'num_leaves': 35, 'min_child_samples': 6, 'subsample': 0.7301321323053057, 'colsample_bytree': 0.7554709158757928, 'reg_alpha': 0.6155631603704022, 'reg_lambda': 1.6746012673886657}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:21.751 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:21.751 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_8 at: http://127.0.0.1:5000/#/experiments/0/runs/78ea5f3ba84142dc811f206374379d15
+2025-12-27 21:32:21.762 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:21,762] Trial 8 finished with value: 0.5576923076923077 and parameters: {'n_estimators': 102, 'max_depth': 7, 'learning_rate': 0.08310795711416077, 'num_leaves': 79, 'min_child_samples': 25, 'subsample': 0.6296178606936361, 'colsample_bytree': 0.7433862914177091, 'reg_alpha': 0.3201512130977464, 'reg_lambda': 1.7398965091636278}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:22.451 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:22.451 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_7 at: http://127.0.0.1:5000/#/experiments/0/runs/245056e7eb9c4d47a9a2290e96b804d7
+2025-12-27 21:32:22.465 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:22,465] Trial 7 finished with value: 0.5283018867924528 and parameters: {'n_estimators': 243, 'max_depth': 4, 'learning_rate': 0.05082341959721458, 'num_leaves': 31, 'min_child_samples': 25, 'subsample': 0.6298202574719083, 'colsample_bytree': 0.9947547746402069, 'reg_alpha': 1.5672650616636492, 'reg_lambda': 0.4775597949149275}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:23.075 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:23.075 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_7 at: http://127.0.0.1:5000/#/experiments/0/runs/58ddb85d27304af8b8ac182941c43a7d
+2025-12-27 21:32:23.085 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:23,085] Trial 7 finished with value: 0.46153846153846156 and parameters: {'n_estimators': 243, 'max_depth': 4, 'learning_rate': 0.05082341959721458, 'num_leaves': 31, 'min_child_samples': 25, 'subsample': 0.6298202574719083, 'colsample_bytree': 0.9947547746402069, 'reg_alpha': 1.5672650616636492, 'reg_lambda': 0.4775597949149275}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:23.278 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:23.278 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_8 at: http://127.0.0.1:5000/#/experiments/0/runs/171b74ca658b40ee9fd3eae06eb59693
+2025-12-27 21:32:23.289 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:23,288] Trial 8 finished with value: 0.4716981132075472 and parameters: {'n_estimators': 102, 'max_depth': 7, 'learning_rate': 0.08310795711416077, 'num_leaves': 79, 'min_child_samples': 25, 'subsample': 0.6296178606936361, 'colsample_bytree': 0.7433862914177091, 'reg_alpha': 0.3201512130977464, 'reg_lambda': 1.7398965091636278}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:23.931 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:23.931 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_8 at: http://127.0.0.1:5000/#/experiments/0/runs/c63693846956475e8ba61281f3f19027
+2025-12-27 21:32:23.947 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:23,947] Trial 8 finished with value: 0.4230769230769231 and parameters: {'n_estimators': 102, 'max_depth': 7, 'learning_rate': 0.08310795711416077, 'num_leaves': 79, 'min_child_samples': 25, 'subsample': 0.6296178606936361, 'colsample_bytree': 0.7433862914177091, 'reg_alpha': 0.3201512130977464, 'reg_lambda': 1.7398965091636278}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:24.000 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:24.000 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_9 at: http://127.0.0.1:5000/#/experiments/0/runs/1322a38e4ca34bb6a9fe1b111b636107
+2025-12-27 21:32:24.011 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:24,011] Trial 9 finished with value: 0.5384615384615384 and parameters: {'n_estimators': 349, 'max_depth': 4, 'learning_rate': 0.012097379927033842, 'num_leaves': 45, 'min_child_samples': 13, 'subsample': 0.8918424713352255, 'colsample_bytree': 0.8550229885420852, 'reg_alpha': 1.7857042108950205, 'reg_lambda': 0.9972083578077036}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:24.477 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:24.477 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_9 at: http://127.0.0.1:5000/#/experiments/0/runs/0b4ac187bc5448619aa71c7917de25b3
+2025-12-27 21:32:24.490 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:24,490] Trial 9 finished with value: 0.5961538461538461 and parameters: {'n_estimators': 349, 'max_depth': 4, 'learning_rate': 0.012097379927033842, 'num_leaves': 45, 'min_child_samples': 13, 'subsample': 0.8918424713352255, 'colsample_bytree': 0.8550229885420852, 'reg_alpha': 1.7857042108950205, 'reg_lambda': 0.9972083578077036}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:26.250 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:26.250 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_9 at: http://127.0.0.1:5000/#/experiments/0/runs/16ad4b78e206450ba2a660cbbc8a8bca
+2025-12-27 21:32:26.260 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:26,260] Trial 9 finished with value: 0.5094339622641509 and parameters: {'n_estimators': 349, 'max_depth': 4, 'learning_rate': 0.012097379927033842, 'num_leaves': 45, 'min_child_samples': 13, 'subsample': 0.8918424713352255, 'colsample_bytree': 0.8550229885420852, 'reg_alpha': 1.7857042108950205, 'reg_lambda': 0.9972083578077036}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:26.736 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:26.736 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_9 at: http://127.0.0.1:5000/#/experiments/0/runs/e2bcd960b9e84680a3a59db597b95460
+2025-12-27 21:32:26.751 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:26,750] Trial 9 finished with value: 0.4807692307692308 and parameters: {'n_estimators': 349, 'max_depth': 4, 'learning_rate': 0.012097379927033842, 'num_leaves': 45, 'min_child_samples': 13, 'subsample': 0.8918424713352255, 'colsample_bytree': 0.8550229885420852, 'reg_alpha': 1.7857042108950205, 'reg_lambda': 0.9972083578077036}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:26.960 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:26.960 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_10 at: http://127.0.0.1:5000/#/experiments/0/runs/094b625b411d4a5aa8aef49ff1225536
+2025-12-27 21:32:26.973 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:26,973] Trial 10 finished with value: 0.5576923076923077 and parameters: {'n_estimators': 478, 'max_depth': 8, 'learning_rate': 0.02513734458845407, 'num_leaves': 95, 'min_child_samples': 18, 'subsample': 0.876098829427658, 'colsample_bytree': 0.6060576948411027, 'reg_alpha': 1.2844153853959843, 'reg_lambda': 1.1840409432751982}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:27.778 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:27.778 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_10 at: http://127.0.0.1:5000/#/experiments/0/runs/d90262eb5d2b460a83f56f5139b7a27d
+2025-12-27 21:32:27.789 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:27,789] Trial 10 finished with value: 0.5769230769230769 and parameters: {'n_estimators': 478, 'max_depth': 6, 'learning_rate': 0.021495455344326352, 'num_leaves': 95, 'min_child_samples': 18, 'subsample': 0.876098829427658, 'colsample_bytree': 0.9892334285949389, 'reg_alpha': 1.2398397099438945, 'reg_lambda': 1.3501281514449697}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:27.809 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:27.809 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_11 at: http://127.0.0.1:5000/#/experiments/0/runs/c54599e059d7436690f8dac15f1cd12e
+2025-12-27 21:32:27.822 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:27,819] Trial 11 finished with value: 0.5 and parameters: {'n_estimators': 172, 'max_depth': 6, 'learning_rate': 0.13540080806350735, 'num_leaves': 68, 'min_child_samples': 18, 'subsample': 0.6080212929243088, 'colsample_bytree': 0.9777271173783676, 'reg_alpha': 1.1892528575373353, 'reg_lambda': 1.4444089493056416}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:29.118 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:29.118 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_11 at: http://127.0.0.1:5000/#/experiments/0/runs/4b40e776074b4b10bc22ae84d2a848e8
+2025-12-27 21:32:29.129 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:29,129] Trial 11 finished with value: 0.5576923076923077 and parameters: {'n_estimators': 161, 'max_depth': 6, 'learning_rate': 0.02621557384674245, 'num_leaves': 52, 'min_child_samples': 17, 'subsample': 0.8256184334279585, 'colsample_bytree': 0.8842471016101631, 'reg_alpha': 1.2536501206631288, 'reg_lambda': 0.12206486301769509}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:29.775 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:29.775 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_12 at: http://127.0.0.1:5000/#/experiments/0/runs/aa0c7e6c0cd3490ab7dbcc06261ec4f3
+2025-12-27 21:32:29.787 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:29,787] Trial 12 finished with value: 0.5576923076923077 and parameters: {'n_estimators': 189, 'max_depth': 5, 'learning_rate': 0.15361407513850092, 'num_leaves': 73, 'min_child_samples': 5, 'subsample': 0.7509977141542071, 'colsample_bytree': 0.6109115312676638, 'reg_alpha': 1.9816561778099544, 'reg_lambda': 0.7514311618391172}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:29.960 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:29.960 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_10 at: http://127.0.0.1:5000/#/experiments/0/runs/650605f8618944128d8873e263505779
+2025-12-27 21:32:29.971 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:29,971] Trial 10 finished with value: 0.4230769230769231 and parameters: {'n_estimators': 486, 'max_depth': 5, 'learning_rate': 0.02632676257974289, 'num_leaves': 95, 'min_child_samples': 18, 'subsample': 0.9630659181130071, 'colsample_bytree': 0.8921467580828039, 'reg_alpha': 1.251949153772979, 'reg_lambda': 1.9428024180507317}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:29.989 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:29.989 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_12 at: http://127.0.0.1:5000/#/experiments/0/runs/35d2be5e17ad4a2893fa2836746b08ae
+2025-12-27 21:32:30.001 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:30,000] Trial 12 finished with value: 0.5384615384615384 and parameters: {'n_estimators': 184, 'max_depth': 6, 'learning_rate': 0.0252059486205893, 'num_leaves': 75, 'min_child_samples': 5, 'subsample': 0.6948324919962878, 'colsample_bytree': 0.8510571781023799, 'reg_alpha': 1.9893347448846563, 'reg_lambda': 1.3994664547074755}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:30.319 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:30.319 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_10 at: http://127.0.0.1:5000/#/experiments/0/runs/26791c436fb849e7b7d8646ca5592213
+2025-12-27 21:32:30.331 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:30,331] Trial 10 finished with value: 0.4716981132075472 and parameters: {'n_estimators': 478, 'max_depth': 6, 'learning_rate': 0.021495455344326352, 'num_leaves': 95, 'min_child_samples': 18, 'subsample': 0.876098829427658, 'colsample_bytree': 0.9892334285949389, 'reg_alpha': 1.2398397099438945, 'reg_lambda': 1.3501281514449697}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:31.116 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:31.116 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_11 at: http://127.0.0.1:5000/#/experiments/0/runs/e18af6f680fb438ea81fa786e04dad3d
+2025-12-27 21:32:31.130 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:31,130] Trial 11 finished with value: 0.46153846153846156 and parameters: {'n_estimators': 150, 'max_depth': 3, 'learning_rate': 0.029059314335235016, 'num_leaves': 52, 'min_child_samples': 18, 'subsample': 0.8214237780015508, 'colsample_bytree': 0.8890237037952976, 'reg_alpha': 1.2536501206631288, 'reg_lambda': 0.159244371717216}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:31.218 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:31.218 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_13 at: http://127.0.0.1:5000/#/experiments/0/runs/632cd81834ed4ba6a2329c4885079e9a
+2025-12-27 21:32:31.229 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:31,229] Trial 13 finished with value: 0.5769230769230769 and parameters: {'n_estimators': 191, 'max_depth': 5, 'learning_rate': 0.025840279425725268, 'num_leaves': 53, 'min_child_samples': 15, 'subsample': 0.8161742529031744, 'colsample_bytree': 0.6966219731921359, 'reg_alpha': 1.4076360727053787, 'reg_lambda': 1.4499421237219488}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:31.811 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:31.811 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_11 at: http://127.0.0.1:5000/#/experiments/0/runs/7c910553b31f4c27b0997ce6ed13f041
+2025-12-27 21:32:31.824 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:31,824] Trial 11 finished with value: 0.5094339622641509 and parameters: {'n_estimators': 161, 'max_depth': 6, 'learning_rate': 0.02621557384674245, 'num_leaves': 52, 'min_child_samples': 17, 'subsample': 0.8256184334279585, 'colsample_bytree': 0.8842471016101631, 'reg_alpha': 1.2536501206631288, 'reg_lambda': 0.12206486301769509}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:31.918 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:31.918 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_12 at: http://127.0.0.1:5000/#/experiments/0/runs/58938faf68a8451d943cabe824c05e48
+2025-12-27 21:32:31.930 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:31,930] Trial 12 finished with value: 0.46153846153846156 and parameters: {'n_estimators': 429, 'max_depth': 5, 'learning_rate': 0.15361407513850092, 'num_leaves': 58, 'min_child_samples': 5, 'subsample': 0.8504866112239718, 'colsample_bytree': 0.6840622440929252, 'reg_alpha': 1.98833511409473, 'reg_lambda': 0.7430219058386243}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:32.466 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:32.466 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_14 at: http://127.0.0.1:5000/#/experiments/0/runs/26952043842543d0b7744eb9f34184ce
+2025-12-27 21:32:32.488 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:32,488] Trial 14 finished with value: 0.5576923076923077 and parameters: {'n_estimators': 455, 'max_depth': 3, 'learning_rate': 0.11254291229660399, 'num_leaves': 58, 'min_child_samples': 21, 'subsample': 0.9601556176358148, 'colsample_bytree': 0.8235194332173258, 'reg_alpha': 0.9488177910695006, 'reg_lambda': 0.8034230677833059}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:32.550 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:32.550 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_12 at: http://127.0.0.1:5000/#/experiments/0/runs/176542717b7941b5b8b2998cdf81d7c5
+2025-12-27 21:32:32.562 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:32,562] Trial 12 finished with value: 0.5094339622641509 and parameters: {'n_estimators': 189, 'max_depth': 5, 'learning_rate': 0.15361407513850092, 'num_leaves': 73, 'min_child_samples': 5, 'subsample': 0.7509977141542071, 'colsample_bytree': 0.6109115312676638, 'reg_alpha': 1.9816561778099544, 'reg_lambda': 0.7514311618391172}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:32.740 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:32.740 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_13 at: http://127.0.0.1:5000/#/experiments/0/runs/4abb63bd26e2473b9ec4386ab193c103
+2025-12-27 21:32:32.751 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:32,751] Trial 13 finished with value: 0.5384615384615384 and parameters: {'n_estimators': 439, 'max_depth': 7, 'learning_rate': 0.024856837666801666, 'num_leaves': 53, 'min_child_samples': 15, 'subsample': 0.683565224369066, 'colsample_bytree': 0.6966219731921359, 'reg_alpha': 1.4506711054475205, 'reg_lambda': 1.9959108861768413}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:33.029 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:33.029 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_13 at: http://127.0.0.1:5000/#/experiments/0/runs/a6541879ec4c4bb88bedf6e4165e81bb
+2025-12-27 21:32:33.040 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:33,040] Trial 13 finished with value: 0.4423076923076923 and parameters: {'n_estimators': 191, 'max_depth': 3, 'learning_rate': 0.03315785478804818, 'num_leaves': 71, 'min_child_samples': 15, 'subsample': 0.9672405495287978, 'colsample_bytree': 0.9323137203820386, 'reg_alpha': 1.3513013142464683, 'reg_lambda': 1.3460736925853019}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:33.780 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:33.781 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_14 at: http://127.0.0.1:5000/#/experiments/0/runs/3d62dcba4953481b8a3744c108c7232e
+2025-12-27 21:32:33.792 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:33,792] Trial 14 finished with value: 0.5192307692307693 and parameters: {'n_estimators': 302, 'max_depth': 7, 'learning_rate': 0.11254291229660399, 'num_leaves': 100, 'min_child_samples': 30, 'subsample': 0.7845333522647191, 'colsample_bytree': 0.9202306674977302, 'reg_alpha': 0.98819311580679, 'reg_lambda': 0.7904724115120791}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:34.108 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:34.108 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_14 at: http://127.0.0.1:5000/#/experiments/0/runs/bdc40ee795a34a5da2b1dad7cd91f93f
+2025-12-27 21:32:34.111 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:34.111 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_13 at: http://127.0.0.1:5000/#/experiments/0/runs/200000faf61541118269865ee2d3dff4
+2025-12-27 21:32:34.117 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:34,117] Trial 14 finished with value: 0.4230769230769231 and parameters: {'n_estimators': 194, 'max_depth': 4, 'learning_rate': 0.10838221389360186, 'num_leaves': 46, 'min_child_samples': 30, 'subsample': 0.9006453699263156, 'colsample_bytree': 0.8345989554032983, 'reg_alpha': 0.9525211326330526, 'reg_lambda': 0.7096153393776525}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:34.121 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:34,121] Trial 13 finished with value: 0.49056603773584906 and parameters: {'n_estimators': 191, 'max_depth': 5, 'learning_rate': 0.025840279425725268, 'num_leaves': 53, 'min_child_samples': 15, 'subsample': 0.8161742529031744, 'colsample_bytree': 0.6966219731921359, 'reg_alpha': 1.4076360727053787, 'reg_lambda': 1.4499421237219488}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:35.277 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:35.277 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_15 at: http://127.0.0.1:5000/#/experiments/0/runs/77daf7da76f74194be660802b9316b6b
+2025-12-27 21:32:35.294 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:35,294] Trial 15 finished with value: 0.5961538461538461 and parameters: {'n_estimators': 296, 'max_depth': 7, 'learning_rate': 0.016960407519919774, 'num_leaves': 20, 'min_child_samples': 7, 'subsample': 0.7065077396312788, 'colsample_bytree': 0.9245073380249667, 'reg_alpha': 1.9985476399674447, 'reg_lambda': 1.9568062846306482}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:35.352 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:35.352 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_14 at: http://127.0.0.1:5000/#/experiments/0/runs/d117f0d6774c4b7387d4df37554ed601
+2025-12-27 21:32:35.363 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:35,362] Trial 14 finished with value: 0.49056603773584906 and parameters: {'n_estimators': 455, 'max_depth': 3, 'learning_rate': 0.11254291229660399, 'num_leaves': 58, 'min_child_samples': 21, 'subsample': 0.9601556176358148, 'colsample_bytree': 0.8235194332173258, 'reg_alpha': 0.9488177910695006, 'reg_lambda': 0.8034230677833059}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:35.382 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:35.382 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_15 at: http://127.0.0.1:5000/#/experiments/0/runs/bc3eed9ccc8244f0adedfde17167bdb7
+2025-12-27 21:32:35.392 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:35,392] Trial 15 finished with value: 0.5384615384615384 and parameters: {'n_estimators': 272, 'max_depth': 5, 'learning_rate': 0.03261682513483096, 'num_leaves': 20, 'min_child_samples': 16, 'subsample': 0.861653497710678, 'colsample_bytree': 0.8417403439930319, 'reg_alpha': 1.670226118783487, 'reg_lambda': 1.4218691828270875}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:36.083 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:36.083 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_15 at: http://127.0.0.1:5000/#/experiments/0/runs/e313a7538d9d492597d6ce317d341950
+2025-12-27 21:32:36.094 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:36,094] Trial 15 finished with value: 0.4423076923076923 and parameters: {'n_estimators': 421, 'max_depth': 6, 'learning_rate': 0.0400265506894028, 'num_leaves': 20, 'min_child_samples': 5, 'subsample': 0.7652614615569473, 'colsample_bytree': 0.6916570839971461, 'reg_alpha': 1.5080812458262263, 'reg_lambda': 0.21058207793649242}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:36.869 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:36.869 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_16 at: http://127.0.0.1:5000/#/experiments/0/runs/647cb9b780a34b42ae0221160ca51803
+2025-12-27 21:32:36.880 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:36,880] Trial 16 finished with value: 0.5769230769230769 and parameters: {'n_estimators': 428, 'max_depth': 6, 'learning_rate': 0.03560020045650072, 'num_leaves': 82, 'min_child_samples': 21, 'subsample': 0.9003988944050104, 'colsample_bytree': 0.6788216225543948, 'reg_alpha': 1.6511756003727247, 'reg_lambda': 0.1250405073237546}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:37.763 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:37.763 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_16 at: http://127.0.0.1:5000/#/experiments/0/runs/5980348a9af349b68f2a838b82b75373
+2025-12-27 21:32:37.774 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:37,773] Trial 16 finished with value: 0.46153846153846156 and parameters: {'n_estimators': 310, 'max_depth': 3, 'learning_rate': 0.021423421601430438, 'num_leaves': 61, 'min_child_samples': 21, 'subsample': 0.9003988944050104, 'colsample_bytree': 0.614155769344668, 'reg_alpha': 1.7815231842205774, 'reg_lambda': 0.8102244624818875}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:37.994 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:37.994 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_16 at: http://127.0.0.1:5000/#/experiments/0/runs/c3f29f5ebd4f439880b587dfe8a4c915
+2025-12-27 21:32:38.005 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:38,005] Trial 16 finished with value: 0.5384615384615384 and parameters: {'n_estimators': 413, 'max_depth': 8, 'learning_rate': 0.010024266428377537, 'num_leaves': 74, 'min_child_samples': 21, 'subsample': 0.6539746410682574, 'colsample_bytree': 0.6729267054977186, 'reg_alpha': 1.427017918362844, 'reg_lambda': 0.1250405073237546}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:38.403 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:38.403 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_15 at: http://127.0.0.1:5000/#/experiments/0/runs/31fc96c83a1145cb842636d6ab4059e5
+2025-12-27 21:32:38.417 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:38,417] Trial 15 finished with value: 0.5094339622641509 and parameters: {'n_estimators': 296, 'max_depth': 7, 'learning_rate': 0.016960407519919774, 'num_leaves': 20, 'min_child_samples': 7, 'subsample': 0.7065077396312788, 'colsample_bytree': 0.9245073380249667, 'reg_alpha': 1.9985476399674447, 'reg_lambda': 1.9568062846306482}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:38.654 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:38.654 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_17 at: http://127.0.0.1:5000/#/experiments/0/runs/58d7337d743441d89b27d7b170d8a212
+2025-12-27 21:32:38.665 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:38,664] Trial 17 finished with value: 0.5576923076923077 and parameters: {'n_estimators': 210, 'max_depth': 7, 'learning_rate': 0.03631040320811103, 'num_leaves': 43, 'min_child_samples': 12, 'subsample': 0.774439933428912, 'colsample_bytree': 0.9423452138237285, 'reg_alpha': 1.1655671709889412, 'reg_lambda': 0.43266157710068687}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:39.809 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:39.809 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_17 at: http://127.0.0.1:5000/#/experiments/0/runs/9137ed630f5444a2952a61ecfde67aea
+2025-12-27 21:32:39.821 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:39,821] Trial 17 finished with value: 0.40384615384615385 and parameters: {'n_estimators': 210, 'max_depth': 5, 'learning_rate': 0.06395100226967788, 'num_leaves': 78, 'min_child_samples': 13, 'subsample': 0.9993269271603064, 'colsample_bytree': 0.8131312366353719, 'reg_alpha': 0.16897914514102486, 'reg_lambda': 1.4593367875895995}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:39.897 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:39.897 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_18 at: http://127.0.0.1:5000/#/experiments/0/runs/cc3c6ad335b64ee9b6499fc789908aa5
+2025-12-27 21:32:39.907 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:39,907] Trial 18 finished with value: 0.5384615384615384 and parameters: {'n_estimators': 132, 'max_depth': 5, 'learning_rate': 0.06941583206845729, 'num_leaves': 74, 'min_child_samples': 8, 'subsample': 0.61316219014919, 'colsample_bytree': 0.8255898796085732, 'reg_alpha': 0.9754346980998279, 'reg_lambda': 0.7402533735241459}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:40.113 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:40.113 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_16 at: http://127.0.0.1:5000/#/experiments/0/runs/30795e963f784954802c65cafe4489c6
+2025-12-27 21:32:40.123 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:40,123] Trial 16 finished with value: 0.4716981132075472 and parameters: {'n_estimators': 428, 'max_depth': 6, 'learning_rate': 0.03560020045650072, 'num_leaves': 82, 'min_child_samples': 21, 'subsample': 0.9003988944050104, 'colsample_bytree': 0.6788216225543948, 'reg_alpha': 1.6511756003727247, 'reg_lambda': 0.1250405073237546}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:40.161 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:40.161 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_17 at: http://127.0.0.1:5000/#/experiments/0/runs/f795b2db8ac046cfbc5f1590f5e8d1c8
+2025-12-27 21:32:40.172 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:40,172] Trial 17 finished with value: 0.5576923076923077 and parameters: {'n_estimators': 301, 'max_depth': 6, 'learning_rate': 0.01692564635376957, 'num_leaves': 85, 'min_child_samples': 12, 'subsample': 0.7309962350571284, 'colsample_bytree': 0.9255974822311327, 'reg_alpha': 1.9986922893196593, 'reg_lambda': 1.2201211547980269}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:40.650 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:40.650 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run optuna_trial_19 at: http://127.0.0.1:5000/#/experiments/0/runs/6aa5c53f86f64d4fbdf4b222a36ef8e3
+2025-12-27 21:32:40.663 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:40,663] Trial 19 finished with value: 0.5769230769230769 and parameters: {'n_estimators': 316, 'max_depth': 3, 'learning_rate': 0.1154348322596742, 'num_leaves': 100, 'min_child_samples': 15, 'subsample': 0.6931721142590825, 'colsample_bytree': 0.718472392626931, 'reg_alpha': 1.5259000279288832, 'reg_lambda': 1.5134005819334795}. Best is trial 3 with value: 0.6153846153846154.
+2025-12-27 21:32:40.663 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:40.664 [1766853115030326/train_fold/11 (pid 144465)] 2025-12-27 21:32:40,663 [INFO] ✅ Best hyperparameters for offset: accuracy=0.6154, params={'n_estimators': 306, 'max_depth': 6, 'learning_rate': 0.011492999300221412, 'num_leaves': 69, 'min_child_samples': 9, 'subsample': 0.6260206371941118, 'colsample_bytree': 0.9795542149013333, 'reg_alpha': 1.9347008628416629, 'reg_lambda': 1.6359549614212763}
+2025-12-27 21:32:40.844 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run offset_best_params at: http://127.0.0.1:5000/#/experiments/0/runs/e46fd8e65c4c41f6851280a9ccbb241d
+2025-12-27 21:32:40.855 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:40.855 [1766853115030326/train_fold/11 (pid 144465)] 2025-12-27 21:32:40,855 [INFO] Using per-target class-balanced sample weights for offset
+2025-12-27 21:32:41.685 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:41.686 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_18 at: http://127.0.0.1:5000/#/experiments/0/runs/71fecd732c4542c4a61ac11156477414
+2025-12-27 21:32:41.698 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:41,698] Trial 18 finished with value: 0.5384615384615384 and parameters: {'n_estimators': 139, 'max_depth': 5, 'learning_rate': 0.035447117214219497, 'num_leaves': 58, 'min_child_samples': 7, 'subsample': 0.6138965743158341, 'colsample_bytree': 0.7140526402480276, 'reg_alpha': 0.9754346980998279, 'reg_lambda': 1.5567765755515042}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:42.054 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:42.054 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_17 at: http://127.0.0.1:5000/#/experiments/0/runs/7000269a3fd048f091a248b4a00dc9fb
+2025-12-27 21:32:42.068 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:42,068] Trial 17 finished with value: 0.4528301886792453 and parameters: {'n_estimators': 210, 'max_depth': 7, 'learning_rate': 0.03631040320811103, 'num_leaves': 43, 'min_child_samples': 12, 'subsample': 0.774439933428912, 'colsample_bytree': 0.9423452138237285, 'reg_alpha': 1.1655671709889412, 'reg_lambda': 0.43266157710068687}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:42.639 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:42.639 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run optuna_trial_19 at: http://127.0.0.1:5000/#/experiments/0/runs/0679ce5380924786b4b2de608841dad6
+2025-12-27 21:32:42.651 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:42,650] Trial 19 finished with value: 0.5384615384615384 and parameters: {'n_estimators': 212, 'max_depth': 7, 'learning_rate': 0.09865869443376811, 'num_leaves': 46, 'min_child_samples': 10, 'subsample': 0.6976791927298142, 'colsample_bytree': 0.8170309282184146, 'reg_alpha': 1.718176804361563, 'reg_lambda': 1.9648874751994714}. Best is trial 0 with value: 0.5576923076923077.
+2025-12-27 21:32:42.651 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:42.651 [1766853115030326/train_fold/9 (pid 144425)] 2025-12-27 21:32:42,651 [INFO] ✅ Best hyperparameters for offset: accuracy=0.5577, params={'n_estimators': 250, 'max_depth': 8, 'learning_rate': 0.08960785365368121, 'num_leaves': 68, 'min_child_samples': 9, 'subsample': 0.662397808134481, 'colsample_bytree': 0.6232334448672797, 'reg_alpha': 1.745734676972377, 'reg_lambda': 1.2421185223120967}
+2025-12-27 21:32:42.838 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run offset_best_params at: http://127.0.0.1:5000/#/experiments/0/runs/54634ff486ab483d9d1389e77a653d79
+2025-12-27 21:32:42.849 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:42.849 [1766853115030326/train_fold/9 (pid 144425)] 2025-12-27 21:32:42,849 [INFO] Using per-target class-balanced sample weights for offset
+2025-12-27 21:32:42.940 [1766853115030326/train_fold/11 (pid 144465)] 2025-12-27 21:32:42,940 [INFO] Optimizing hyperparameters for thickness...
+2025-12-27 21:32:42.941 [1766853115030326/train_fold/11 (pid 144465)] 2025-12-27 21:32:42,941 [WARNING] ⚠️  Could not stratify thickness, using random split
+2025-12-27 21:32:42.941 [1766853115030326/train_fold/11 (pid 144465)] 2025-12-27 21:32:42,941 [INFO] 🔍 Starting hyperparameter optimization for thickness using lightgbm...
+2025-12-27 21:32:42.942 [1766853115030326/train_fold/11 (pid 144465)] [I 2025-12-27 21:32:42,942] A new study created in memory with name: thickness_hyperopt_lightgbm
+2025-12-27 21:32:42.942 [1766853115030326/train_fold/11 (pid 144465)] 2025-12-27 21:32:42,942 [INFO] Running 20 trials for thickness using lightgbm with early stopping...
+2025-12-27 21:32:42.944 [1766853115030326/train_fold/11 (pid 144465)] [LightGBM] [Fatal] Number of classes should be specified and greater than 1 for multiclass training
+2025-12-27 21:32:42.950 [1766853115030326/train_fold/11 (pid 144465)] [W 2025-12-27 21:32:42,945] Trial 0 failed with parameters: {'n_estimators': 250, 'max_depth': 8, 'learning_rate': 0.08960785365368121, 'num_leaves': 68, 'min_child_samples': 9, 'subsample': 0.662397808134481, 'colsample_bytree': 0.6232334448672797, 'reg_alpha': 1.745734676972377, 'reg_lambda': 1.2421185223120967} because of the following error: LightGBMError('Number of classes should be specified and greater than 1 for multiclass training').
+2025-12-27 21:32:42.950 [1766853115030326/train_fold/11 (pid 144465)] Traceback (most recent call last):
+2025-12-27 21:32:42.950 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 205, in _run_trial
+2025-12-27 21:32:42.950 [1766853115030326/train_fold/11 (pid 144465)] value_or_values = func(trial)
+2025-12-27 21:32:42.950 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^^^^^^
+2025-12-27 21:32:42.950 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1295, in objective
+2025-12-27 21:32:42.950 [1766853115030326/train_fold/11 (pid 144465)] model.fit(X_train, y_train_classes, sample_weight=sample_weight)
+2025-12-27 21:32:42.950 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1560, in fit
+2025-12-27 21:32:42.950 [1766853115030326/train_fold/11 (pid 144465)] super().fit(
+2025-12-27 21:32:42.950 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1049, in fit
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] self._Booster = train(
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/engine.py", line 297, in train
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] booster = Booster(params=params, train_set=train_set)
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 3656, in __init__
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] train_set.construct()
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2590, in construct
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] self._lazy_init(
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2187, in _lazy_init
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] self.__init_from_np2d(data, params_str, ref_dataset)
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2318, in __init_from_np2d
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] _safe_call(
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 313, in _safe_call
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] raise LightGBMError(_LIB.LGBM_GetLastError().decode("utf-8"))
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] lightgbm.basic.LightGBMError: Number of classes should be specified and greater than 1 for multiclass training
+2025-12-27 21:32:42.951 [1766853115030326/train_fold/11 (pid 144465)] [W 2025-12-27 21:32:42,950] Trial 0 failed with value None.
+2025-12-27 21:32:42.962 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run cross-validation-fold-1 at: http://127.0.0.1:5000/#/experiments/0/runs/e2d1542903f3430cbb8cf3c670ae7279
+2025-12-27 21:32:42.984 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:42.985 [1766853115030326/train_fold/11 (pid 144465)] 🏃 View run 1766853115030326 at: http://127.0.0.1:5000/#/experiments/0/runs/a10cac043d514c95830fff07d1bc2402
+2025-12-27 21:32:43.001 [1766853115030326/train_fold/11 (pid 144465)] <flow Training step train_fold[1] (input: (1, (array([   0,   ...)> failed:
+2025-12-27 21:32:43.037 [1766853115030326/train_fold/11 (pid 144465)] Internal error
+2025-12-27 21:32:43.040 [1766853115030326/train_fold/11 (pid 144465)] Traceback (most recent call last):
+2025-12-27 21:32:43.040 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli.py", line 658, in main
+2025-12-27 21:32:43.040 [1766853115030326/train_fold/11 (pid 144465)] start(auto_envvar_prefix="METAFLOW", obj=state)
+2025-12-27 21:32:43.040 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 829, in __call__
+2025-12-27 21:32:43.040 [1766853115030326/train_fold/11 (pid 144465)] return self.main(args, kwargs)
+2025-12-27 21:32:43.040 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:43.040 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 782, in main
+2025-12-27 21:32:43.041 [1766853115030326/train_fold/11 (pid 144465)] rv = self.invoke(ctx)
+2025-12-27 21:32:43.041 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^^^^^^^^^^^
+2025-12-27 21:32:43.041 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli_components/utils.py", line 69, in invoke
+2025-12-27 21:32:43.041 [1766853115030326/train_fold/11 (pid 144465)] return _process_result(sub_ctx.command.invoke(sub_ctx))
+2025-12-27 21:32:43.041 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:43.041 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 1066, in invoke
+2025-12-27 21:32:43.041 [1766853115030326/train_fold/11 (pid 144465)] return ctx.invoke(self.callback, ctx.params)
+2025-12-27 21:32:43.041 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:43.042 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 610, in invoke
+2025-12-27 21:32:43.042 [1766853115030326/train_fold/11 (pid 144465)] return callback(args, kwargs)
+2025-12-27 21:32:43.042 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:43.042 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/tracing/__init__.py", line 27, in wrapper_func
+2025-12-27 21:32:43.042 [1766853115030326/train_fold/11 (pid 144465)] return func(args, kwargs)
+2025-12-27 21:32:43.042 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:43.042 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/decorators.py", line 21, in new_func
+2025-12-27 21:32:43.042 [1766853115030326/train_fold/11 (pid 144465)] return f(get_current_context(), args, kwargs)
+2025-12-27 21:32:43.042 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:43.042 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli_components/step_cmd.py", line 167, in step
+2025-12-27 21:32:43.043 [1766853115030326/train_fold/11 (pid 144465)] task.run_step(
+2025-12-27 21:32:43.043 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 852, in run_step
+2025-12-27 21:32:43.043 [1766853115030326/train_fold/11 (pid 144465)] self._exec_step_function(step_func, orig_step_func)
+2025-12-27 21:32:43.043 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 142, in _exec_step_function
+2025-12-27 21:32:43.043 [1766853115030326/train_fold/11 (pid 144465)] raise raised_exception
+2025-12-27 21:32:43.043 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/user_decorators/user_step_decorator.py", line 656, in post_step
+2025-12-27 21:32:43.043 [1766853115030326/train_fold/11 (pid 144465)] self._generator.throw(exception)
+2025-12-27 21:32:43.043 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/src/common/pipeline.py", line 192, in mlflow
+2025-12-27 21:32:43.043 [1766853115030326/train_fold/11 (pid 144465)] yield
+2025-12-27 21:32:43.043 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/user_decorators/user_step_decorator.py", line 656, in post_step
+2025-12-27 21:32:43.044 [1766853115030326/train_fold/11 (pid 144465)] self._generator.throw(exception)
+2025-12-27 21:32:43.044 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/src/common/pipeline.py", line 183, in logging
+2025-12-27 21:32:43.044 [1766853115030326/train_fold/11 (pid 144465)] yield
+2025-12-27 21:32:43.044 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 108, in _exec_step_function
+2025-12-27 21:32:43.044 [1766853115030326/train_fold/11 (pid 144465)] step_function()
+2025-12-27 21:32:43.044 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1828, in train_fold
+2025-12-27 21:32:43.044 [1766853115030326/train_fold/11 (pid 144465)] best_params = self.optimize_hyperparameters(
+2025-12-27 21:32:43.044 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:43.045 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1473, in optimize_hyperparameters
+2025-12-27 21:32:43.045 [1766853115030326/train_fold/11 (pid 144465)] study.optimize(objective, n_trials=20, show_progress_bar=False)
+2025-12-27 21:32:43.045 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/study.py", line 490, in optimize
+2025-12-27 21:32:43.045 [1766853115030326/train_fold/11 (pid 144465)] _optimize(
+2025-12-27 21:32:43.045 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 67, in _optimize
+2025-12-27 21:32:43.045 [1766853115030326/train_fold/11 (pid 144465)] _optimize_sequential(
+2025-12-27 21:32:43.045 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 164, in _optimize_sequential
+2025-12-27 21:32:43.045 [1766853115030326/train_fold/11 (pid 144465)] frozen_trial_id = _run_trial(study, func, catch)
+2025-12-27 21:32:43.045 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:43.045 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 262, in _run_trial
+2025-12-27 21:32:43.046 [1766853115030326/train_fold/11 (pid 144465)] raise func_err
+2025-12-27 21:32:43.046 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 205, in _run_trial
+2025-12-27 21:32:43.046 [1766853115030326/train_fold/11 (pid 144465)] value_or_values = func(trial)
+2025-12-27 21:32:43.046 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^^^^^^
+2025-12-27 21:32:43.046 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1295, in objective
+2025-12-27 21:32:43.046 [1766853115030326/train_fold/11 (pid 144465)] model.fit(X_train, y_train_classes, sample_weight=sample_weight)
+2025-12-27 21:32:43.046 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1560, in fit
+2025-12-27 21:32:43.046 [1766853115030326/train_fold/11 (pid 144465)] super().fit(
+2025-12-27 21:32:43.047 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1049, in fit
+2025-12-27 21:32:43.047 [1766853115030326/train_fold/11 (pid 144465)] self._Booster = train(
+2025-12-27 21:32:43.047 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^
+2025-12-27 21:32:43.047 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/engine.py", line 297, in train
+2025-12-27 21:32:43.047 [1766853115030326/train_fold/11 (pid 144465)] booster = Booster(params=params, train_set=train_set)
+2025-12-27 21:32:43.047 [1766853115030326/train_fold/11 (pid 144465)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:43.047 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 3656, in __init__
+2025-12-27 21:32:43.047 [1766853115030326/train_fold/11 (pid 144465)] train_set.construct()
+2025-12-27 21:32:43.047 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2590, in construct
+2025-12-27 21:32:43.287 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:43.287 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_18 at: http://127.0.0.1:5000/#/experiments/0/runs/9e718df48c4a416cb949f248ddeb03ef
+2025-12-27 21:32:43.297 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:43,297] Trial 18 finished with value: 0.4528301886792453 and parameters: {'n_estimators': 132, 'max_depth': 5, 'learning_rate': 0.06941583206845729, 'num_leaves': 74, 'min_child_samples': 8, 'subsample': 0.61316219014919, 'colsample_bytree': 0.8255898796085732, 'reg_alpha': 0.9754346980998279, 'reg_lambda': 0.7402533735241459}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:43.409 [1766853115030326/train_fold/11 (pid 144465)] self._lazy_init(
+2025-12-27 21:32:43.409 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2187, in _lazy_init
+2025-12-27 21:32:43.409 [1766853115030326/train_fold/11 (pid 144465)] self.__init_from_np2d(data, params_str, ref_dataset)
+2025-12-27 21:32:43.409 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2318, in __init_from_np2d
+2025-12-27 21:32:43.409 [1766853115030326/train_fold/11 (pid 144465)] _safe_call(
+2025-12-27 21:32:43.409 [1766853115030326/train_fold/11 (pid 144465)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 313, in _safe_call
+2025-12-27 21:32:43.409 [1766853115030326/train_fold/11 (pid 144465)] raise LightGBMError(_LIB.LGBM_GetLastError().decode("utf-8"))
+2025-12-27 21:32:43.409 [1766853115030326/train_fold/11 (pid 144465)] lightgbm.basic.LightGBMError: Number of classes should be specified and greater than 1 for multiclass training
+2025-12-27 21:32:43.409 [1766853115030326/train_fold/11 (pid 144465)] 
+2025-12-27 21:32:43.409 [1766853115030326/train_fold/11 (pid 144465)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:43.410 [1766853115030326/train_fold/11 (pid 144465)] Task failed.
+2025-12-27 21:32:43.410 Workflow failed.
+2025-12-27 21:32:43.410 Terminating 3 active tasks...
+2025-12-27 21:32:43.410 [1766853115030326/train_fold/10 (pid 144426)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:32:43.410 [1766853115030326/train_fold/10 (pid 144426)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:32:43.410 [1766853115030326/train_fold/9 (pid 144425)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:32:43.410 [1766853115030326/train_fold/9 (pid 144425)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:32:43.410 [1766853115030326/train_fold/12 (pid 144466)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:32:43.410 [1766853115030326/train_fold/12 (pid 144466)] [KILLED BY ORCHESTRATOR]
+2025-12-27 21:32:45.608 Flushing logs...
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] [I 2025-12-27 21:32:43,501] A new study created in memory with name: thickness_hyperopt_lightgbm
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] [LightGBM] [Fatal] Number of classes should be specified and greater than 1 for multiclass training
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] [W 2025-12-27 21:32:43,503] Trial 0 failed with parameters: {'n_estimators': 250, 'max_depth': 8, 'learning_rate': 0.08960785365368121, 'num_leaves': 68, 'min_child_samples': 9, 'subsample': 0.662397808134481, 'colsample_bytree': 0.6232334448672797, 'reg_alpha': 1.745734676972377, 'reg_lambda': 1.2421185223120967} because of the following error: LightGBMError('Number of classes should be specified and greater than 1 for multiclass training').
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] Traceback (most recent call last):
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 205, in _run_trial
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] value_or_values = func(trial)
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^^^^^^
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1295, in objective
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] model.fit(X_train, y_train_classes, sample_weight=sample_weight)
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1560, in fit
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] super().fit(
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1049, in fit
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] self._Booster = train(
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/engine.py", line 297, in train
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] booster = Booster(params=params, train_set=train_set)
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 3656, in __init__
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] train_set.construct()
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2590, in construct
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] self._lazy_init(
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2187, in _lazy_init
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] self.__init_from_np2d(data, params_str, ref_dataset)
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2318, in __init_from_np2d
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] _safe_call(
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 313, in _safe_call
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] raise LightGBMError(_LIB.LGBM_GetLastError().decode("utf-8"))
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] lightgbm.basic.LightGBMError: Number of classes should be specified and greater than 1 for multiclass training
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] [W 2025-12-27 21:32:43,505] Trial 0 failed with value None.
+2025-12-27 21:32:45.609 [1766853115030326/train_fold/9 (pid 144425)] <flow Training step train_fold[2] (input: (2, (array([   0,   ...)> failed:
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] Internal error
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] Traceback (most recent call last):
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli.py", line 658, in main
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] start(auto_envvar_prefix="METAFLOW", obj=state)
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 829, in __call__
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] return self.main(args, kwargs)
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 782, in main
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] rv = self.invoke(ctx)
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli_components/utils.py", line 69, in invoke
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] return _process_result(sub_ctx.command.invoke(sub_ctx))
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 1066, in invoke
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] return ctx.invoke(self.callback, ctx.params)
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 610, in invoke
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] return callback(args, kwargs)
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/tracing/__init__.py", line 27, in wrapper_func
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] return func(args, kwargs)
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/decorators.py", line 21, in new_func
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] return f(get_current_context(), args, kwargs)
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli_components/step_cmd.py", line 167, in step
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] task.run_step(
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 852, in run_step
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] self._exec_step_function(step_func, orig_step_func)
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 142, in _exec_step_function
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] raise raised_exception
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/user_decorators/user_step_decorator.py", line 656, in post_step
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] self._generator.throw(exception)
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/src/common/pipeline.py", line 192, in mlflow
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] yield
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/user_decorators/user_step_decorator.py", line 656, in post_step
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] self._generator.throw(exception)
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/src/common/pipeline.py", line 183, in logging
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] yield
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 108, in _exec_step_function
+2025-12-27 21:32:45.610 [1766853115030326/train_fold/9 (pid 144425)] step_function()
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1828, in train_fold
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] best_params = self.optimize_hyperparameters(
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1473, in optimize_hyperparameters
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] study.optimize(objective, n_trials=20, show_progress_bar=False)
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/study.py", line 490, in optimize
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] _optimize(
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 67, in _optimize
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] _optimize_sequential(
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 164, in _optimize_sequential
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] frozen_trial_id = _run_trial(study, func, catch)
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 262, in _run_trial
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] raise func_err
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 205, in _run_trial
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] value_or_values = func(trial)
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^^^^^^
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1295, in objective
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] model.fit(X_train, y_train_classes, sample_weight=sample_weight)
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1560, in fit
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] super().fit(
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1049, in fit
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] self._Booster = train(
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/engine.py", line 297, in train
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] booster = Booster(params=params, train_set=train_set)
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 3656, in __init__
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] train_set.construct()
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2590, in construct
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] self._lazy_init(
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2187, in _lazy_init
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] self.__init_from_np2d(data, params_str, ref_dataset)
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2318, in __init_from_np2d
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] _safe_call(
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 313, in _safe_call
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] raise LightGBMError(_LIB.LGBM_GetLastError().decode("utf-8"))
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] lightgbm.basic.LightGBMError: Number of classes should be specified and greater than 1 for multiclass training
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] 
+2025-12-27 21:32:45.611 [1766853115030326/train_fold/9 (pid 144425)] 2025-12-27 21:32:43,499 [INFO] Optimizing hyperparameters for thickness...
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/9 (pid 144425)] 2025-12-27 21:32:43,500 [WARNING] ⚠️  Could not stratify thickness, using random split
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/9 (pid 144425)] 2025-12-27 21:32:43,500 [INFO] 🔍 Starting hyperparameter optimization for thickness using lightgbm...
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/9 (pid 144425)] 2025-12-27 21:32:43,501 [INFO] Running 20 trials for thickness using lightgbm with early stopping...
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run cross-validation-fold-2 at: http://127.0.0.1:5000/#/experiments/0/runs/8451fd3a675944669b0864edd678b263
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/9 (pid 144425)] 🏃 View run 1766853115030326 at: http://127.0.0.1:5000/#/experiments/0/runs/a10cac043d514c95830fff07d1bc2402
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/9 (pid 144425)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/9 (pid 144425)] Task failed.
+2025-12-27 21:32:45.612 This failed task will not be retried.
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:43,745] Trial 18 finished with value: 0.46153846153846156 and parameters: {'n_estimators': 499, 'max_depth': 4, 'learning_rate': 0.018444825002317936, 'num_leaves': 58, 'min_child_samples': 8, 'subsample': 0.8005828061689467, 'colsample_bytree': 0.9275027352328516, 'reg_alpha': 0.9892473665276853, 'reg_lambda': 1.9519650386695262}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:44,173] Trial 19 finished with value: 0.4807692307692308 and parameters: {'n_estimators': 389, 'max_depth': 3, 'learning_rate': 0.12611068298574576, 'num_leaves': 100, 'min_child_samples': 16, 'subsample': 0.8515253500259701, 'colsample_bytree': 0.7263233405795283, 'reg_alpha': 1.9983574400288573, 'reg_lambda': 0.34336251397228734}. Best is trial 5 with value: 0.5192307692307693.
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] [I 2025-12-27 21:32:45,071] A new study created in memory with name: thickness_hyperopt_lightgbm
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] [LightGBM] [Fatal] Number of classes should be specified and greater than 1 for multiclass training
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] [W 2025-12-27 21:32:45,073] Trial 0 failed with parameters: {'n_estimators': 250, 'max_depth': 8, 'learning_rate': 0.08960785365368121, 'num_leaves': 68, 'min_child_samples': 9, 'subsample': 0.662397808134481, 'colsample_bytree': 0.6232334448672797, 'reg_alpha': 1.745734676972377, 'reg_lambda': 1.2421185223120967} because of the following error: LightGBMError('Number of classes should be specified and greater than 1 for multiclass training').
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] Traceback (most recent call last):
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 205, in _run_trial
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] value_or_values = func(trial)
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^^^^^^
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1295, in objective
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] model.fit(X_train, y_train_classes, sample_weight=sample_weight)
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1560, in fit
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] super().fit(
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1049, in fit
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] self._Booster = train(
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^
+2025-12-27 21:32:45.612 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/engine.py", line 297, in train
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] booster = Booster(params=params, train_set=train_set)
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 3656, in __init__
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] train_set.construct()
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2590, in construct
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] self._lazy_init(
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2187, in _lazy_init
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] self.__init_from_np2d(data, params_str, ref_dataset)
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2318, in __init_from_np2d
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] _safe_call(
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 313, in _safe_call
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] raise LightGBMError(_LIB.LGBM_GetLastError().decode("utf-8"))
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] lightgbm.basic.LightGBMError: Number of classes should be specified and greater than 1 for multiclass training
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] [W 2025-12-27 21:32:45,076] Trial 0 failed with value None.
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] <flow Training step train_fold[0] (input: (0, (array([   3,   ...)> failed:
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] Internal error
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] Traceback (most recent call last):
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli.py", line 658, in main
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] start(auto_envvar_prefix="METAFLOW", obj=state)
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 829, in __call__
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] return self.main(args, kwargs)
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 782, in main
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] rv = self.invoke(ctx)
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli_components/utils.py", line 69, in invoke
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] return _process_result(sub_ctx.command.invoke(sub_ctx))
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 1066, in invoke
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] return ctx.invoke(self.callback, ctx.params)
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 610, in invoke
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] return callback(args, kwargs)
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/tracing/__init__.py", line 27, in wrapper_func
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] return func(args, kwargs)
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/decorators.py", line 21, in new_func
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] return f(get_current_context(), args, kwargs)
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.613 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli_components/step_cmd.py", line 167, in step
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] task.run_step(
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 852, in run_step
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] self._exec_step_function(step_func, orig_step_func)
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 142, in _exec_step_function
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] raise raised_exception
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/user_decorators/user_step_decorator.py", line 656, in post_step
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] self._generator.throw(exception)
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/src/common/pipeline.py", line 192, in mlflow
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] yield
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/user_decorators/user_step_decorator.py", line 656, in post_step
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] self._generator.throw(exception)
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/src/common/pipeline.py", line 183, in logging
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] yield
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 108, in _exec_step_function
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] step_function()
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1828, in train_fold
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] best_params = self.optimize_hyperparameters(
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1473, in optimize_hyperparameters
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] study.optimize(objective, n_trials=20, show_progress_bar=False)
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/study.py", line 490, in optimize
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] _optimize(
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 67, in _optimize
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] _optimize_sequential(
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 164, in _optimize_sequential
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] frozen_trial_id = _run_trial(study, func, catch)
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 262, in _run_trial
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] raise func_err
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 205, in _run_trial
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] value_or_values = func(trial)
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^^^^^^
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1295, in objective
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] model.fit(X_train, y_train_classes, sample_weight=sample_weight)
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1560, in fit
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] super().fit(
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1049, in fit
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] self._Booster = train(
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^
+2025-12-27 21:32:45.614 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/engine.py", line 297, in train
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] booster = Booster(params=params, train_set=train_set)
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 3656, in __init__
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] train_set.construct()
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2590, in construct
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] self._lazy_init(
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2187, in _lazy_init
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] self.__init_from_np2d(data, params_str, ref_dataset)
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2318, in __init_from_np2d
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] _safe_call(
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 313, in _safe_call
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] raise LightGBMError(_LIB.LGBM_GetLastError().decode("utf-8"))
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] lightgbm.basic.LightGBMError: Number of classes should be specified and greater than 1 for multiclass training
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_18 at: http://127.0.0.1:5000/#/experiments/0/runs/08863b66493247698ecdaa15d93ecf05
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run optuna_trial_19 at: http://127.0.0.1:5000/#/experiments/0/runs/51e4960d55904fccb71af4d023b814a4
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 2025-12-27 21:32:44,173 [INFO] ✅ Best hyperparameters for offset: accuracy=0.5192, params={'n_estimators': 365, 'max_depth': 4, 'learning_rate': 0.04749239763680407, 'num_leaves': 64, 'min_child_samples': 9, 'subsample': 0.9878338511058234, 'colsample_bytree': 0.9100531293444458, 'reg_alpha': 1.8850479889719594, 'reg_lambda': 1.8001719658125328}
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run offset_best_params at: http://127.0.0.1:5000/#/experiments/0/runs/833989bb27e8423b98388732795a1ca3
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 2025-12-27 21:32:44,343 [INFO] Using per-target class-balanced sample weights for offset
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 2025-12-27 21:32:45,069 [INFO] Optimizing hyperparameters for thickness...
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 2025-12-27 21:32:45,070 [WARNING] ⚠️  Could not stratify thickness, using random split
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 2025-12-27 21:32:45,070 [INFO] 🔍 Starting hyperparameter optimization for thickness using lightgbm...
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 2025-12-27 21:32:45,071 [INFO] Running 20 trials for thickness using lightgbm with early stopping...
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run cross-validation-fold-0 at: http://127.0.0.1:5000/#/experiments/0/runs/cf3535f65e66438ab5d29c74f1e76e22
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 🏃 View run 1766853115030326 at: http://127.0.0.1:5000/#/experiments/0/runs/a10cac043d514c95830fff07d1bc2402
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:45.615 [1766853115030326/train_fold/10 (pid 144426)] Task failed.
+2025-12-27 21:32:45.616 This failed task will not be retried.
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:43,965] Trial 19 finished with value: 0.49056603773584906 and parameters: {'n_estimators': 316, 'max_depth': 3, 'learning_rate': 0.1154348322596742, 'num_leaves': 100, 'min_child_samples': 15, 'subsample': 0.6931721142590825, 'colsample_bytree': 0.718472392626931, 'reg_alpha': 1.5259000279288832, 'reg_lambda': 1.5134005819334795}. Best is trial 3 with value: 0.5283018867924528.
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] [I 2025-12-27 21:32:45,191] A new study created in memory with name: thickness_hyperopt_lightgbm
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] [LightGBM] [Fatal] Number of classes should be specified and greater than 1 for multiclass training
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] [W 2025-12-27 21:32:45,192] Trial 0 failed with parameters: {'n_estimators': 250, 'max_depth': 8, 'learning_rate': 0.08960785365368121, 'num_leaves': 68, 'min_child_samples': 9, 'subsample': 0.662397808134481, 'colsample_bytree': 0.6232334448672797, 'reg_alpha': 1.745734676972377, 'reg_lambda': 1.2421185223120967} because of the following error: LightGBMError('Number of classes should be specified and greater than 1 for multiclass training').
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] Traceback (most recent call last):
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 205, in _run_trial
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] value_or_values = func(trial)
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^^^^^^
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1295, in objective
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] model.fit(X_train, y_train_classes, sample_weight=sample_weight)
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1560, in fit
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] super().fit(
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1049, in fit
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] self._Booster = train(
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/engine.py", line 297, in train
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] booster = Booster(params=params, train_set=train_set)
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 3656, in __init__
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] train_set.construct()
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2590, in construct
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] self._lazy_init(
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2187, in _lazy_init
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] self.__init_from_np2d(data, params_str, ref_dataset)
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2318, in __init_from_np2d
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] _safe_call(
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 313, in _safe_call
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] raise LightGBMError(_LIB.LGBM_GetLastError().decode("utf-8"))
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] lightgbm.basic.LightGBMError: Number of classes should be specified and greater than 1 for multiclass training
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] [W 2025-12-27 21:32:45,194] Trial 0 failed with value None.
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] <flow Training step train_fold[3] (input: (3, (array([   0,   ...)> failed:
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] Internal error
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] Traceback (most recent call last):
+2025-12-27 21:32:45.616 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli.py", line 658, in main
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] start(auto_envvar_prefix="METAFLOW", obj=state)
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 829, in __call__
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] return self.main(args, kwargs)
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 782, in main
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] rv = self.invoke(ctx)
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli_components/utils.py", line 69, in invoke
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] return _process_result(sub_ctx.command.invoke(sub_ctx))
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 1066, in invoke
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] return ctx.invoke(self.callback, ctx.params)
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/core.py", line 610, in invoke
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] return callback(args, kwargs)
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/tracing/__init__.py", line 27, in wrapper_func
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] return func(args, kwargs)
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/_vendor/click/decorators.py", line 21, in new_func
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] return f(get_current_context(), args, kwargs)
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/cli_components/step_cmd.py", line 167, in step
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] task.run_step(
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 852, in run_step
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] self._exec_step_function(step_func, orig_step_func)
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 142, in _exec_step_function
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] raise raised_exception
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/user_decorators/user_step_decorator.py", line 656, in post_step
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] self._generator.throw(exception)
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/src/common/pipeline.py", line 192, in mlflow
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] yield
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/user_decorators/user_step_decorator.py", line 656, in post_step
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] self._generator.throw(exception)
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/src/common/pipeline.py", line 183, in logging
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] yield
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/metaflow/task.py", line 108, in _exec_step_function
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] step_function()
+2025-12-27 21:32:45.617 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1828, in train_fold
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] best_params = self.optimize_hyperparameters(
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1473, in optimize_hyperparameters
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] study.optimize(objective, n_trials=20, show_progress_bar=False)
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/study.py", line 490, in optimize
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] _optimize(
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 67, in _optimize
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] _optimize_sequential(
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 164, in _optimize_sequential
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] frozen_trial_id = _run_trial(study, func, catch)
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 262, in _run_trial
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] raise func_err
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/optuna/study/_optimize.py", line 205, in _run_trial
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] value_or_values = func(trial)
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^^^^^^
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/src/pipelines/training.py", line 1295, in objective
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] model.fit(X_train, y_train_classes, sample_weight=sample_weight)
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1560, in fit
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] super().fit(
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py", line 1049, in fit
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] self._Booster = train(
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/engine.py", line 297, in train
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] booster = Booster(params=params, train_set=train_set)
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 3656, in __init__
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] train_set.construct()
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2590, in construct
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] self._lazy_init(
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2187, in _lazy_init
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] self.__init_from_np2d(data, params_str, ref_dataset)
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 2318, in __init_from_np2d
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] _safe_call(
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] File "/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/lightgbm/basic.py", line 313, in _safe_call
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] raise LightGBMError(_LIB.LGBM_GetLastError().decode("utf-8"))
+2025-12-27 21:32:45.618 [1766853115030326/train_fold/12 (pid 144466)] lightgbm.basic.LightGBMError: Number of classes should be specified and greater than 1 for multiclass training
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run optuna_trial_19 at: http://127.0.0.1:5000/#/experiments/0/runs/7ade572c97fe42e392c11fb25c298935
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 2025-12-27 21:32:43,965 [INFO] ✅ Best hyperparameters for offset: accuracy=0.5283, params={'n_estimators': 306, 'max_depth': 6, 'learning_rate': 0.011492999300221412, 'num_leaves': 69, 'min_child_samples': 9, 'subsample': 0.6260206371941118, 'colsample_bytree': 0.9795542149013333, 'reg_alpha': 1.9347008628416629, 'reg_lambda': 1.6359549614212763}
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run offset_best_params at: http://127.0.0.1:5000/#/experiments/0/runs/ef43051286414e38ada2add0934248e6
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 2025-12-27 21:32:44,104 [INFO] Using per-target class-balanced sample weights for offset
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 2025-12-27 21:32:45,189 [INFO] Optimizing hyperparameters for thickness...
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 2025-12-27 21:32:45,190 [WARNING] ⚠️  Could not stratify thickness, using random split
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 2025-12-27 21:32:45,190 [INFO] 🔍 Starting hyperparameter optimization for thickness using lightgbm...
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 2025-12-27 21:32:45,191 [INFO] Running 20 trials for thickness using lightgbm with early stopping...
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run cross-validation-fold-3 at: http://127.0.0.1:5000/#/experiments/0/runs/257417ab32a8424da6d1794e8dd7ad60
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 🏃 View run 1766853115030326 at: http://127.0.0.1:5000/#/experiments/0/runs/a10cac043d514c95830fff07d1bc2402
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/0
+2025-12-27 21:32:45.619 [1766853115030326/train_fold/12 (pid 144466)] Task failed.
+2025-12-27 21:32:45.619 This failed task will not be retried.
+    Step failure:
+    Step train_fold (task-id 11) failed.
+

@@ -14,7 +14,7 @@ dependencies = [
     "ipykernel>=6.29.5",
     "jupyter>=1.1.1",
     "keras==3.11.3",
-    "lightgbm>=4.5.0",  # Added for LightGBM models
+    "lightgbm>=4.5.0", # Added for LightGBM models
     "mcp[cli]>=1.3.0",
     "metaflow==2.18.0",
     "metaflow-card-html>=1.0.2",
@@ -37,8 +37,9 @@ dependencies = [
     "seaborn>=0.13.2",
     "matplotlib>=3.10.8",
     "scipy>=1.16.3",
-    "xgboost>=2.1.0",  # Added for XGBoost models
+    "xgboost>=2.1.0", # Added for XGBoost models
     "sqlite-web>=0.6.6",
+    "optuna>=4.6.0",
 ]
 
 [tool.ruff]
