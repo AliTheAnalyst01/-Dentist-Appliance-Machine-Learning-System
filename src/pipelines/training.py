@@ -1964,40 +1964,40 @@ class Training(Pipeline):
                     
                     # Create model with fixed hyperparameters based on model_type
                     if self.model_type == "xgboost":
-                        model = ModelClass(
-                            n_estimators=300,
-                            max_depth=4,
-                            learning_rate=0.08,
-                            min_child_weight=5,
-                            subsample=0.8,
-                            colsample_bytree=0.8,
-                            reg_alpha=0.5,
-                            reg_lambda=1.5,
-                            gamma=0.05,
-                            random_state=42,
-                            n_jobs=-1,
-                        )
+                            model = ModelClass(
+                                n_estimators=300,
+                                max_depth=4,
+                                learning_rate=0.08,
+                                min_child_weight=5,
+                                subsample=0.8,
+                                colsample_bytree=0.8,
+                                reg_alpha=0.5,
+                                reg_lambda=1.5,
+                                gamma=0.05,
+                                random_state=42,
+                                n_jobs=-1,
+                            )
                     elif self.model_type == "random_forest":
-                        model = ModelClass(
-                            n_estimators=100,
-                            max_depth=10,
-                            min_samples_split=5,
-                            min_samples_leaf=2,
-                            max_features='sqrt',
-                            bootstrap=True,
-                            random_state=42,
-                            n_jobs=-1,
-                        )
+                            model = ModelClass(
+                                n_estimators=100,
+                                max_depth=10,
+                                min_samples_split=5,
+                                min_samples_leaf=2,
+                                max_features='sqrt',
+                                bootstrap=True,
+                                random_state=42,
+                                n_jobs=-1,
+                            )
                     elif self.model_type == "bagging":
-                        from sklearn.tree import DecisionTreeRegressor
+                            from sklearn.tree import DecisionTreeRegressor
                         # Reduced max_depth and added regularization to prevent overfitting
-                        base_estimator = DecisionTreeRegressor(
+                            base_estimator = DecisionTreeRegressor(
                             max_depth=4,  # Reduced from 10 to 4
                             min_samples_split=10,  # Added regularization
                             min_samples_leaf=4,  # Added regularization
                             max_features='sqrt',  # Added regularization
-                            random_state=42
-                        )
+                                random_state=42
+                            )
                         model = ModelClass(
                             estimator=base_estimator,
                             n_estimators=100,
@@ -2008,25 +2008,25 @@ class Training(Pipeline):
                             n_jobs=-1,
                         )
                     elif self.model_type == "extra_trees":
-                        model = ModelClass(
-                            n_estimators=100,
-                            max_depth=10,
-                            min_samples_split=5,
-                            min_samples_leaf=2,
-                            max_features='sqrt',
-                            random_state=42,
-                            n_jobs=-1,
-                        )
+                            model = ModelClass(
+                                n_estimators=100,
+                                max_depth=10,
+                                min_samples_split=5,
+                                min_samples_leaf=2,
+                                max_features='sqrt',
+                                random_state=42,
+                                n_jobs=-1,
+                            )
                     elif self.model_type == "adaboost":
-                        from sklearn.tree import DecisionTreeRegressor
-                        base_estimator = DecisionTreeRegressor(max_depth=3, random_state=42)
-                        model = ModelClass(
-                            estimator=base_estimator,
-                            n_estimators=100,
-                            learning_rate=0.1,
+                            from sklearn.tree import DecisionTreeRegressor
+                            base_estimator = DecisionTreeRegressor(max_depth=3, random_state=42)
+                            model = ModelClass(
+                                estimator=base_estimator,
+                                n_estimators=100,
+                                learning_rate=0.1,
                             loss='linear',
-                            random_state=42,
-                        )
+                                random_state=42,
+                            )
                     elif self.model_type == "gradient_boosting":
                         model = ModelClass(
                             n_estimators=100,
@@ -2038,15 +2038,15 @@ class Training(Pipeline):
                             random_state=42,
                         )
                     elif self.model_type == "lightgbm":
-                        model = ModelClass(
-                            n_estimators=100,
-                            max_depth=6,
-                            learning_rate=0.1,
-                            num_leaves=31,
-                            random_state=42,
-                            n_jobs=-1,
-                            verbose=-1,
-                        )
+                            model = ModelClass(
+                                n_estimators=100,
+                                max_depth=6,
+                                learning_rate=0.1,
+                                num_leaves=31,
+                                random_state=42,
+                                n_jobs=-1,
+                                verbose=-1,
+                            )
                     else:
                         raise ValueError(f"Unsupported model_type '{self.model_type}' for fixed hyperparameters")
 
@@ -2068,10 +2068,10 @@ class Training(Pipeline):
                     self.models[target_name] = model
 
                     # Train metrics (on target-encoded numeric values)
-                    y_pred_train = model.predict(self.x_train)
-                    mse = mean_squared_error(y_train_target_encoded, y_pred_train)
-                    r2 = r2_score(y_train_target_encoded, y_pred_train)
-                    self.train_metrics[target_name] = {"mse": mse, "r2": r2}
+                        y_pred_train = model.predict(self.x_train)
+                        mse = mean_squared_error(y_train_target_encoded, y_pred_train)
+                        r2 = r2_score(y_train_target_encoded, y_pred_train)
+                        self.train_metrics[target_name] = {"mse": mse, "r2": r2}
 
                 # Log fixed hyperparameters
                 if self.model_type == "xgboost":
@@ -2321,10 +2321,29 @@ class Training(Pipeline):
                     mlflow.log_artifact(cm_path, f"confusion_matrices/{target_name}")
                     
                     # Classification report
+                    # Dynamically handle cases where test set doesn't have all classes
+                    # Use labels parameter to ensure all expected classes are included
+                    try:
                     class_report = classification_report(
                         y_test_classes, y_pred_classes,
-                        target_names=[str(c) for c in classes],
-                        output_dict=True
+                            labels=all_class_indices,  # Use all class indices from label encoder
+                            target_names=[str(c) for c in le.classes_],  # Use classes from label encoder
+                        output_dict=True,
+                            zero_division=0
+                        )
+                    except Exception as e:
+                        # Fallback: use only classes present in the data
+                        unique_classes = np.unique(np.concatenate([y_test_classes, y_pred_classes]))
+                        present_class_labels = [le.classes_[i] for i in unique_classes if i < len(le.classes_)]
+                        self.logger.warning(
+                            f"⚠️  Classification report failed with all classes, using only present classes: {e}"
+                        )
+                        class_report = classification_report(
+                            y_test_classes, y_pred_classes,
+                            labels=unique_classes.tolist(),
+                            target_names=[str(c) for c in present_class_labels],
+                            output_dict=True,
+                            zero_division=0
                     )
                     
                     self.logger.info(
@@ -3098,10 +3117,25 @@ class Training(Pipeline):
                 self.artifacts = self._get_model_artifacts(directory)
                 self.pip_requirements = self._get_model_pip_requirements()
 
-                root = Path(__file__).parent.parent
+                root = Path(__file__).parent.parent.resolve()  # Use absolute path
+                model_path = root / "inference" / "model.py"
+                backend_path = root / "inference" / "backend.py"
+                
+                # Verify files exist before registration
+                if not model_path.exists():
+                    raise FileNotFoundError(
+                        f"Inference model file not found: {model_path}. "
+                        f"Please ensure src/inference/model.py exists."
+                    )
+                if not backend_path.exists():
+                    raise FileNotFoundError(
+                        f"Inference backend file not found: {backend_path}. "
+                        f"Please ensure src/inference/backend.py exists."
+                    )
+                
                 self.code_paths = [
-                    (root / "inference" / "backend.py").as_posix(),
-                    (root / "inference" / "model.py").as_posix(),
+                    str(backend_path),
+                    str(model_path),
                 ]
 
                 # Register model with quadrant and model type in name
@@ -3128,7 +3162,7 @@ class Training(Pipeline):
                     # and create a new version if it does exist
                     mlflow.pyfunc.log_model(
                         name="model",
-                        python_model=root / "inference" / "model.py",
+                        python_model=str(model_path),  # Use absolute path as string
                         registered_model_name=model_name,
                         code_paths=self.code_paths,
                         artifacts=self.artifacts,
@@ -3145,7 +3179,7 @@ class Training(Pipeline):
                     try:
                         mlflow.pyfunc.log_model(
                             name="model",
-                            python_model=root / "inference" / "model.py",
+                            python_model=str(model_path),  # Use absolute path as string
                             code_paths=self.code_paths,
                             artifacts=self.artifacts,
                             pip_requirements=self.pip_requirements,

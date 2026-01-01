@@ -1,0 +1,68 @@
+feature,importance
+Lingual Height_tooth4,0.06862238
+lingual_height_ratio_tooth3,0.052935194
+relative_height_index_tooth3,0.045920413
+Lingual Height_tooth3,0.04378244
+height_asymmetry_tooth3,0.041134454
+Lingual Height_tooth5,0.040682014
+combined_undercut_severity_tooth2,0.04066187
+Lingual Undercut_tooth3,0.03768398
+height_contour_ratio_tooth4,0.03755983
+height_gradient_tooth5,0.0252145
+Buccal Height_tooth3,0.023995819
+undercut_difference_tooth3,0.023433281
+Global Height_tooth4,0.02113125
+contour_ratio_tooth2,0.020833924
+undercut_contour_interaction_tooth3,0.020810695
+Buccal Contour_tooth5,0.020652028
+Global Height_tooth5,0.019118872
+undercut_asymmetry_ratio_tooth5,0.01867002
+Buccal Height_tooth4,0.018650947
+buccal_height_ratio_tooth5,0.018584838
+height_contour_ratio_tooth3,0.018133845
+height_gradient_tooth3,0.017408194
+Global Height_tooth2,0.017162174
+Global Height_tooth3,0.017138477
+undercut_difference_tooth5,0.016241452
+undercut_asymmetry_ratio_tooth2,0.015563472
+avg_undercut_depth_tooth3,0.015268802
+contour_complexity_tooth4,0.014677328
+buccal_height_ratio_tooth3,0.014637995
+contour_difference_tooth4,0.014147908
+contour_height_ratio_tooth2,0.01401205
+combined_undercut_severity_tooth3,0.013879055
+Lingual Height_tooth2,0.013192122
+undercut_asymmetry_ratio_tooth4,0.013173567
+height_gradient_tooth2,0.012932899
+contour_difference_tooth2,0.012707676
+Lingual Undercut_tooth4,0.012238004
+contour_difference_tooth5,0.011334388
+avg_undercut_depth_tooth2,0.009688895
+Lingual Contour_tooth3,0.009146267
+Buccal Undercut_tooth3,0.008925169
+height_contour_ratio_tooth5,0.008850888
+avg_undercut_depth_tooth4,0.00857722
+height_gradient_tooth4,0.008256747
+Lingual Contour_tooth5,0.008081296
+undercut_height_ratio_tooth2,0.007919936
+Buccal Contour_tooth2,0.007919584
+avg_contour_tooth3,0.007288006
+Lingual Undercut_tooth2,0.006386255
+buccal_height_ratio_tooth2,0.0050315717
+Buccal Height_tooth5,0.0
+contour_ratio_tooth3,0.0
+relative_height_index_tooth2,0.0
+contour_complexity_tooth3,0.0
+Buccal Contour_tooth3,0.0
+avg_contour_tooth5,0.0
+contour_difference_tooth3,0.0
+undercut_difference_tooth2,0.0
+Lingual Contour_tooth2,0.0
+contour_height_ratio_tooth3,0.0
+offset_class_0,0.0
+offset_class_1,0.0
+offset_class_2,0.0
+offset_class_3,0.0
+offset_class_4,0.0
+thickness_class_0,0.0
+thickness_class_1,0.0

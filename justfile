@@ -47,11 +47,200 @@ test:
     export $(cat .env | xargs)
 
 
-# Run training pipeline
+# Run training pipeline (all quadrants)
 [group('training')]
-@train:
-    uv run src/pipelines/training.py \
-        --with retry run
+@train quadrant='all' model-type='xgboost':
+    uv run src/pipelines/training.py run \
+        --model-type {{model-type}} \
+        --quadrant {{quadrant}} \
+        --dataset data/raw/full_data.csv \
+        --with retry
+
+# Train MXL quadrant model
+[group('training')]
+@train-mxl model-type='xgboost':
+    uv run src/pipelines/training.py run \
+        --model-type {{model-type}} \
+        --quadrant MXL \
+        --dataset data/raw/MXL_full_with_zeor.csv \
+        --with retry
+
+# Train MXR quadrant model
+[group('training')]
+@train-mxr model-type='xgboost':
+    uv run src/pipelines/training.py run \
+        --model-type {{model-type}} \
+        --quadrant MXR \
+        --dataset data/raw/MXR_full_with_zeor.csv \
+        --with retry
+
+# Train MDR quadrant model
+[group('training')]
+@train-mdr model-type='xgboost':
+    uv run src/pipelines/training.py run \
+        --model-type {{model-type}} \
+        --quadrant MDR \
+        --dataset data/raw/MDR_full_with_zero.csv \
+        --with retry
+
+# Train MDL quadrant model
+[group('training')]
+@train-mdl model-type='xgboost':
+    uv run src/pipelines/training.py run \
+        --model-type {{model-type}} \
+        --quadrant MDL \
+        --dataset data/raw/MDL_full_with_zero.csv \
+        --with retry
+
+# Train all quadrants individually
+[group('training')]
+@train-all-quadrants model-type='xgboost':
+    just train-mxl {{model-type}}
+    just train-mxr {{model-type}}
+    just train-mdr {{model-type}}
+    just train-mdl {{model-type}}
+
+# Train MXL quadrant with Random Forest
+[group('training')]
+@train-mxl-rf:
+    uv run src/pipelines/training.py run \
+        --model-type random_forest \
+        --quadrant MXL \
+        --dataset data/raw/MXL_full_with_zeor.csv \
+        --with retry
+
+# Train MXR quadrant with Random Forest
+[group('training')]
+@train-mxr-rf:
+    uv run src/pipelines/training.py run \
+        --model-type random_forest \
+        --quadrant MXR \
+        --dataset data/raw/MXR_full_with_zeor.csv \
+        --with retry
+
+# Train MDR quadrant with Random Forest
+[group('training')]
+@train-mdr-rf:
+    uv run src/pipelines/training.py run \
+        --model-type random_forest \
+        --quadrant MDR \
+        --dataset data/raw/MDR_full_with_zero.csv \
+        --with retry
+
+# Train MDL quadrant with Random Forest
+[group('training')]
+@train-mdl-rf:
+    uv run src/pipelines/training.py run \
+        --model-type random_forest \
+        --quadrant MDL \
+        --dataset data/raw/MDL_full_with_zero.csv \
+        --with retry
+
+# Train all quadrants with Random Forest
+[group('training')]
+@train-all-quadrants-rf:
+    just train-mxl-rf
+    just train-mxr-rf
+    just train-mdr-rf
+    just train-mdl-rf
+
+# ========== CLASSIFIER MODELS ==========
+
+# Train MXL quadrant with Random Forest Classifier
+[group('training')]
+@train-mxl-rf-clf:
+    uv run src/pipelines/training.py run \
+        --model-type random_forest \
+        --task-type classifier \
+        --quadrant MXL \
+        --dataset data/raw/MXL_full_with_zeor.csv \
+        --with retry
+
+# Train MXR quadrant with Random Forest Classifier
+[group('training')]
+@train-mxr-rf-clf:
+    uv run src/pipelines/training.py run \
+        --model-type random_forest \
+        --task-type classifier \
+        --quadrant MXR \
+        --dataset data/raw/MXR_full_with_zeor.csv \
+        --with retry
+
+# Train MDR quadrant with Random Forest Classifier
+[group('training')]
+@train-mdr-rf-clf:
+    uv run src/pipelines/training.py run \
+        --model-type random_forest \
+        --task-type classifier \
+        --quadrant MDR \
+        --dataset data/raw/MDR_full_with_zero.csv \
+        --with retry
+
+# Train MDL quadrant with Random Forest Classifier
+[group('training')]
+@train-mdl-rf-clf:
+    uv run src/pipelines/training.py run \
+        --model-type random_forest \
+        --task-type classifier \
+        --quadrant MDL \
+        --dataset data/raw/MDL_full_with_zero.csv \
+        --with retry
+
+# Train all quadrants with Random Forest Classifier
+[group('training')]
+@train-all-quadrants-rf-clf:
+    just train-mxl-rf-clf
+    just train-mxr-rf-clf
+    just train-mdr-rf-clf
+    just train-mdl-rf-clf
+
+# Train MXL quadrant with Gradient Boosting Classifier
+[group('training')]
+@train-mxl-gb-clf:
+    uv run src/pipelines/training.py run \
+        --model-type gradient_boosting \
+        --task-type classifier \
+        --quadrant MXL \
+        --dataset data/raw/MXL_full_with_zeor.csv \
+        --with retry
+
+# Train MXR quadrant with Gradient Boosting Classifier
+[group('training')]
+@train-mxr-gb-clf:
+    uv run src/pipelines/training.py run \
+        --model-type gradient_boosting \
+        --task-type classifier \
+        --quadrant MXR \
+        --dataset data/raw/MXR_full_with_zeor.csv \
+        --with retry
+
+# Train MDR quadrant with Gradient Boosting Classifier
+[group('training')]
+@train-mdr-gb-clf:
+    uv run src/pipelines/training.py run \
+        --model-type gradient_boosting \
+        --task-type classifier \
+        --quadrant MDR \
+        --dataset data/raw/MDR_full_with_zero.csv \
+        --with retry
+
+# Train MDL quadrant with Gradient Boosting Classifier
+[group('training')]
+@train-mdl-gb-clf:
+    uv run src/pipelines/training.py run \
+        --model-type gradient_boosting \
+        --task-type classifier \
+        --quadrant MDL \
+        --dataset data/raw/MDL_full_with_zero.csv \
+        --with retry
+
+# Train all quadrants with Gradient Boosting Classifier
+[group('training')]
+@train-all-quadrants-gb-clf:
+    just train-mxl-gb-clf
+    just train-mxr-gb-clf
+    just train-mdr-gb-clf
+    just train-mdl-gb-clf
 
 # Serve latest registered model locally
 [group('serving')]

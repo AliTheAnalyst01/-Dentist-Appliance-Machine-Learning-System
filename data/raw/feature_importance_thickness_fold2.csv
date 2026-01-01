@@ -1,0 +1,66 @@
+feature,importance
+Global Height_tooth5,0.12565567
+avg_contour_tooth5,0.11902098
+Buccal Height_tooth5,0.1124918
+Buccal Height_tooth3,0.10679157
+avg_undercut_depth_tooth2,0.09096343
+buccal_height_ratio_tooth5,0.089935295
+Buccal Height_tooth4,0.07603518
+offset_class_0,0.059816495
+Global Height_tooth3,0.051181212
+Lingual Height_tooth3,0.035503052
+undercut_height_ratio_tooth2,0.030327091
+contour_complexity_tooth3,0.027974216
+avg_contour_tooth3,0.023353683
+undercut_contour_interaction_tooth3,0.020048112
+height_gradient_tooth2,0.017059779
+Lingual Contour_tooth5,0.0138423545
+height_gradient_tooth5,0.0
+Lingual Contour_tooth3,0.0
+contour_complexity_tooth4,0.0
+height_contour_ratio_tooth5,0.0
+avg_undercut_depth_tooth4,0.0
+Lingual Height_tooth2,0.0
+buccal_height_ratio_tooth3,0.0
+contour_difference_tooth3,0.0
+height_gradient_tooth4,0.0
+contour_height_ratio_tooth2,0.0
+contour_difference_tooth4,0.0
+undercut_asymmetry_ratio_tooth5,0.0
+Lingual Undercut_tooth4,0.0
+Lingual Height_tooth5,0.0
+Buccal Contour_tooth5,0.0
+Lingual Height_tooth4,0.0
+avg_undercut_depth_tooth3,0.0
+contour_ratio_tooth2,0.0
+height_contour_ratio_tooth3,0.0
+Buccal Contour_tooth3,0.0
+height_asymmetry_tooth3,0.0
+undercut_asymmetry_ratio_tooth4,0.0
+lingual_height_ratio_tooth3,0.0
+relative_height_index_tooth2,0.0
+contour_ratio_tooth3,0.0
+undercut_difference_tooth2,0.0
+Lingual Undercut_tooth3,0.0
+Lingual Undercut_tooth2,0.0
+relative_height_index_tooth3,0.0
+Buccal Contour_tooth2,0.0
+undercut_asymmetry_ratio_tooth2,0.0
+contour_difference_tooth5,0.0
+combined_undercut_severity_tooth2,0.0
+height_gradient_tooth3,0.0
+combined_undercut_severity_tooth3,0.0
+undercut_difference_tooth3,0.0
+undercut_difference_tooth5,0.0
+Global Height_tooth2,0.0
+Buccal Undercut_tooth3,0.0
+height_contour_ratio_tooth4,0.0
+Lingual Contour_tooth2,0.0
+Global Height_tooth4,0.0
+buccal_height_ratio_tooth2,0.0
+contour_difference_tooth2,0.0
+contour_height_ratio_tooth3,0.0
+offset_class_1,0.0
+offset_class_2,0.0
+offset_class_3,0.0
+offset_class_4,0.0

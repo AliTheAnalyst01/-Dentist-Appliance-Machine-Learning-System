@@ -7,6 +7,7 @@ from abc import ABC, abstractmethod
 from datetime import UTC, datetime
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 
@@ -161,6 +162,190 @@ class Local(Backend):
             self.database = os.getenv("MODEL_BACKEND_DATABASE", self.database)
 
         self._info(f"Backend database: {self.database}")
+        # Ensure lineage tables exist on initialization
+        self._ensure_lineage_tables()
+
+    def _ensure_lineage_tables(self) -> None:
+        """Create all data lineage tables if they don't exist."""
+        connection = None
+        try:
+            connection = sqlite3.connect(self.database)
+            
+            # 1. raw_input_data table
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS raw_input_data (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    uuid TEXT UNIQUE NOT NULL,
+                    request_id TEXT,
+                    tooth_label TEXT,
+                    subject_id TEXT,
+                    global_height_mm REAL,
+                    lingual_height_mm REAL,
+                    lingual_contour_mm REAL,
+                    lingual_undercut_mm REAL,
+                    buccal_height_mm REAL,
+                    buccal_contour_mm REAL,
+                    buccal_undercut_mm REAL,
+                    quadrant TEXT,
+                    created_at TEXT NOT NULL,
+                    source_file TEXT,
+                    request_metadata TEXT
+                )
+            """)
+            
+            # 2. transformed_data table
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS transformed_data (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    raw_input_id INTEGER,
+                    uuid TEXT UNIQUE NOT NULL,
+                    request_id TEXT,
+                    transformed_features TEXT,
+                    feature_names TEXT,
+                    transformation_version TEXT,
+                    created_at TEXT NOT NULL,
+                    quadrant TEXT,
+                    FOREIGN KEY (raw_input_id) REFERENCES raw_input_data(id)
+                )
+            """)
+            
+            # 3. predictions table
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS predictions (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    transformed_data_id INTEGER,
+                    raw_input_id INTEGER,
+                    uuid TEXT UNIQUE NOT NULL,
+                    request_id TEXT,
+                    quadrant TEXT,
+                    model_version TEXT,
+                    offset_pred REAL,
+                    undercut_pred REAL,
+                    thickness_pred REAL,
+                    embrasure_pred REAL,
+                    confidence_score REAL,
+                    created_at TEXT NOT NULL,
+                    tooth_label TEXT,
+                    subject_id TEXT,
+                    FOREIGN KEY (transformed_data_id) REFERENCES transformed_data(id),
+                    FOREIGN KEY (raw_input_id) REFERENCES raw_input_data(id)
+                )
+            """)
+            
+            # 4. feedback_corrections table
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS feedback_corrections (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    prediction_id INTEGER,
+                    raw_input_id INTEGER,
+                    uuid TEXT UNIQUE NOT NULL,
+                    corrected_offset REAL,
+                    corrected_undercut REAL,
+                    corrected_thickness REAL,
+                    corrected_embrasure REAL,
+                    correction_reason TEXT,
+                    corrected_by TEXT,
+                    corrected_at TEXT NOT NULL,
+                    is_verified INTEGER DEFAULT 0,
+                    quadrant TEXT,
+                    FOREIGN KEY (prediction_id) REFERENCES predictions(id),
+                    FOREIGN KEY (raw_input_id) REFERENCES raw_input_data(id)
+                )
+            """)
+            
+            # 5. ground_truth_data table
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS ground_truth_data (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    prediction_id INTEGER,
+                    raw_input_id INTEGER,
+                    uuid TEXT UNIQUE NOT NULL,
+                    offset_true REAL,
+                    undercut_true REAL,
+                    thickness_true REAL,
+                    embrasure_true REAL,
+                    source TEXT,
+                    created_at TEXT NOT NULL,
+                    quadrant TEXT,
+                    FOREIGN KEY (prediction_id) REFERENCES predictions(id),
+                    FOREIGN KEY (raw_input_id) REFERENCES raw_input_data(id)
+                )
+            """)
+            
+            # 6. model_versions table
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS model_versions (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    model_type TEXT,
+                    quadrant TEXT,
+                    version TEXT,
+                    mlflow_run_id TEXT,
+                    r2_score REAL,
+                    mae REAL,
+                    mse REAL,
+                    rmse REAL,
+                    training_date TEXT,
+                    training_data_count INTEGER,
+                    artifact_path TEXT
+                )
+            """)
+            
+            # 7. retraining_logs table
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS retraining_logs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    trigger_type TEXT,
+                    triggered_by TEXT,
+                    triggered_at TEXT NOT NULL,
+                    previous_version TEXT,
+                    new_version TEXT,
+                    data_count INTEGER,
+                    accuracy_improvement REAL,
+                    status TEXT,
+                    error_message TEXT
+                )
+            """)
+            
+            # 8. data_lineage table
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS data_lineage (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    raw_input_id INTEGER,
+                    transformed_data_id INTEGER,
+                    prediction_id INTEGER,
+                    feedback_id INTEGER,
+                    ground_truth_id INTEGER,
+                    request_id TEXT,
+                    uuid TEXT,
+                    created_at TEXT NOT NULL,
+                    FOREIGN KEY (raw_input_id) REFERENCES raw_input_data(id),
+                    FOREIGN KEY (transformed_data_id) REFERENCES transformed_data(id),
+                    FOREIGN KEY (prediction_id) REFERENCES predictions(id),
+                    FOREIGN KEY (feedback_id) REFERENCES feedback_corrections(id),
+                    FOREIGN KEY (ground_truth_id) REFERENCES ground_truth_data(id)
+                )
+            """)
+            
+            # Create indexes for performance
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_raw_uuid ON raw_input_data(uuid)")
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_raw_request_id ON raw_input_data(request_id)")
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_raw_quadrant ON raw_input_data(quadrant)")
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_transformed_uuid ON transformed_data(uuid)")
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_predictions_uuid ON predictions(uuid)")
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_predictions_quadrant ON predictions(quadrant)")
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_feedback_prediction_id ON feedback_corrections(prediction_id)")
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_ground_truth_uuid ON ground_truth_data(uuid)")
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_lineage_uuid ON data_lineage(uuid)")
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_lineage_request_id ON data_lineage(request_id)")
+            
+            connection.commit()
+            self._info("Data lineage tables created/verified successfully")
+        except sqlite3.Error as e:
+            self._exception(f"Error creating lineage tables: {e}")
+            raise
+        finally:
+            if connection:
+                connection.close()
 
     def _ensure_table_exists(self, connection: sqlite3.Connection, table_name: str) -> None:
         """Create table if it doesn't exist.
@@ -236,6 +421,229 @@ class Local(Backend):
 
         return data
 
+    def save_raw_input(
+        self, 
+        model_input: pd.DataFrame, 
+        request_id: str | None = None,
+        source_file: str | None = None,
+        request_metadata: dict | None = None
+    ) -> dict[str, str]:
+        """Save raw input data before any processing.
+        
+        Args:
+            model_input: Input features DataFrame.
+            request_id: Unique request identifier.
+            source_file: Source file path if applicable.
+            request_metadata: Additional metadata as dictionary.
+            
+        Returns:
+            Dictionary mapping row index to UUID.
+        """
+        connection = None
+        uuid_mapping = {}
+        
+        try:
+            connection = sqlite3.connect(self.database)
+            cursor = connection.cursor()
+            
+            if request_metadata:
+                request_metadata_json = json.dumps(request_metadata)
+            else:
+                request_metadata_json = None
+            
+            for idx, row in model_input.iterrows():
+                row_uuid = str(uuid.uuid4())
+                uuid_mapping[idx] = row_uuid
+                
+                # Extract quadrant if present in row, otherwise None
+                quadrant = row.get("quadrant")
+                if pd.isna(quadrant) if isinstance(quadrant, (float, type(pd.NA))) else quadrant is None:
+                    quadrant = None
+                
+                cursor.execute("""
+                    INSERT INTO raw_input_data (
+                        uuid, request_id, tooth_label, subject_id,
+                        global_height_mm, lingual_height_mm, lingual_contour_mm,
+                        lingual_undercut_mm, buccal_height_mm, buccal_contour_mm,
+                        buccal_undercut_mm, quadrant, created_at, source_file, request_metadata
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, (
+                    row_uuid, request_id,
+                    row.get("tooth_label"), row.get("subject_id"),
+                    row.get("global_height_mm"), row.get("lingual_height_mm"),
+                    row.get("lingual_contour_mm"), row.get("lingual_undercut_mm"),
+                    row.get("buccal_height_mm"), row.get("buccal_contour_mm"),
+                    row.get("buccal_undercut_mm"), quadrant,
+                    datetime.now(UTC).isoformat(), source_file, request_metadata_json
+                ))
+            
+            connection.commit()
+            self._info(f"Saved {len(uuid_mapping)} raw input records")
+            
+        except sqlite3.Error as e:
+            self._exception(f"Error saving raw input data: {e}")
+            if connection:
+                connection.rollback()
+        finally:
+            if connection:
+                connection.close()
+        
+        return uuid_mapping
+
+    def save_transformed(
+        self,
+        transformed_features: pd.DataFrame | np.ndarray,
+        raw_input_uuids: dict[str, str] | list[str],
+        request_id: str | None = None,
+        transformation_version: str = "1.0",
+        quadrant: str | None = None,
+        feature_names: list[str] | None = None
+    ) -> dict[str, str]:
+        """Save transformed data with link to raw input.
+        
+        Args:
+            transformed_features: Transformed feature array or DataFrame.
+            raw_input_uuids: Dictionary mapping row indices to UUIDs, or list of UUIDs.
+            request_id: Unique request identifier.
+            transformation_version: Version of transformation pipeline.
+            quadrant: Quadrant identifier.
+            feature_names: Names of transformed features.
+            
+        Returns:
+            Dictionary mapping row index to transformed data UUID.
+        """
+        connection = None
+        transformed_uuid_mapping = {}
+        
+        try:
+            connection = sqlite3.connect(self.database)
+            cursor = connection.cursor()
+            
+            # Convert to numpy array if DataFrame
+            if isinstance(transformed_features, pd.DataFrame):
+                features_array = transformed_features.values
+                if feature_names is None:
+                    feature_names = list(transformed_features.columns)
+            else:
+                features_array = np.asarray(transformed_features)
+            
+            # Get raw_input_ids from UUIDs
+            if isinstance(raw_input_uuids, dict):
+                uuid_list = list(raw_input_uuids.values())
+                indices = list(raw_input_uuids.keys())
+            else:
+                uuid_list = raw_input_uuids
+                indices = list(range(len(uuid_list)))
+            
+            # Query raw_input_ids
+            placeholders = ",".join(["?" for _ in uuid_list])
+            cursor.execute(
+                f"SELECT id, uuid FROM raw_input_data WHERE uuid IN ({placeholders})",
+                uuid_list
+            )
+            raw_id_map = {row[1]: row[0] for row in cursor.fetchall()}
+            
+            feature_names_json = json.dumps(feature_names) if feature_names else None
+            
+            for i, (idx, raw_uuid) in enumerate(zip(indices, uuid_list)):
+                transformed_uuid = str(uuid.uuid4())
+                transformed_uuid_mapping[idx] = transformed_uuid
+                raw_input_id = raw_id_map.get(raw_uuid)
+                
+                # Convert features to JSON
+                features_json = json.dumps(features_array[i].tolist())
+                
+                cursor.execute("""
+                    INSERT INTO transformed_data (
+                        raw_input_id, uuid, request_id, transformed_features,
+                        feature_names, transformation_version, created_at, quadrant
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """, (
+                    raw_input_id, transformed_uuid, request_id, features_json,
+                    feature_names_json, transformation_version,
+                    datetime.now(UTC).isoformat(), quadrant
+                ))
+            
+            connection.commit()
+            self._info(f"Saved {len(transformed_uuid_mapping)} transformed records")
+            
+        except Exception as e:
+            self._exception(f"Error saving transformed data: {e}")
+            if connection:
+                connection.rollback()
+        finally:
+            if connection:
+                connection.close()
+        
+        return transformed_uuid_mapping
+
+    def get_lineage(self, uuid: str | None = None, request_id: str | None = None) -> dict | None:
+        """Retrieve full data lineage for a UUID or request_id.
+        
+        Args:
+            uuid: Sample UUID.
+            request_id: Request identifier.
+            
+        Returns:
+            Dictionary with lineage information or None.
+        """
+        if not uuid and not request_id:
+            return None
+        
+        connection = None
+        try:
+            connection = sqlite3.connect(self.database)
+            cursor = connection.cursor()
+            
+            if uuid:
+                cursor.execute("SELECT * FROM data_lineage WHERE uuid = ?", (uuid,))
+            else:
+                cursor.execute("SELECT * FROM data_lineage WHERE request_id = ?", (request_id,))
+            
+            row = cursor.fetchone()
+            if not row:
+                return None
+            
+            # Get column names
+            cursor.execute("PRAGMA table_info(data_lineage)")
+            columns = [col[1] for col in cursor.fetchall()]
+            
+            lineage = dict(zip(columns, row))
+            
+            # Fetch related records
+            if lineage.get("raw_input_id"):
+                cursor.execute("SELECT * FROM raw_input_data WHERE id = ?", (lineage["raw_input_id"],))
+                raw_row = cursor.fetchone()
+                if raw_row:
+                    cursor.execute("PRAGMA table_info(raw_input_data)")
+                    raw_columns = [col[1] for col in cursor.fetchall()]
+                    lineage["raw_input"] = dict(zip(raw_columns, raw_row))
+            
+            if lineage.get("transformed_data_id"):
+                cursor.execute("SELECT * FROM transformed_data WHERE id = ?", (lineage["transformed_data_id"],))
+                trans_row = cursor.fetchone()
+                if trans_row:
+                    cursor.execute("PRAGMA table_info(transformed_data)")
+                    trans_columns = [col[1] for col in cursor.fetchall()]
+                    lineage["transformed_data"] = dict(zip(trans_columns, trans_row))
+            
+            if lineage.get("prediction_id"):
+                cursor.execute("SELECT * FROM predictions WHERE id = ?", (lineage["prediction_id"],))
+                pred_row = cursor.fetchone()
+                if pred_row:
+                    cursor.execute("PRAGMA table_info(predictions)")
+                    pred_columns = [col[1] for col in cursor.fetchall()]
+                    lineage["prediction"] = dict(zip(pred_columns, pred_row))
+            
+            return lineage
+            
+        except Exception as e:
+            self._exception(f"Error retrieving lineage: {e}")
+            return None
+        finally:
+            if connection:
+                connection.close()
+
     def save(self, model_input: pd.DataFrame, model_output: list, quadrant: str | None = None):
         """Save production data to a SQLite database.
 
@@ -287,6 +695,54 @@ class Local(Backend):
 
             # Save to database
             data.to_sql(table_name, connection, if_exists="append", index=False)
+            
+            # Also save to predictions table with lineage
+            cursor = connection.cursor()
+            for idx, (_, row) in enumerate(data.iterrows()):
+                pred_dict = model_output[idx] if model_output and idx < len(model_output) else {}
+                prediction_uuid = row["uuid"]
+                
+                # Get raw_input_id and transformed_data_id from UUID if available
+                raw_input_id = None
+                transformed_data_id = None
+                
+                cursor.execute("SELECT id FROM raw_input_data WHERE uuid = ?", (prediction_uuid,))
+                raw_result = cursor.fetchone()
+                if raw_result:
+                    raw_input_id = raw_result[0]
+                
+                cursor.execute("SELECT id FROM transformed_data WHERE uuid = ?", (prediction_uuid,))
+                trans_result = cursor.fetchone()
+                if trans_result:
+                    transformed_data_id = trans_result[0]
+                
+                cursor.execute("""
+                    INSERT OR IGNORE INTO predictions (
+                        uuid, raw_input_id, transformed_data_id, request_id, quadrant,
+                        model_version, offset_pred, undercut_pred, thickness_pred,
+                        embrasure_pred, confidence_score, created_at, tooth_label, subject_id
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, (
+                    prediction_uuid, raw_input_id, transformed_data_id, None, quadrant,
+                    os.getenv("MODEL_VERSION", "1.0"),
+                    pred_dict.get("offset"), pred_dict.get("undercut"),
+                    pred_dict.get("thickness"), pred_dict.get("embrasure"),
+                    pred_dict.get("confidence"), datetime.now(UTC).isoformat(),
+                    row.get("tooth_label"), row.get("subject_id")
+                ))
+                
+                # Create lineage entry
+                cursor.execute("""
+                    INSERT OR IGNORE INTO data_lineage (
+                        raw_input_id, transformed_data_id, prediction_id, request_id,
+                        uuid, created_at
+                    ) VALUES (?, ?, (SELECT id FROM predictions WHERE uuid = ?), ?, ?, ?)
+                """, (
+                    raw_input_id, transformed_data_id, prediction_uuid, None,
+                    prediction_uuid, datetime.now(UTC).isoformat()
+                ))
+            
+            connection.commit()
 
         except sqlite3.Error:
             self._exception(
@@ -903,6 +1359,256 @@ class Sagemaker(Backend):
             dfs.append(pd.DataFrame([json.loads(line) for line in json_lines]))
 
         return pd.concat(dfs, ignore_index=True)
+
+
+class JsonLinesBackend(Backend):
+    """JSON Lines backend implementation.
+    
+    Stores predictions and inputs in JSON Lines format (one JSON object per line).
+    Supports quadrant-specific files or single file with quadrant metadata.
+    """
+    
+    def __init__(self, config: dict | None = None, logger=None) -> None:
+        """Initialize backend using the supplied configuration."""
+        self.logger = logger
+        self.target = (
+            config.get("target", "http://127.0.0.1:8080/invocations")
+            if config
+            else "http://127.0.0.1:8080/invocations"
+        )
+        
+        # Default file location
+        self.file_path = config.get("file_path", "data/predictions.jsonl") if config else "data/predictions.jsonl"
+        self.file_path = os.getenv("MODEL_BACKEND_FILE_PATH", self.file_path)
+        
+        # Use quadrant-specific files if enabled
+        self.use_quadrant_files = config.get("use_quadrant_files", False) if config else False
+        
+        # Ensure directory exists
+        Path(self.file_path).parent.mkdir(parents=True, exist_ok=True)
+        
+        self._info(f"JSON Lines backend initialized: {self.file_path}")
+    
+    def _get_file_path(self, quadrant: str | None = None) -> str:
+        """Get file path for quadrant-specific file if enabled."""
+        if self.use_quadrant_files and quadrant:
+            base_path = Path(self.file_path)
+            return str(base_path.parent / f"{base_path.stem}_{quadrant.lower()}{base_path.suffix}")
+        return self.file_path
+    
+    def save(self, model_input: pd.DataFrame, model_output: list, quadrant: str | None = None) -> None:
+        """Save production data to JSON Lines file."""
+        file_path = self._get_file_path(quadrant)
+        
+        try:
+            with open(file_path, "a", encoding="utf-8") as f:
+                for idx, (_, row) in enumerate(model_input.iterrows()):
+                    pred = model_output[idx] if idx < len(model_output) else {}
+                    entry = {
+                        "timestamp": datetime.now(UTC).isoformat(),
+                        "quadrant": quadrant,
+                        "tooth_label": row.get("tooth_label"),
+                        "subject_id": row.get("subject_id"),
+                        "model_input": row.to_dict(),
+                        "model_output": pred,
+                    }
+                    f.write(json.dumps(entry) + "\n")
+            self._info(f"Saved {len(model_input)} records to {file_path}")
+        except Exception as e:
+            self._exception(f"Error saving to JSON Lines file: {e}")
+    
+    def load(self, limit: int = 100, quadrant: str | None = None) -> pd.DataFrame | None:
+        """Load production data from JSON Lines file."""
+        file_path = self._get_file_path(quadrant)
+        
+        if not Path(file_path).exists():
+            self._error(f"File {file_path} does not exist.")
+            return None
+        
+        try:
+            entries = []
+            with open(file_path, "r", encoding="utf-8") as f:
+                for line in f:
+                    if len(entries) >= limit:
+                        break
+                    entry = json.loads(line.strip())
+                    if quadrant is None or entry.get("quadrant") == quadrant:
+                        entries.append(entry)
+            
+            if not entries:
+                return pd.DataFrame()
+            
+            # Convert to DataFrame
+            df_list = []
+            for entry in entries:
+                row = entry["model_input"].copy()
+                row.update(entry["model_output"])
+                row["timestamp"] = entry["timestamp"]
+                row["quadrant"] = entry["quadrant"]
+                df_list.append(row)
+            
+            return pd.DataFrame(df_list)
+        except Exception as e:
+            self._exception(f"Error loading from JSON Lines file: {e}")
+            return None
+    
+    def label(self, ground_truth_quality: float = 0.8, quadrant: str | None = None) -> int:
+        """Not implemented for JSON Lines backend."""
+        self._info("Labeling not supported for JSON Lines backend")
+        return 0
+    
+    def invoke(self, payload: list | dict) -> dict | None:
+        """Make a prediction request to the hosted model."""
+        import requests
+        
+        self._info(f'Running prediction on "{self.target}"...')
+        try:
+            predictions = requests.post(
+                url=self.target,
+                headers={"Content-Type": "application/json"},
+                data=json.dumps({"inputs": payload}),
+                timeout=5,
+            )
+            return predictions.json()
+        except Exception:
+            self._exception("There was an error sending traffic to the endpoint.")
+            return None
+    
+    def deploy(self, model_uri: str, model_version: str) -> None:
+        """Not implemented for JSON Lines backend."""
+        self._info("Deployment not supported for JSON Lines backend")
+
+
+class CSVBackend(Backend):
+    """CSV backend implementation.
+    
+    Stores predictions and inputs in CSV format with timestamp and quadrant columns.
+    """
+    
+    def __init__(self, config: dict | None = None, logger=None) -> None:
+        """Initialize backend using the supplied configuration."""
+        self.logger = logger
+        self.target = (
+            config.get("target", "http://127.0.0.1:8080/invocations")
+            if config
+            else "http://127.0.0.1:8080/invocations"
+        )
+        
+        # Default file location
+        self.file_path = config.get("file_path", "data/predictions.csv") if config else "data/predictions.csv"
+        self.file_path = os.getenv("MODEL_BACKEND_FILE_PATH", self.file_path)
+        
+        # Use quadrant-specific files if enabled
+        self.use_quadrant_files = config.get("use_quadrant_files", False) if config else False
+        
+        # Ensure directory exists
+        Path(self.file_path).parent.mkdir(parents=True, exist_ok=True)
+        
+        self._info(f"CSV backend initialized: {self.file_path}")
+    
+    def _get_file_path(self, quadrant: str | None = None) -> str:
+        """Get file path for quadrant-specific file if enabled."""
+        if self.use_quadrant_files and quadrant:
+            base_path = Path(self.file_path)
+            return str(base_path.parent / f"{base_path.stem}_{quadrant.lower()}{base_path.suffix}")
+        return self.file_path
+    
+    def _ensure_header(self, file_path: str, columns: list[str]) -> None:
+        """Ensure CSV file has header."""
+        if not Path(file_path).exists():
+            with open(file_path, "w", encoding="utf-8", newline="") as f:
+                import csv
+                writer = csv.DictWriter(f, fieldnames=columns)
+                writer.writeheader()
+    
+    def save(self, model_input: pd.DataFrame, model_output: list, quadrant: str | None = None) -> None:
+        """Save production data to CSV file."""
+        import csv
+        
+        file_path = self._get_file_path(quadrant)
+        
+        try:
+            # Prepare data
+            data_rows = []
+            for idx, (_, row) in enumerate(model_input.iterrows()):
+                pred = model_output[idx] if idx < len(model_output) else {}
+                data_row = row.to_dict()
+                data_row.update({
+                    "timestamp": datetime.now(UTC).isoformat(),
+                    "quadrant": quadrant,
+                    "offset_pred": pred.get("offset"),
+                    "undercut_pred": pred.get("undercut"),
+                    "thickness_pred": pred.get("thickness"),
+                    "embrasure_pred": pred.get("embrasure"),
+                    "confidence_score": pred.get("confidence"),
+                })
+                data_rows.append(data_row)
+            
+            # Get all columns
+            all_columns = list(model_input.columns) + [
+                "timestamp", "quadrant", "offset_pred", "undercut_pred",
+                "thickness_pred", "embrasure_pred", "confidence_score"
+            ]
+            all_columns = list(dict.fromkeys(all_columns))  # Remove duplicates, preserve order
+            
+            # Ensure header exists
+            self._ensure_header(file_path, all_columns)
+            
+            # Append data
+            with open(file_path, "a", encoding="utf-8", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=all_columns)
+                writer.writerows(data_rows)
+            
+            self._info(f"Saved {len(data_rows)} records to {file_path}")
+        except Exception as e:
+            self._exception(f"Error saving to CSV file: {e}")
+    
+    def load(self, limit: int = 100, quadrant: str | None = None) -> pd.DataFrame | None:
+        """Load production data from CSV file."""
+        file_path = self._get_file_path(quadrant)
+        
+        if not Path(file_path).exists():
+            self._error(f"File {file_path} does not exist.")
+            return None
+        
+        try:
+            df = pd.read_csv(file_path)
+            
+            # Filter by quadrant if specified
+            if quadrant is not None and "quadrant" in df.columns:
+                df = df[df["quadrant"] == quadrant]
+            
+            # Limit results
+            return df.head(limit)
+        except Exception as e:
+            self._exception(f"Error loading from CSV file: {e}")
+            return None
+    
+    def label(self, ground_truth_quality: float = 0.8, quadrant: str | None = None) -> int:
+        """Not implemented for CSV backend."""
+        self._info("Labeling not supported for CSV backend")
+        return 0
+    
+    def invoke(self, payload: list | dict) -> dict | None:
+        """Make a prediction request to the hosted model."""
+        import requests
+        
+        self._info(f'Running prediction on "{self.target}"...')
+        try:
+            predictions = requests.post(
+                url=self.target,
+                headers={"Content-Type": "application/json"},
+                data=json.dumps({"inputs": payload}),
+                timeout=5,
+            )
+            return predictions.json()
+        except Exception:
+            self._exception("There was an error sending traffic to the endpoint.")
+            return None
+    
+    def deploy(self, model_uri: str, model_version: str) -> None:
+        """Not implemented for CSV backend."""
+        self._info("Deployment not supported for CSV backend")
 
 
 class Mock(Backend):

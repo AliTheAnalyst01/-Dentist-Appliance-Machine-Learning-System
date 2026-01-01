@@ -1,0 +1,61 @@
+feature,importance
+Buccal Height_tooth4,0.047972433
+Buccal Height_tooth3,0.04728172
+Global Height_tooth3,0.0375113
+Buccal Height_tooth5,0.036324434
+avg_contour_tooth5,0.034767747
+buccal_height_ratio_tooth5,0.032178458
+Lingual Height_tooth3,0.030721834
+contour_complexity_tooth4,0.029956836
+height_gradient_tooth5,0.029912464
+Lingual Height_tooth4,0.02900633
+Global Height_tooth4,0.028593577
+contour_difference_tooth3,0.028588925
+Buccal Contour_tooth3,0.027898775
+Lingual Contour_tooth3,0.027558934
+Global Height_tooth5,0.027378852
+avg_undercut_depth_tooth3,0.026632031
+avg_undercut_depth_tooth2,0.025317688
+height_gradient_tooth4,0.024587763
+height_gradient_tooth2,0.023159293
+undercut_contour_interaction_tooth3,0.022831839
+avg_contour_tooth3,0.021895444
+Lingual Contour_tooth5,0.021614354
+Lingual Undercut_tooth2,0.021356959
+height_contour_ratio_tooth5,0.021078806
+combined_undercut_severity_tooth3,0.020967044
+undercut_difference_tooth2,0.02011406
+Lingual Height_tooth5,0.018593749
+Buccal Contour_tooth5,0.01827723
+Lingual Contour_tooth2,0.018136099
+contour_height_ratio_tooth3,0.01811746
+Lingual Undercut_tooth3,0.017311659
+undercut_asymmetry_ratio_tooth5,0.017050046
+contour_difference_tooth5,0.016675541
+undercut_asymmetry_ratio_tooth2,0.016438568
+contour_complexity_tooth3,0.015039186
+relative_height_index_tooth2,0.014529322
+Lingual Height_tooth2,0.0132184625
+height_contour_ratio_tooth3,0.01254093
+height_gradient_tooth3,0.012013837
+Global Height_tooth2,0.0112542845
+contour_difference_tooth4,0.009771763
+Buccal Contour_tooth2,0.009230035
+undercut_asymmetry_ratio_tooth4,0.008824577
+height_contour_ratio_tooth4,0.0077693746
+height_asymmetry_tooth3,0.0
+Lingual Undercut_tooth4,0.0
+contour_height_ratio_tooth2,0.0
+buccal_height_ratio_tooth3,0.0
+avg_undercut_depth_tooth4,0.0
+contour_ratio_tooth2,0.0
+undercut_height_ratio_tooth2,0.0
+contour_ratio_tooth3,0.0
+combined_undercut_severity_tooth2,0.0
+lingual_height_ratio_tooth3,0.0
+relative_height_index_tooth3,0.0
+undercut_difference_tooth5,0.0
+undercut_difference_tooth3,0.0
+Buccal Undercut_tooth3,0.0
+buccal_height_ratio_tooth2,0.0
+contour_difference_tooth2,0.0

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Feedback - Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ddd; }
+        th { background: #4CAF50; color: white; }
+        .form-group { margin: 10px 0; }
+        label { display: block; margin-bottom: 5px; }
+        input, textarea { width: 100%; padding: 8px; }
+        button { padding: 10px 20px; background: #4CAF50; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Feedback & Corrections</h1>
+        <a href="/">Home</a> | 
+        <a href="/feedback">All Corrections</a> | 
+        <a href="/feedback?pending=true">Pending</a>
+        
+        <h2>{% if pending %}Pending Corrections{% else %}Correction History{% endif %}</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Prediction ID</th>
+                    <th>Corrected Offset</th>
+                    <th>Corrected Undercut</th>
+                    <th>Corrected Thickness</th>
+                    <th>Corrected Embrasure</th>
+                    <th>Reason</th>
+                    <th>Corrected By</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for correction in corrections %}
+                <tr>
+                    <td>{{ correction.get('prediction_id', 'N/A') }}</td>
+                    <td>{{ correction.get('corrected_offset', 'N/A') }}</td>
+                    <td>{{ correction.get('corrected_undercut', 'N/A') }}</td>
+                    <td>{{ correction.get('corrected_thickness', 'N/A') }}</td>
+                    <td>{{ correction.get('corrected_embrasure', 'N/A') }}</td>
+                    <td>{{ correction.get('correction_reason', 'N/A') }}</td>
+                    <td>{{ correction.get('corrected_by', 'N/A') }}</td>
+                    <td>{{ correction.get('corrected_at', 'N/A') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+

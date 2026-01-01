@@ -1,0 +1,9 @@
+fold,offset_true,offset_pred,undercut_pred,thickness_true,thickness_pred,embrasure_true,embrasure_pred
+5,3,3,33,0,0,2,2
+5,3,2,40,0,0,1,2
+5,3,3,33,0,0,2,2
+5,0,2,40,1,0,0,0
+5,3,3,33,0,0,1,2
+5,0,2,40,1,0,0,0
+5,3,3,33,0,0,1,2
+5,0,0,0,1,0,0,0

@@ -1,0 +1,66 @@
+feature,importance
+offset_class_0,0.20270029
+avg_contour_tooth5,0.1596469
+Buccal Height_tooth3,0.14291105
+Global Height_tooth3,0.10301502
+avg_contour_tooth3,0.050002944
+undercut_contour_interaction_tooth3,0.046663392
+Buccal Height_tooth5,0.04536128
+Global Height_tooth5,0.026318297
+Lingual Contour_tooth5,0.02431051
+contour_complexity_tooth4,0.023881767
+height_gradient_tooth5,0.022455446
+Lingual Height_tooth3,0.021816777
+height_contour_ratio_tooth5,0.019158151
+height_gradient_tooth2,0.016725982
+Lingual Undercut_tooth4,0.016244512
+height_gradient_tooth3,0.015747061
+contour_complexity_tooth3,0.015555587
+undercut_asymmetry_ratio_tooth4,0.015130915
+combined_undercut_severity_tooth3,0.009996592
+Lingual Contour_tooth3,0.008289487
+height_contour_ratio_tooth4,0.007878928
+avg_undercut_depth_tooth4,0.006189154
+Buccal Contour_tooth5,0.0
+contour_difference_tooth3,0.0
+height_gradient_tooth4,0.0
+contour_height_ratio_tooth2,0.0
+Lingual Height_tooth2,0.0
+Lingual Height_tooth4,0.0
+Lingual Height_tooth5,0.0
+buccal_height_ratio_tooth3,0.0
+undercut_asymmetry_ratio_tooth5,0.0
+buccal_height_ratio_tooth5,0.0
+avg_undercut_depth_tooth3,0.0
+undercut_height_ratio_tooth2,0.0
+contour_ratio_tooth2,0.0
+Buccal Height_tooth4,0.0
+height_contour_ratio_tooth3,0.0
+height_asymmetry_tooth3,0.0
+Buccal Contour_tooth3,0.0
+contour_difference_tooth4,0.0
+combined_undercut_severity_tooth2,0.0
+undercut_difference_tooth2,0.0
+Lingual Undercut_tooth3,0.0
+lingual_height_ratio_tooth3,0.0
+avg_undercut_depth_tooth2,0.0
+relative_height_index_tooth3,0.0
+relative_height_index_tooth2,0.0
+contour_difference_tooth5,0.0
+contour_ratio_tooth3,0.0
+Buccal Contour_tooth2,0.0
+undercut_asymmetry_ratio_tooth2,0.0
+Lingual Undercut_tooth2,0.0
+undercut_difference_tooth3,0.0
+Lingual Contour_tooth2,0.0
+Global Height_tooth2,0.0
+Buccal Undercut_tooth3,0.0
+undercut_difference_tooth5,0.0
+Global Height_tooth4,0.0
+buccal_height_ratio_tooth2,0.0
+contour_difference_tooth2,0.0
+contour_height_ratio_tooth3,0.0
+offset_class_1,0.0
+offset_class_2,0.0
+offset_class_3,0.0
+offset_class_4,0.0

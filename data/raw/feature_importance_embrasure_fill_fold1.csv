@@ -1,0 +1,68 @@
+feature,importance
+avg_contour_tooth5,0.061645027
+undercut_asymmetry_ratio_tooth5,0.060161546
+contour_difference_tooth5,0.05512851
+height_gradient_tooth2,0.04696585
+Buccal Contour_tooth5,0.043230806
+Lingual Height_tooth2,0.03800358
+height_contour_ratio_tooth5,0.035348862
+contour_ratio_tooth2,0.03468299
+Lingual Height_tooth3,0.03275157
+Buccal Height_tooth3,0.031983376
+undercut_contour_interaction_tooth3,0.031616185
+avg_undercut_depth_tooth2,0.030813582
+buccal_height_ratio_tooth2,0.030045846
+avg_undercut_depth_tooth4,0.024314169
+contour_complexity_tooth3,0.023205753
+avg_contour_tooth3,0.02055509
+relative_height_index_tooth2,0.01851005
+undercut_difference_tooth2,0.017621232
+buccal_height_ratio_tooth5,0.017406061
+combined_undercut_severity_tooth2,0.016238846
+Buccal Undercut_tooth3,0.016083322
+height_contour_ratio_tooth3,0.01576548
+Buccal Contour_tooth3,0.015225515
+undercut_asymmetry_ratio_tooth4,0.015070411
+Lingual Contour_tooth3,0.014299102
+buccal_height_ratio_tooth3,0.014137585
+Lingual Undercut_tooth2,0.013046535
+Lingual Undercut_tooth3,0.012584417
+undercut_difference_tooth5,0.012084933
+height_contour_ratio_tooth4,0.01202619
+Lingual Undercut_tooth4,0.011260797
+avg_undercut_depth_tooth3,0.011193192
+contour_ratio_tooth3,0.011020875
+contour_difference_tooth3,0.010412794
+Global Height_tooth3,0.010407616
+Lingual Contour_tooth5,0.009989567
+height_gradient_tooth4,0.009690764
+combined_undercut_severity_tooth3,0.009436019
+contour_difference_tooth2,0.009252268
+relative_height_index_tooth3,0.0091491705
+Buccal Height_tooth4,0.008661724
+undercut_height_ratio_tooth2,0.008656144
+undercut_asymmetry_ratio_tooth2,0.008521537
+Buccal Height_tooth5,0.008418686
+contour_height_ratio_tooth3,0.008162288
+Global Height_tooth5,0.00789429
+Lingual Height_tooth4,0.0073856344
+contour_height_ratio_tooth2,0.0065380423
+Global Height_tooth2,0.0055415346
+height_asymmetry_tooth3,0.005307676
+Lingual Contour_tooth2,0.004459038
+Buccal Contour_tooth2,0.0041500577
+Global Height_tooth4,0.003937849
+height_gradient_tooth5,0.0
+contour_complexity_tooth4,0.0
+contour_difference_tooth4,0.0
+Lingual Height_tooth5,0.0
+height_gradient_tooth3,0.0
+lingual_height_ratio_tooth3,0.0
+undercut_difference_tooth3,0.0
+offset_class_0,0.0
+offset_class_1,0.0
+offset_class_2,0.0
+offset_class_3,0.0
+offset_class_4,0.0
+thickness_class_0,0.0
+thickness_class_1,0.0

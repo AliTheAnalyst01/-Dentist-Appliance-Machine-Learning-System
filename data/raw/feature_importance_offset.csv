@@ -1,0 +1,61 @@
+feature,importance
+Buccal Contour_tooth2,0.07634491
+Buccal Contour_tooth3,0.04671391
+buccal_height_ratio_tooth3,0.043763425
+Buccal Height_tooth3,0.030776639
+avg_contour_tooth3,0.030055854
+Lingual Undercut_tooth3,0.027196586
+undercut_asymmetry_ratio_tooth4,0.026456187
+Buccal Height_tooth4,0.026253324
+undercut_difference_tooth3,0.025178289
+buccal_height_ratio_tooth2,0.024364797
+avg_undercut_depth_tooth3,0.023647565
+undercut_contour_interaction_tooth3,0.022682598
+Global Height_tooth3,0.021989018
+Global Height_tooth2,0.020786883
+contour_height_ratio_tooth2,0.020638779
+avg_contour_tooth5,0.020637406
+Buccal Height_tooth5,0.020394005
+height_gradient_tooth2,0.019579897
+buccal_height_ratio_tooth5,0.019408407
+height_contour_ratio_tooth5,0.01919765
+height_gradient_tooth3,0.01847388
+Global Height_tooth5,0.017387118
+Lingual Height_tooth2,0.016816914
+undercut_difference_tooth2,0.016768748
+contour_complexity_tooth3,0.016540773
+Lingual Undercut_tooth2,0.016171077
+height_contour_ratio_tooth3,0.015976446
+Buccal Undercut_tooth3,0.01568115
+height_contour_ratio_tooth4,0.01532169
+Lingual Contour_tooth3,0.014962238
+contour_ratio_tooth2,0.014784689
+contour_difference_tooth5,0.014770415
+Lingual Contour_tooth5,0.014327613
+undercut_height_ratio_tooth2,0.014139128
+Lingual Contour_tooth2,0.01383588
+relative_height_index_tooth2,0.013439125
+Global Height_tooth4,0.013033438
+lingual_height_ratio_tooth3,0.01218567
+contour_difference_tooth3,0.012118515
+undercut_asymmetry_ratio_tooth2,0.011955366
+contour_ratio_tooth3,0.011915242
+height_gradient_tooth5,0.01117716
+Buccal Contour_tooth5,0.010990897
+Lingual Height_tooth5,0.010923144
+Lingual Height_tooth3,0.010783784
+avg_undercut_depth_tooth4,0.010668361
+contour_complexity_tooth4,0.010597167
+contour_difference_tooth4,0.008752076
+height_gradient_tooth4,0.008435328
+undercut_difference_tooth5,0.008162071
+undercut_asymmetry_ratio_tooth5,0.0077152285
+avg_undercut_depth_tooth2,0.0075085587
+contour_height_ratio_tooth3,0.0074123624
+relative_height_index_tooth3,0.0062320186
+combined_undercut_severity_tooth3,0.003970668
+Lingual Height_tooth4,0.0
+height_asymmetry_tooth3,0.0
+Lingual Undercut_tooth4,0.0
+combined_undercut_severity_tooth2,0.0
+contour_difference_tooth2,0.0

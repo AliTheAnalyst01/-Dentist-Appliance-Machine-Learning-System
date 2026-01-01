@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Lineage - Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .lineage-flow { display: flex; justify-content: space-between; margin: 20px 0; }
+        .step { flex: 1; padding: 20px; background: #f9f9f9; margin: 0 10px; border-radius: 4px; }
+        .step h3 { margin-top: 0; color: #4CAF50; }
+        .arrow { font-size: 24px; color: #4CAF50; align-self: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Data Lineage</h1>
+        <a href="/predictions">Back to Predictions</a>
+        
+        {% if lineage %}
+        <div class="lineage-flow">
+            <div class="step">
+                <h3>Raw Input</h3>
+                {% if lineage.get('raw_input') %}
+                <p><strong>UUID:</strong> {{ lineage.raw_input.get('uuid', 'N/A') }}</p>
+                <p><strong>Tooth Label:</strong> {{ lineage.raw_input.get('tooth_label', 'N/A') }}</p>
+                <p><strong>Created:</strong> {{ lineage.raw_input.get('created_at', 'N/A') }}</p>
+                {% else %}
+                <p>No raw input data</p>
+                {% endif %}
+            </div>
+            <div class="arrow">→</div>
+            <div class="step">
+                <h3>Transformed Data</h3>
+                {% if lineage.get('transformed_data') %}
+                <p><strong>UUID:</strong> {{ lineage.transformed_data.get('uuid', 'N/A') }}</p>
+                <p><strong>Version:</strong> {{ lineage.transformed_data.get('transformation_version', 'N/A') }}</p>
+                <p><strong>Created:</strong> {{ lineage.transformed_data.get('created_at', 'N/A') }}</p>
+                {% else %}
+                <p>No transformed data</p>
+                {% endif %}
+            </div>
+            <div class="arrow">→</div>
+            <div class="step">
+                <h3>Prediction</h3>
+                {% if lineage.get('prediction') %}
+                <p><strong>UUID:</strong> {{ lineage.prediction.get('uuid', 'N/A') }}</p>
+                <p><strong>Offset:</strong> {{ lineage.prediction.get('offset_pred', 'N/A') }}</p>
+                <p><strong>Created:</strong> {{ lineage.prediction.get('created_at', 'N/A') }}</p>
+                {% else %}
+                <p>No prediction data</p>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <p>No lineage data found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
+

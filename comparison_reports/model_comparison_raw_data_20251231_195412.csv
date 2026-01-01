@@ -1,0 +1,2 @@
+model,quadrant,experiment_name,run_id,accuracy,accuracy_std,f1_score,f1_std,r2_score,r2_std,offset_accuracy,offset_f1,thickness_accuracy,thickness_f1,embrasure_accuracy,embrasure_f1,start_time,status
+xgboost,MXR,Dental_Appliance_xgboost_MXR,70b13aa01fbd4cf690caa3c0907112c9,0.5552579365079364,0.12474688564481327,0.5317592722337339,0.10625954135384716,0.5552579365079364,0.12474688564481327,,,,,,,2025-12-19 15:35:39.819000+00:00,FINISHED
