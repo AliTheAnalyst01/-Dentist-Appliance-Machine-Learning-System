@@ -40,6 +40,7 @@ dependencies = [
     "xgboost>=2.1.0", # Added for XGBoost models
     "sqlite-web>=0.6.6",
     "optuna>=4.6.0",
+    "flask>=3.1.2",
 ]
 
 [tool.ruff]

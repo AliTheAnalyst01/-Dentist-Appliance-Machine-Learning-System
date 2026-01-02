@@ -20,6 +20,7 @@ from src.common.encoding import (
     ThicknessTargetEncoder,
     UndercutRuleBased,
 )
+from src.common.feature_eng import apply_feature_engineering
 
 
 class Input(pydantic.BaseModel):
@@ -75,18 +76,21 @@ class Model(mlflow.pyfunc.PythonModel):
         self._initialize_backend()
         self._load_artifacts(context)
         
-        # Initialize encoders (they should be saved as artifacts during training)
-        self.embrasure_encoder = EmbrasureTargetEncoder()
-        self.thickness_encoder = ThicknessTargetEncoder()
-        
-        # TODO: Load encoder states from artifacts if saved during training
-        # For now, they'll be initialized fresh (may need to save/load during training)
+        # Initialize encoders from loaded artifacts if available
+        if hasattr(self, 'target_encoders'):
+            self.embrasure_encoder = self.target_encoders.get('embrasure')
+            self.thickness_encoder = self.target_encoders.get('thickness')
+            # Offset encoder might be needed too strictly speaking but process_output doesn't use it for decoding classes directly (it uses rounding)
+        else:
+            self.logger.warning("Target encoders not found in artifacts, initializing empty ones (inference may fail).")
+            self.embrasure_encoder = EmbrasureTargetEncoder()
+            self.thickness_encoder = ThicknessTargetEncoder()
         
         self.logger.info("Model is ready to receive requests")
     def predict(
         self,
         context,  # noqa: ARG002
-        model_input: list[Input],
+        model_input: list[Input] | list[dict] | pd.DataFrame,
         params: dict[str, Any] | None = None,  # noqa: ARG002
     ) -> list[Output]:
         """Handle the request received from the client.
@@ -94,10 +98,29 @@ class Model(mlflow.pyfunc.PythonModel):
         This method is responsible for processing the input data received from the
         client, making a prediction using the model, and returning a readable response
         to the client.
+        
+        Args:
+            context: MLflow model context
+            model_input: Input data - can be list of Input objects, list of dicts, or DataFrame
+            params: Optional prediction parameters
+            
+        Returns:
+            List of Output dictionaries with predictions
         """
-        # Let's convert the input data into a DataFrame so we can process it
-        # using the Scikit-Learn transformers.
-        model_input_df = pd.DataFrame([sample.model_dump() for sample in model_input])
+        # Handle different input types: Pydantic objects, dictionaries, or DataFrame
+        if isinstance(model_input, pd.DataFrame):
+            model_input_df = model_input
+        elif isinstance(model_input, list) and len(model_input) > 0:
+            # Check if first element is a dict (from MLflow scoring server) or Input object
+            if isinstance(model_input[0], dict):
+                # Convert dictionaries directly to DataFrame (MLflow scoring server format)
+                model_input_df = pd.DataFrame(model_input)
+            else:
+                # Assume Pydantic Input objects
+                model_input_df = pd.DataFrame([sample.model_dump() for sample in model_input])
+        else:
+            # Empty or unsupported input
+            model_input_df = pd.DataFrame()
 
         if model_input_df.empty:
             self.logger.warning("Received an empty request.")
@@ -114,7 +137,22 @@ class Model(mlflow.pyfunc.PythonModel):
         transformed_payload = self.process_input(model_input_df)
         if transformed_payload is not None:
             self.logger.info("Making a prediction using the transformed payload...")
-            predictions = self.model.predict(transformed_payload)
+            if isinstance(self.model, dict):
+                # Handle multi-model prediction (one per target)
+                # Check for available targets (normally offset, embrasure, thickness)
+                preds = []
+                # Order matters for process_output: offset(0), embrasure(1), thickness(2)
+                for target in ["offset", "embrasure", "thickness"]:
+                    if target in self.model:
+                        p = self.model[target].predict(transformed_payload)
+                        preds.append(p)
+                    else:
+                        self.logger.warning(f"Target model '{target}' missing from artifacts.")
+                        preds.append(np.zeros(len(transformed_payload))) # Fallback
+                
+                predictions = np.column_stack(preds)
+            else:
+                predictions = self.model.predict(transformed_payload)
 
             model_output = self.process_output(predictions)
 
@@ -138,6 +176,22 @@ class Model(mlflow.pyfunc.PythonModel):
         # exception if the payload is not valid, in which case we should return None
         # to indicate that the prediction should not be made.
         try:
+            # 1. Apply feature engineering first to standardize columns (Title -> snake_case) and remove IDs
+            payload = apply_feature_engineering(payload)
+
+            # 2. Apply target encoders to generate features (e.g. embrasure_avg_height)
+            if hasattr(self, 'target_encoders'):
+                for target_name in ["offset", "thickness", "embrasure"]:
+                    if target_name in self.target_encoders:
+                        encoder = self.target_encoders[target_name]
+                        # encoder.transform relies on snake_case columns being present
+                        payload = encoder.transform(payload)
+
+            # 3. Apply feature engineering again to remove _target_encoded columns generated by encoders
+            # (The scaler expects features like 'embrasure_avg_height' but NOT 'embrasure_target_encoded')
+            payload = apply_feature_engineering(payload)
+
+            # 4. Final transformation (Scaling) via the pipeline
             result = self.features_transformer.transform(payload)
         except Exception:
             self.logger.exception("There was an error processing the payload.")
@@ -180,14 +234,16 @@ class Model(mlflow.pyfunc.PythonModel):
                 offset_pred_rounded = min(offset_categories, key=lambda x: abs(x - offset_pred))
                 
                 # Decode embrasure (target encoded back to class)
-                embrasure_pred = self.embrasure_encoder.label_encoder.inverse_transform(
-                    [(embrasure_pred_encoded + 0.5).astype(int).clip(0, 3)[0]]
-                )[0]
+                # Clip to valid range (0-3 for 4 classes)
+                emb_val = int(embrasure_pred_encoded + 0.5)
+                emb_val = max(0, min(3, emb_val))
+                embrasure_pred = self.embrasure_encoder.label_encoder.inverse_transform([emb_val])[0]
                 
                 # Decode thickness (target encoded back to class)
-                thickness_pred = self.thickness_encoder.label_encoder.inverse_transform(
-                    [(thickness_pred_encoded + 0.5).astype(int).clip(0, 1)[0]]
-                )[0]
+                # Clip to valid range (0-1 for 2 classes)
+                thk_val = int(thickness_pred_encoded + 0.5)
+                thk_val = max(0, min(1, thk_val))
+                thickness_pred = self.thickness_encoder.label_encoder.inverse_transform([thk_val])[0]
                 
                 # Calculate undercut using rule-based approach
                 undercut_pred = UndercutRuleBased.predict(offset_pred_rounded)
@@ -271,6 +327,14 @@ class Model(mlflow.pyfunc.PythonModel):
         self.features_transformer = joblib.load(
             context.artifacts["features_transformer"],
         )
+        
+        # Load target encoders
+        if "target_encoders" in context.artifacts:
+            self.target_encoders = joblib.load(
+                context.artifacts["target_encoders"],
+            )
+        else:
+            self.logger.warning("target_encoders artifact not found in context.")
 
         # Load the trained model. This could be a scikit-learn model, XGBoost, or any
         # other model that implements the predict() method.

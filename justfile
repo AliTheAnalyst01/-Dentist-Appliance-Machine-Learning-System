@@ -38,6 +38,12 @@ test:
     uv run -- python -m metaflow.ui.app
 
 # Set up required environment variables
+
+# Run dashboard application
+[group('setup')]
+@dashboard:
+    uv run -- python src/dashboard/app.py
+
 [group('setup')]
 @env:
     if [ ! -f .env ]; then \
@@ -241,6 +247,22 @@ test:
     just train-mxr-gb-clf
     just train-mdr-gb-clf
     just train-mdl-gb-clf
+
+# Test inference with registered model
+[group('inference')]
+@test-inference model-name quadrant='MDR' model-type='xgboost' model-version='latest':
+    uv run python src/scripts/test_inference.py \
+        --model-name {{model-name}} \
+        --model-version {{model-version}} \
+        --samples 2
+
+# Test inference with sample data from CSV
+[group('inference')]
+@test-inference-csv model-name test-data model-version='latest':
+    uv run python src/scripts/test_inference.py \
+        --model-name {{model-name}} \
+        --test-data {{test-data}} \
+        --model-version {{model-version}}
 
 # Serve latest registered model locally
 [group('serving')]

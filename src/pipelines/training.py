@@ -1989,9 +1989,9 @@ class Training(Pipeline):
                                 n_jobs=-1,
                             )
                     elif self.model_type == "bagging":
-                            from sklearn.tree import DecisionTreeRegressor
+                        from sklearn.tree import DecisionTreeRegressor
                         # Reduced max_depth and added regularization to prevent overfitting
-                            base_estimator = DecisionTreeRegressor(
+                        base_estimator = DecisionTreeRegressor(
                             max_depth=4,  # Reduced from 10 to 4
                             min_samples_split=10,  # Added regularization
                             min_samples_leaf=4,  # Added regularization
@@ -2050,22 +2050,22 @@ class Training(Pipeline):
                     else:
                         raise ValueError(f"Unsupported model_type '{self.model_type}' for fixed hyperparameters")
 
-                    # Use per-target sample weights if available (preferred)
-                    # Fallback to combined weights for backward compatibility
-                    sample_weight = None
-                    if hasattr(self, 'sample_weights_dict') and target_name in self.sample_weights_dict:
-                        sample_weight = self.sample_weights_dict[target_name]
-                        self.logger.info("Using per-target class-balanced sample weights for %s", target_name)
-                    elif hasattr(self, 'sample_weights') and self.sample_weights is not None:
-                        sample_weight = self.sample_weights
-                        self.logger.info("Using combined class-balanced sample weights for %s", target_name)
-                    
-                    if sample_weight is not None:
-                        model.fit(self.x_train, y_train_target_encoded, sample_weight=sample_weight)
-                    else:
-                        model.fit(self.x_train, y_train_target_encoded)
+                        # Use per-target sample weights if available (preferred)
+                        # Fallback to combined weights for backward compatibility
+                        sample_weight = None
+                        if hasattr(self, 'sample_weights_dict') and target_name in self.sample_weights_dict:
+                            sample_weight = self.sample_weights_dict[target_name]
+                            self.logger.info("Using per-target class-balanced sample weights for %s", target_name)
+                        elif hasattr(self, 'sample_weights') and self.sample_weights is not None:
+                            sample_weight = self.sample_weights
+                            self.logger.info("Using combined class-balanced sample weights for %s", target_name)
+                        
+                        if sample_weight is not None:
+                            model.fit(self.x_train, y_train_target_encoded, sample_weight=sample_weight)
+                        else:
+                            model.fit(self.x_train, y_train_target_encoded)
 
-                    self.models[target_name] = model
+                        self.models[target_name] = model
 
                     # Train metrics (on target-encoded numeric values)
                         y_pred_train = model.predict(self.x_train)
@@ -2324,26 +2324,26 @@ class Training(Pipeline):
                     # Dynamically handle cases where test set doesn't have all classes
                     # Use labels parameter to ensure all expected classes are included
                     try:
-                    class_report = classification_report(
-                        y_test_classes, y_pred_classes,
-                            labels=all_class_indices,  # Use all class indices from label encoder
-                            target_names=[str(c) for c in le.classes_],  # Use classes from label encoder
-                        output_dict=True,
-                            zero_division=0
-                        )
-                    except Exception as e:
-                        # Fallback: use only classes present in the data
-                        unique_classes = np.unique(np.concatenate([y_test_classes, y_pred_classes]))
-                        present_class_labels = [le.classes_[i] for i in unique_classes if i < len(le.classes_)]
-                        self.logger.warning(
-                            f"⚠️  Classification report failed with all classes, using only present classes: {e}"
-                        )
                         class_report = classification_report(
                             y_test_classes, y_pred_classes,
-                            labels=unique_classes.tolist(),
-                            target_names=[str(c) for c in present_class_labels],
+                                labels=all_class_indices,  # Use all class indices from label encoder
+                                target_names=[str(c) for c in le.classes_],  # Use classes from label encoder
                             output_dict=True,
                             zero_division=0
+                            )
+                    except Exception as e:
+                            # Fallback: use only classes present in the data
+                            unique_classes = np.unique(np.concatenate([y_test_classes, y_pred_classes]))
+                            present_class_labels = [le.classes_[i] for i in unique_classes if i < len(le.classes_)]
+                            self.logger.warning(
+                            f"⚠️  Classification report failed with all classes, using only present classes: {e}"
+                        )
+                            class_report = classification_report(
+                                y_test_classes, y_pred_classes,
+                                labels=unique_classes.tolist(),
+                                target_names=[str(c) for c in present_class_labels],
+                                output_dict=True,
+                                zero_division=0
                     )
                     
                     self.logger.info(
