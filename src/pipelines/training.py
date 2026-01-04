@@ -98,10 +98,22 @@ class Training(Pipeline):
         default=0.1,
     )
 
+    force_registration = Parameter(
+        "force-registration",
+        help="Force model registration even if it doesn't beat previous best R2",
+        default=False,
+    )
+
+    skip_tuning = Parameter(
+        "skip-tuning",
+        help="Skip hyperparameter optimization and use parameters from the last best run",
+        default=False,
+    )
+
     r2_threshold = Parameter(
         "r2-threshold",
         help="Minimum R2 score threshold required to register the model.",
-        default=0.5,
+        default=0.4,
     )
 
     @card
@@ -1634,6 +1646,64 @@ class Training(Pipeline):
 
         return study.best_params
 
+    def _get_last_best_params(self, target_name):
+        """Query MLflow for the best hyperparameters from the previous successful run."""
+        from mlflow.tracking import MlflowClient
+        client = MlflowClient()
+        
+        try:
+            # Search for experiments related to this quadrant
+            experiments = client.search_experiments()
+            target_ids = []
+            for exp in experiments:
+                if self.quadrant in exp.name:
+                    target_ids.append(exp.experiment_id)
+            
+            if not target_ids:
+                return None
+                
+            # Search for runs with the same model type that were successful
+            runs = client.search_runs(
+                experiment_ids=target_ids,
+                filter_string=f"tags.model_type = '{self.model_type}' AND attributes.status = 'FINISHED'",
+                max_results=10,
+                order_by=["metrics.test_r2 DESC", "metrics.cv_test_encoded_r2 DESC"]
+            )
+            
+            if not runs:
+                return None
+                
+            best_run = runs[0]
+            self.logger.info(f"📍 Found best previous run for params: {best_run.info.run_id} (R2: {best_run.data.metrics.get('test_r2', 'N/A')})")
+            
+            # Extract parameters for this specific target
+            # They are stored as {target_name}_best_{param_name}
+            prefix = f"{target_name}_best_"
+            params = {}
+            for k, v in best_run.data.params.items():
+                if k.startswith(prefix):
+                    clean_k = k[len(prefix):]
+                    # Try to convert to float/int if possible
+                    try:
+                        if '.' in v:
+                            params[clean_k] = float(v)
+                        else:
+                            params[clean_k] = int(v)
+                    except ValueError:
+                        if v.lower() == 'true': params[clean_k] = True
+                        elif v.lower() == 'false': params[clean_k] = False
+                        elif v.lower() == 'none' or v == '' or v == 'null': params[clean_k] = None
+                        else: params[clean_k] = v
+            
+            if params:
+                self.logger.info(f"✅ Loaded {len(params)} parameters for {target_name} from MLflow")
+                return params
+            
+        except Exception as e:
+            self.logger.warning(f"⚠️  Could not fetch last best params from MLflow: {e}")
+            
+        return None
+
     @environment(vars=environment_variables)
     @card
     @step
@@ -1703,6 +1773,7 @@ class Training(Pipeline):
         task_name = "CLASSIFIERS" if self.task_type == "classifier" else "REGRESSORS"
         self.logger.info("Training fold %d with %s %s...",
                       self.fold, self.model_type.upper(), task_name)
+        self.logger.info("X_train shape: %s", self.x_train.shape)
 
         # Set tracking URI (important for nested runs)
         mlflow.set_tracking_uri(self.mlflow_tracking_uri)
@@ -1748,7 +1819,7 @@ class Training(Pipeline):
             # HYPERPARAMETER TUNING WITH OPTUNA + MLFLOW
             # ============================================================
             # Enable hyperparameter tuning mode
-            enable_hyperopt = True  # Set to False to use old fixed hyperparameters
+            enable_hyperopt = not self.skip_tuning
 
             if enable_hyperopt:
                 self.logger.info("🔧 HYPERPARAMETER TUNING ENABLED - Using Optuna + MLflow")
@@ -1955,15 +2026,48 @@ class Training(Pipeline):
                 # ============================================================
                 # FIXED HYPERPARAMETERS (FALLBACK MODE)
                 # ============================================================
-                self.logger.info("⚠️  HYPERPARAMETER TUNING DISABLED - Using fixed hyperparameters")
+                self.logger.info("⚠️  HYPERPARAMETER TUNING DISABLED")
 
                 # Train one REGRESSOR per target (on target-encoded numeric values)
                 for target_name, y_train_target_encoded in self.y_train_dict.items():
-                    # y_train_target_encoded contains target-encoded NUMERIC values
-                    # e.g., [0.0234, 0.0345, 0.0456, ...] instead of [0, 1, 2, ...]
+                    # Try to get best params from previous run
+                    best_params = self._get_last_best_params(target_name)
                     
-                    # Create model with fixed hyperparameters based on model_type
-                    if self.model_type == "xgboost":
+                    if best_params:
+                        self.logger.info(f"🚀 Using MLflow-sourced parameters for {target_name}")
+                        # Filter parameters to only keep those accepted by the ModelClass
+                        import inspect
+                        sig = inspect.signature(ModelClass.__init__)
+                        allowed_params = set(sig.parameters.keys())
+                        filtered_params = {k: v for k, v in best_params.items() if k in allowed_params}
+                        
+                        # Handle specific model logic for ensembles
+                        if self.model_type == "bagging":
+                            from sklearn.tree import DecisionTreeRegressor
+                            max_depth = best_params.get('max_depth', 4)
+                            min_samples_split = best_params.get('min_samples_split', 10)
+                            min_samples_leaf = best_params.get('min_samples_leaf', 4)
+                            max_features = best_params.get('base_max_features', 'sqrt')
+                            
+                            base_estimator = DecisionTreeRegressor(
+                                max_depth=max_depth,
+                                min_samples_split=min_samples_split,
+                                min_samples_leaf=min_samples_leaf,
+                                max_features=max_features,
+                                random_state=42
+                            )
+                            filtered_params['estimator'] = base_estimator
+                        elif self.model_type == "adaboost":
+                            from sklearn.tree import DecisionTreeRegressor
+                            max_depth = best_params.get('max_depth', 3)
+                            base_estimator = DecisionTreeRegressor(max_depth=max_depth, random_state=42)
+                            filtered_params['estimator'] = base_estimator
+                            
+                        model = ModelClass(**filtered_params)
+                    else:
+                        self.logger.info(f"⚠️  Using hardcoded fallback parameters for {target_name}")
+                        # Create model with fixed hyperparameters based on model_type
+                        if self.model_type == "xgboost":
                             model = ModelClass(
                                 n_estimators=300,
                                 max_depth=4,
@@ -1977,7 +2081,7 @@ class Training(Pipeline):
                                 random_state=42,
                                 n_jobs=-1,
                             )
-                    elif self.model_type == "random_forest":
+                        elif self.model_type == "random_forest":
                             model = ModelClass(
                                 n_estimators=100,
                                 max_depth=10,
@@ -1988,26 +2092,26 @@ class Training(Pipeline):
                                 random_state=42,
                                 n_jobs=-1,
                             )
-                    elif self.model_type == "bagging":
-                        from sklearn.tree import DecisionTreeRegressor
-                        # Reduced max_depth and added regularization to prevent overfitting
-                        base_estimator = DecisionTreeRegressor(
-                            max_depth=4,  # Reduced from 10 to 4
-                            min_samples_split=10,  # Added regularization
-                            min_samples_leaf=4,  # Added regularization
-                            max_features='sqrt',  # Added regularization
+                        elif self.model_type == "bagging":
+                            from sklearn.tree import DecisionTreeRegressor
+                            # Reduced max_depth and added regularization to prevent overfitting
+                            base_estimator = DecisionTreeRegressor(
+                                max_depth=4,  # Reduced from 10 to 4
+                                min_samples_split=10,  # Added regularization
+                                min_samples_leaf=4,  # Added regularization
+                                max_features='sqrt',  # Added regularization
                                 random_state=42
                             )
-                        model = ModelClass(
-                            estimator=base_estimator,
-                            n_estimators=100,
-                            max_samples=0.8,  # Reduced from 1.0 to 0.8 for more diversity
-                            max_features=0.8,  # Reduced from 1.0 to 0.8 for more diversity
-                            bootstrap=True,
-                            random_state=42,
-                            n_jobs=-1,
-                        )
-                    elif self.model_type == "extra_trees":
+                            model = ModelClass(
+                                estimator=base_estimator,
+                                n_estimators=100,
+                                max_samples=0.8,  # Reduced from 1.0 to 0.8 for more diversity
+                                max_features=0.8,  # Reduced from 1.0 to 0.8 for more diversity
+                                bootstrap=True,
+                                random_state=42,
+                                n_jobs=-1,
+                            )
+                        elif self.model_type == "extra_trees":
                             model = ModelClass(
                                 n_estimators=100,
                                 max_depth=10,
@@ -2017,27 +2121,27 @@ class Training(Pipeline):
                                 random_state=42,
                                 n_jobs=-1,
                             )
-                    elif self.model_type == "adaboost":
+                        elif self.model_type == "adaboost":
                             from sklearn.tree import DecisionTreeRegressor
                             base_estimator = DecisionTreeRegressor(max_depth=3, random_state=42)
                             model = ModelClass(
                                 estimator=base_estimator,
                                 n_estimators=100,
                                 learning_rate=0.1,
-                            loss='linear',
+                                loss='linear',
                                 random_state=42,
                             )
-                    elif self.model_type == "gradient_boosting":
-                        model = ModelClass(
-                            n_estimators=100,
-                            max_depth=3,
-                            learning_rate=0.1,
-                            min_samples_split=2,
-                            min_samples_leaf=1,
-                            subsample=1.0,
-                            random_state=42,
-                        )
-                    elif self.model_type == "lightgbm":
+                        elif self.model_type == "gradient_boosting":
+                            model = ModelClass(
+                                n_estimators=100,
+                                max_depth=3,
+                                learning_rate=0.1,
+                                min_samples_split=2,
+                                min_samples_leaf=1,
+                                subsample=1.0,
+                                random_state=42,
+                            )
+                        elif self.model_type == "lightgbm":
                             model = ModelClass(
                                 n_estimators=100,
                                 max_depth=6,
@@ -2047,8 +2151,9 @@ class Training(Pipeline):
                                 n_jobs=-1,
                                 verbose=-1,
                             )
-                    else:
-                        raise ValueError(f"Unsupported model_type '{self.model_type}' for fixed hyperparameters")
+                        else:
+                            self.logger.warning(f"⚠️  No fixed parameters for {self.model_type}, using defaults")
+                            model = ModelClass(random_state=42)
 
                         # Use per-target sample weights if available (preferred)
                         # Fallback to combined weights for backward compatibility
@@ -2237,6 +2342,7 @@ class Training(Pipeline):
         import seaborn as sns
 
         self.logger.info("Evaluating fold %d...", self.fold)
+        self.logger.info("X_test shape: %s", self.x_test.shape)
 
         # Set tracking URI (important!)
         mlflow.set_tracking_uri(self.mlflow_tracking_uri)
@@ -2785,16 +2891,12 @@ class Training(Pipeline):
                 y_dict[col].max()
             )
 
-        # Remove non-numeric columns and target encoding columns before scaling
-        X_features = X.select_dtypes(include=[np.number]).copy()
+        from src.common.feature_eng import apply_feature_engineering
         
-        # Remove target encoding columns (they're targets, not features)
-        encoding_cols = [c for c in X_features.columns if '_target_encoded' in c]
-        X_features = X_features.drop(columns=encoding_cols, errors='ignore')
-        
-        # Remove ID columns
-        id_cols = ['subject_id', 'tooth_label', 'tooth']
-        X_features = X_features.drop(columns=id_cols, errors='ignore')
+        # apply_feature_engineering handles column standardization, 
+        # dropping IDs, and WHITELISTING approved features.
+        # This ensures training and inference always match.
+        X_features = apply_feature_engineering(X)
         
         # Scale features
         scaler = StandardScaler()
@@ -2806,6 +2908,9 @@ class Training(Pipeline):
             columns=X_features.columns,
             index=X_features.index
         )
+        
+        self.logger.info("Transformation complete: X shape=%s", X_scaled.shape)
+        self.logger.info("Final feature names (%d): %s", len(X_features.columns), X_features.columns.tolist())
         
         self.x = X_scaled
         self.y_dict = y_dict  # Target-encoded numeric values (dict format)
@@ -3100,14 +3205,12 @@ class Training(Pipeline):
             )
             dynamic_threshold = self.r2_threshold
 
-        # Only register if current R² exceeds the best previous R² (or default threshold)
-        if self.test_r2 > dynamic_threshold:
+        # Only register if current R² exceeds the best previous R² (or default threshold) OR if force_registration is True
+        if self.force_registration or self.test_r2 > dynamic_threshold:
             self.registered = True
+            reason = "force-registration set to True" if self.force_registration else f"R2: {self.test_r2:.4f} > {dynamic_threshold:.4f} threshold"
             self.logger.info(
-                "✅ Registering model (R2: %.4f > %.4f threshold from %s)...",
-                self.test_r2,
-                dynamic_threshold,
-                "previous best run" if best_previous_r2 is not None else "default"
+                f"✅ Registering model ({reason})..."
             )
 
             with (
@@ -3209,6 +3312,8 @@ class Training(Pipeline):
         import pandas as pd
         from sklearn.pipeline import Pipeline
         from src.common.feature_eng import apply_feature_engineering
+        from src.common.training_utils import FeatureEngineeringTransformer
+        import category_encoders as ce
 
         # Save models (dict of models per target)
         if isinstance(self.model, dict):

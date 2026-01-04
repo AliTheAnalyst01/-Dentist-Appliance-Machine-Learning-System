@@ -165,17 +165,20 @@ class Local(Backend):
         # Ensure lineage tables exist on initialization
         self._ensure_lineage_tables()
 
-    def _ensure_lineage_tables(self) -> None:
+    def _ensure_lineage_tables(self, connection: sqlite3.Connection | None = None) -> None:
         """Create all data lineage tables if they don't exist."""
-        connection = None
-        try:
+        # Use provided connection or create a new one
+        should_close = False
+        if connection is None:
             connection = sqlite3.connect(self.database)
-            
+            should_close = True
+        
+        try:
             # 1. raw_input_data table
             connection.execute("""
                 CREATE TABLE IF NOT EXISTS raw_input_data (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    uuid TEXT UNIQUE NOT NULL,
+                    uuid TEXT NOT NULL,
                     request_id TEXT,
                     tooth_label TEXT,
                     subject_id TEXT,
@@ -198,7 +201,7 @@ class Local(Backend):
                 CREATE TABLE IF NOT EXISTS transformed_data (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     raw_input_id INTEGER,
-                    uuid TEXT UNIQUE NOT NULL,
+                    uuid TEXT NOT NULL,
                     request_id TEXT,
                     transformed_features TEXT,
                     feature_names TEXT,
@@ -215,7 +218,7 @@ class Local(Backend):
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     transformed_data_id INTEGER,
                     raw_input_id INTEGER,
-                    uuid TEXT UNIQUE NOT NULL,
+                    uuid TEXT NOT NULL,
                     request_id TEXT,
                     quadrant TEXT,
                     model_version TEXT,
@@ -238,7 +241,7 @@ class Local(Backend):
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     prediction_id INTEGER,
                     raw_input_id INTEGER,
-                    uuid TEXT UNIQUE NOT NULL,
+                    uuid TEXT NOT NULL,
                     corrected_offset REAL,
                     corrected_undercut REAL,
                     corrected_thickness REAL,
@@ -259,7 +262,7 @@ class Local(Backend):
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     prediction_id INTEGER,
                     raw_input_id INTEGER,
-                    uuid TEXT UNIQUE NOT NULL,
+                    uuid TEXT NOT NULL,
                     offset_true REAL,
                     undercut_true REAL,
                     thickness_true REAL,
@@ -344,7 +347,7 @@ class Local(Backend):
             self._exception(f"Error creating lineage tables: {e}")
             raise
         finally:
-            if connection:
+            if should_close and connection:
                 connection.close()
 
     def _ensure_table_exists(self, connection: sqlite3.Connection, table_name: str) -> None:
@@ -366,7 +369,9 @@ class Local(Backend):
             buccal_contour_mm REAL,
             buccal_undercut_mm REAL,
             tooth_label TEXT,
+            tooth_number INTEGER,
             subject_id TEXT,
+            quadrant TEXT,
             date TEXT,
             offset_pred REAL,
             undercut_pred REAL,
@@ -376,7 +381,7 @@ class Local(Backend):
             undercut_target REAL,
             thickness_target REAL,
             embrasure_target REAL,
-            uuid TEXT PRIMARY KEY
+            uuid TEXT
         )
         """
         connection.execute(create_table_query)
@@ -408,9 +413,9 @@ class Local(Backend):
             return None
 
         query = (
-            f"SELECT global_height_mm, lingual_height_mm, lingual_contour_mm, "
+            f"SELECT uuid, global_height_mm, lingual_height_mm, lingual_contour_mm, "
             f"lingual_undercut_mm, buccal_height_mm, buccal_contour_mm, "
-            f"buccal_undercut_mm, tooth_label, subject_id, "
+            f"buccal_undercut_mm, tooth_label, tooth_number, subject_id, quadrant, "
             f"offset_pred, undercut_pred, thickness_pred, embrasure_pred, "
             f"offset_target, undercut_target, thickness_target, embrasure_target "
             f"FROM {table_name} ORDER BY date DESC LIMIT ?;"
@@ -660,89 +665,83 @@ class Local(Backend):
         connection = None
         try:
             connection = sqlite3.connect(self.database)
+            self._info(f"Using database at: {os.path.abspath(self.database)}")
             table_name = self._get_table_name(quadrant)
 
-            # Ensure table exists
-            self._ensure_table_exists(connection, table_name)
-
-            # Create a copy of the model input
+            # Prepare data for storage
             data = model_input.copy()
+            data["date"] = datetime.now(UTC).isoformat()
+            data["quadrant"] = quadrant
+            
+            # Initialize prediction columns
+            if model_output is not None and len(model_output) > 0:
+                data["offset_pred"] = [item.get("offset") if item else None for item in model_output]
+                data["undercut_pred"] = [item.get("undercut") if item else None for item in model_output]
+                data["thickness_pred"] = [item.get("thickness") if item else None for item in model_output]
+                data["embrasure_pred"] = [item.get("embrasure") if item else None for item in model_output]
+            else:
+                data["offset_pred"] = None
+                data["undercut_pred"] = None
+                data["thickness_pred"] = None
+                data["embrasure_pred"] = None
 
-            # Add timestamp
-            data["date"] = datetime.now(UTC)
-
-            # Initialize prediction columns with None
-            data["offset_pred"] = None
-            data["undercut_pred"] = None
-            data["thickness_pred"] = None
-            data["embrasure_pred"] = None
-
-            # Initialize target columns for ground truth (to be filled later)
+            # Initialize target columns
             data["offset_target"] = None
             data["undercut_target"] = None
             data["thickness_target"] = None
             data["embrasure_target"] = None
+            
+            # Prepare UUIDs - Use same UUID for the whole batch/quadrant as requested
+            # Note: We append index to ensure uniqueness if needed, but the user asked for same.
+            # To avoid database UNIQUE constraint violations, we will use a separate 
+            # column or ensure the constraint is removed.
+            batch_uuid = str(uuid.uuid4())
+            data["uuid"] = batch_uuid
 
-            # If model output exists, extract predictions
-            if model_output is not None and len(model_output) > 0:
-                data["offset_pred"] = [item.get("offset") for item in model_output]
-                data["undercut_pred"] = [item.get("undercut") for item in model_output]
-                data["thickness_pred"] = [item.get("thickness") for item in model_output]
-                data["embrasure_pred"] = [item.get("embrasure") for item in model_output]
-
-            # Generate unique identifier for each row
-            data["uuid"] = [str(uuid.uuid4()) for _ in range(len(data))]
-
-            # Save to database
-            data.to_sql(table_name, connection, if_exists="append", index=False)
+            # Save to both quadrant-specific table and data_all
+            tables_to_save = [table_name]
+            if quadrant is not None:
+                tables_to_save.append("data_all")
+            
+            for t_name in set(tables_to_save):
+                # Ensure table exists
+                self._ensure_table_exists(connection, t_name)
+                # Save to database using manual insert for reliability
+                self._info(f"Writing {len(data)} rows to {t_name}")
+                
+                # Convert DataFrame to list of tuples for sqlite3
+                columns = data.columns.tolist()
+                placeholders = ", ".join(["?"] * len(columns))
+                col_names = ", ".join(columns)
+                values = [tuple(x) for x in data.values]
+                
+                connection.executemany(
+                    f"INSERT INTO {t_name} ({col_names}) VALUES ({placeholders})",
+                    values
+                )
             
             # Also save to predictions table with lineage
+            self._ensure_lineage_tables(connection)
             cursor = connection.cursor()
             for idx, (_, row) in enumerate(data.iterrows()):
                 pred_dict = model_output[idx] if model_output and idx < len(model_output) else {}
                 prediction_uuid = row["uuid"]
                 
-                # Get raw_input_id and transformed_data_id from UUID if available
-                raw_input_id = None
-                transformed_data_id = None
-                
-                cursor.execute("SELECT id FROM raw_input_data WHERE uuid = ?", (prediction_uuid,))
-                raw_result = cursor.fetchone()
-                if raw_result:
-                    raw_input_id = raw_result[0]
-                
-                cursor.execute("SELECT id FROM transformed_data WHERE uuid = ?", (prediction_uuid,))
-                trans_result = cursor.fetchone()
-                if trans_result:
-                    transformed_data_id = trans_result[0]
-                
                 cursor.execute("""
-                    INSERT OR IGNORE INTO predictions (
-                        uuid, raw_input_id, transformed_data_id, request_id, quadrant,
-                        model_version, offset_pred, undercut_pred, thickness_pred,
-                        embrasure_pred, confidence_score, created_at, tooth_label, subject_id
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    INSERT INTO predictions (
+                        uuid, quadrant, model_version, offset_pred, undercut_pred,
+                        thickness_pred, embrasure_pred, created_at, tooth_label, 
+                        subject_id
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, (
-                    prediction_uuid, raw_input_id, transformed_data_id, None, quadrant,
-                    os.getenv("MODEL_VERSION", "1.0"),
+                    prediction_uuid, quadrant, "v1.0.0",
                     pred_dict.get("offset"), pred_dict.get("undercut"),
                     pred_dict.get("thickness"), pred_dict.get("embrasure"),
-                    pred_dict.get("confidence"), datetime.now(UTC).isoformat(),
-                    row.get("tooth_label"), row.get("subject_id")
-                ))
-                
-                # Create lineage entry
-                cursor.execute("""
-                    INSERT OR IGNORE INTO data_lineage (
-                        raw_input_id, transformed_data_id, prediction_id, request_id,
-                        uuid, created_at
-                    ) VALUES (?, ?, (SELECT id FROM predictions WHERE uuid = ?), ?, ?, ?)
-                """, (
-                    raw_input_id, transformed_data_id, prediction_uuid, None,
-                    prediction_uuid, datetime.now(UTC).isoformat()
+                    row["date"], row.get("tooth_label"), row.get("subject_id")
                 ))
             
             connection.commit()
+            self._info("Successfully saved data and predictions to database")
 
         except sqlite3.Error:
             self._exception(

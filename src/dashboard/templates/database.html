@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Explorer - Dentist Appliance ML</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --accent: #22d3ee;
+            --success: #10b981;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #fff 0%, var(--text-dim) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 24px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary);
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-card.active {
+            border-color: var(--accent);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .stat-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 0.875rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-card .value {
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .stat-card .last-update {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 12px;
+        }
+
+        .table-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .table-container.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .table-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h2 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+
+        .scroll-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 16px 24px;
+            background: rgba(15, 23, 42, 0.5);
+            color: var(--text-dim);
+            font-weight: 500;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .loader {
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Database Explorer</h1>
+            <a href="/" class="nav-link">Back to Dashboard</a>
+        </header>
+
+        <div class="stats-grid" id="statsGrid">
+            <!-- Stats cards will be injected here -->
+        </div>
+
+        <div id="tableContent">
+            <div class="loader" id="tableLoader" style="display: none;">
+                <div class="spinner"></div>
+            </div>
+            <div class="table-container" id="dataTableContainer">
+                <div class="table-header">
+                    <h2 id="currentTableName">Table Name</h2>
+                    <span class="badge" id="rowCount">0 rows</span>
+                </div>
+                <div class="scroll-wrapper">
+                    <table id="dataTable">
+                        <thead>
+                            <tr id="tableHead"></tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const statsGrid = document.getElementById('statsGrid');
+        const dataTableContainer = document.getElementById('dataTableContainer');
+        const tableHead = document.getElementById('tableHead');
+        const tableBody = document.getElementById('tableBody');
+        const currentTableNameElem = document.getElementById('currentTableName');
+        const rowCountElem = document.getElementById('rowCount');
+        const tableLoader = document.getElementById('tableLoader');
+
+        async function fetchStats() {
+            try {
+                const response = await fetch('/api/database/stats');
+                const stats = await response.json();
+                renderStats(stats);
+
+                // Load 'data_all' by default
+                if (stats.data_all) {
+                    loadTable('data_all');
+                }
+            } catch (error) {
+                console.error('Error fetching stats:', error);
+            }
+        }
+
+        function renderStats(stats) {
+            statsGrid.innerHTML = '';
+            const tables = ['data_all', 'data_mxl', 'data_mxr', 'data_mdl', 'data_mdr'];
+
+            tables.forEach(table => {
+                const stat = stats[table] || { count: 0, last_update: null };
+                const card = document.createElement('div');
+                card.className = 'stat-card';
+                card.id = `card-${table}`;
+                card.onclick = () => loadTable(table);
+
+                const timeStr = stat.last_update ? new Date(stat.last_update).toLocaleString() : 'Never';
+
+                card.innerHTML = `
+                    <h3>${table.replace('data_', '').toUpperCase() || 'ALL DATA'}</h3>
+                    <div class="value">${stat.count}</div>
+                    <div class="last-update">Last record: ${timeStr}</div>
+                `;
+                statsGrid.appendChild(card);
+            });
+        }
+
+        async function loadTable(tableName) {
+            // Update UI state
+            document.querySelectorAll('.stat-card').forEach(c => c.classList.remove('active'));
+            document.getElementById(`card-${tableName}`).classList.add('active');
+
+            tableLoader.style.display = 'flex';
+            dataTableContainer.style.display = 'none';
+
+            try {
+                const response = await fetch(`/api/database/table/${tableName}`);
+                const data = await response.json();
+
+                renderTable(tableName, data);
+            } catch (error) {
+                console.error('Error loading table:', error);
+            } finally {
+                tableLoader.style.display = 'none';
+                dataTableContainer.style.display = 'block';
+                dataTableContainer.classList.add('active');
+            }
+        }
+
+        function renderTable(tableName, data) {
+            currentTableNameElem.textContent = tableName.replace('data_', 'Quadrant: ').toUpperCase();
+            rowCountElem.textContent = `${data.length} records shown`;
+
+            if (data.length === 0) {
+                tableHead.innerHTML = '';
+                tableBody.innerHTML = '<tr><td colspan="100%" style="text-align: center; padding: 40px;">No data available in this table</td></tr>';
+                return;
+            }
+
+            // Render headers
+            const headers = Object.keys(data[0]);
+            tableHead.innerHTML = headers.map(h => `<th>${h}</th>`).join('');
+
+            // Render rows
+            tableBody.innerHTML = data.map(row => {
+                return `<tr>${headers.map(h => {
+                    let val = row[h];
+                    if (typeof val === 'number') val = val.toFixed(3);
+                    if (val === null) val = '-';
+                    return `<td>${val}</td>`;
+                }).join('')}</tr>`;
+            }).join('');
+        }
+
+        // Initialize
+        fetchStats();
+    </script>
+</body>
+
+</html>

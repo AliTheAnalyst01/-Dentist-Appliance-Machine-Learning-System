@@ -239,9 +239,8 @@ class FeedbackManager:
             
             # Get predictions without corrections
             query = """
-                SELECT p.*, r.tooth_label, r.subject_id
+                SELECT p.*
                 FROM predictions p
-                LEFT JOIN raw_input_data r ON p.raw_input_id = r.id
                 LEFT JOIN feedback_corrections f ON p.id = f.prediction_id
                 WHERE f.id IS NULL
                 ORDER BY p.created_at DESC
@@ -279,7 +278,7 @@ class FeedbackManager:
             
             if prediction_id:
                 query = """
-                    SELECT f.*, p.uuid as prediction_uuid
+                    SELECT f.*, p.uuid as prediction_uuid, p.quadrant as prediction_quadrant
                     FROM feedback_corrections f
                     JOIN predictions p ON f.prediction_id = p.id
                     WHERE f.prediction_id = ?
@@ -288,7 +287,7 @@ class FeedbackManager:
                 df = pd.read_sql_query(query, connection, params=(prediction_id,))
             else:
                 query = """
-                    SELECT f.*, p.uuid as prediction_uuid
+                    SELECT f.*, p.uuid as prediction_uuid, p.quadrant as prediction_quadrant
                     FROM feedback_corrections f
                     JOIN predictions p ON f.prediction_id = p.id
                     ORDER BY f.corrected_at DESC

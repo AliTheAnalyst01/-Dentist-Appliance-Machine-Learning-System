@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,24 +12,28 @@
             padding: 20px;
             background-color: #f5f5f5;
         }
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
             background: white;
             padding: 20px;
             border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
+
         h1 {
             color: #333;
             border-bottom: 2px solid #4CAF50;
             padding-bottom: 10px;
         }
+
         .nav {
             display: flex;
             gap: 10px;
             margin: 20px 0;
         }
+
         .nav a {
             padding: 10px 20px;
             background: #4CAF50;
@@ -36,25 +41,30 @@
             text-decoration: none;
             border-radius: 4px;
         }
+
         .nav a:hover {
             background: #45a049;
         }
+
         .stats {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 20px;
             margin: 20px 0;
         }
+
         .stat-card {
             background: #f9f9f9;
             padding: 20px;
             border-radius: 4px;
             border-left: 4px solid #4CAF50;
         }
+
         .stat-card h3 {
             margin: 0 0 10px 0;
             color: #666;
         }
+
         .stat-card .value {
             font-size: 32px;
             font-weight: bold;
@@ -62,10 +72,11 @@
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <h1>Dental Appliance ML Dashboard</h1>
-        
+
         <div class="nav">
             <a href="/">Home</a>
             <a href="/predict">Make Prediction</a>
@@ -73,8 +84,9 @@
             <a href="/predictions">Predictions</a>
             <a href="/feedback">Feedback</a>
             <a href="/accuracy">Accuracy</a>
+            <a href="/database" style="background: var(--accent, #22d3ee);">Database Explorer</a>
         </div>
-        
+
         <div class="stats">
             <div class="stat-card">
                 <h3>Total Predictions</h3>
@@ -94,7 +106,7 @@
                 <small>(4 XGBoost + 4 Random Forest)</small>
             </div>
         </div>
-        
+
         <h2>Quick Links</h2>
         <ul>
             <li><a href="/predict">Make New Prediction</a></li>
@@ -105,5 +117,5 @@
         </ul>
     </div>
 </body>
-</html>
 
+</html>

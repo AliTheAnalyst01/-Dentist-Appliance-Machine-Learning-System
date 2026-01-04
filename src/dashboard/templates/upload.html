@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,25 +12,29 @@
             padding: 20px;
             background-color: #f5f5f5;
         }
+
         .container {
             max-width: 1000px;
             margin: 0 auto;
             background: white;
             padding: 20px;
             border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
+
         h1 {
             color: #333;
             border-bottom: 2px solid #4CAF50;
             padding-bottom: 10px;
         }
+
         .nav {
             display: flex;
             gap: 10px;
             margin: 20px 0;
             flex-wrap: wrap;
         }
+
         .nav a {
             padding: 10px 20px;
             background: #4CAF50;
@@ -37,25 +42,31 @@
             text-decoration: none;
             border-radius: 4px;
         }
+
         .nav a:hover {
             background: #45a049;
         }
+
         .form-group {
             margin-bottom: 20px;
         }
+
         label {
             display: block;
             margin-bottom: 5px;
             font-weight: bold;
             color: #333;
         }
-        input[type="file"], select {
+
+        input[type="file"],
+        select {
             width: 100%;
             padding: 8px;
             border: 1px solid #ddd;
             border-radius: 4px;
             box-sizing: border-box;
         }
+
         button {
             background: #4CAF50;
             color: white;
@@ -65,29 +76,35 @@
             cursor: pointer;
             font-size: 16px;
         }
+
         button:hover {
             background: #45a049;
         }
+
         button:disabled {
             background: #ccc;
             cursor: not-allowed;
         }
+
         .result {
             margin-top: 20px;
             padding: 15px;
             border-radius: 4px;
             display: none;
         }
+
         .result.success {
             background: #d4edda;
             border: 1px solid #c3e6cb;
             color: #155724;
         }
+
         .result.error {
             background: #f8d7da;
             border: 1px solid #f5c6cb;
             color: #721c24;
         }
+
         .result pre {
             background: white;
             padding: 10px;
@@ -96,10 +113,12 @@
             max-height: 400px;
             overflow-y: auto;
         }
+
         .progress {
             display: none;
             margin: 20px 0;
         }
+
         .progress-bar {
             width: 100%;
             height: 30px;
@@ -107,6 +126,7 @@
             border-radius: 4px;
             overflow: hidden;
         }
+
         .progress-fill {
             height: 100%;
             background: #4CAF50;
@@ -118,6 +138,7 @@
             color: white;
             font-weight: bold;
         }
+
         .info-box {
             background: #e7f3ff;
             border: 1px solid #b3d9ff;
@@ -125,110 +146,110 @@
             border-radius: 4px;
             margin-bottom: 20px;
         }
+
         .info-box h3 {
             margin-top: 0;
             color: #0066cc;
         }
+
         .info-box ul {
             margin: 10px 0;
             padding-left: 20px;
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <h1>Upload CSV File</h1>
-        
+
         <div class="nav">
             <a href="/">Home</a>
             <a href="/upload">Upload CSV</a>
             <a href="/predict">Make Prediction</a>
             <a href="/predictions">Predictions</a>
-            <a href="/database">Database</a>
+            <a href="/database">Database Explorer</a>
         </div>
-        
+
         <div class="info-box">
             <h3>📋 CSV File Requirements</h3>
             <ul>
                 <li>CSV file must contain a <strong>tooth_label</strong> column (e.g., "(2) Central Incisor")</li>
-                <li>Required feature columns: global_height_mm, lingual_height_mm, lingual_contour_mm, lingual_undercut_mm, buccal_height_mm, buccal_contour_mm, buccal_undercut_mm</li>
+                <li>Required feature columns: global_height_mm, lingual_height_mm, lingual_contour_mm,
+                    lingual_undercut_mm, buccal_height_mm, buccal_contour_mm, buccal_undercut_mm</li>
                 <li>Optional: subject_id column</li>
-                <li>Supported quadrants: MXR (teeth 2,3,4,5), MXL (12,13,14,15), MDR (18,19,20,21), MDL (28,29,30,31)</li>
+                <li>Supported quadrants: MXR (teeth 2,3,4,5), MXL (12,13,14,15), MDR (18,19,20,21), MDL (28,29,30,31)
+                </li>
             </ul>
         </div>
-        
+
         <form id="uploadForm" enctype="multipart/form-data">
             <div class="form-group">
                 <label for="file">Select CSV File:</label>
                 <input type="file" id="file" name="file" accept=".csv" required>
             </div>
-            
+
             <div class="form-group">
-                <label for="model_type">Model Type:</label>
-                <select id="model_type" name="model_type">
-                    <option value="xgboost">XGBoost</option>
-                    <option value="random_forest">Random Forest</option>
-                </select>
+                <p><strong>Ensemble Model:</strong> Using a combination of <strong>XGBoost</strong> and <strong>Random
+                        Forest</strong> for optimal accuracy.</p>
             </div>
-            
+
             <button type="submit" id="submitBtn">Upload and Process</button>
         </form>
-        
+
         <div class="progress" id="progress">
             <div class="progress-bar">
                 <div class="progress-fill" id="progressFill">0%</div>
             </div>
         </div>
-        
+
         <div id="result" class="result"></div>
     </div>
-    
+
     <script>
-        document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+        document.getElementById('uploadForm').addEventListener('submit', async function (e) {
             e.preventDefault();
-            
+
             const fileInput = document.getElementById('file');
-            const modelType = document.getElementById('model_type').value;
             const submitBtn = document.getElementById('submitBtn');
             const resultDiv = document.getElementById('result');
             const progressDiv = document.getElementById('progress');
             const progressFill = document.getElementById('progressFill');
-            
+
             if (!fileInput.files[0]) {
                 alert('Please select a file');
                 return;
             }
-            
+
             const formData = new FormData();
             formData.append('file', fileInput.files[0]);
-            formData.append('model_type', modelType);
-            
+
             // Disable submit button and show progress
             submitBtn.disabled = true;
             progressDiv.style.display = 'block';
             resultDiv.style.display = 'none';
             progressFill.style.width = '10%';
             progressFill.textContent = 'Uploading...';
-            
+
             try {
                 progressFill.style.width = '30%';
                 progressFill.textContent = 'Processing...';
-                
+
                 const response = await fetch('/api/upload-csv', {
                     method: 'POST',
                     body: formData
                 });
-                
+
                 progressFill.style.width = '70%';
                 progressFill.textContent = 'Finalizing...';
-                
+
                 const result = await response.json();
-                
+
                 progressFill.style.width = '100%';
                 progressFill.textContent = 'Complete!';
-                
+
                 resultDiv.style.display = 'block';
-                
+
                 if (result.success) {
                     resultDiv.className = 'result success';
                     resultDiv.innerHTML = `
@@ -236,9 +257,51 @@
                         <p><strong>Total Rows:</strong> ${result.total_rows}</p>
                         <p><strong>Quadrants Processed:</strong> ${result.quadrants_processed.join(', ')}</p>
                         <p><strong>Processing Time:</strong> ${result.processing_time_seconds} seconds</p>
-                        <p><strong>Model Type:</strong> ${result.model_type}</p>
-                        <details>
-                            <summary><strong>View Results (${result.results.length} predictions)</strong></summary>
+                        <p><strong>Ensemble:</strong> ${result.ensemble ? 'Yes' : 'No'}</p>
+                        <p><strong>Models Used:</strong> ${result.models_used.join(', ')}</p>
+                        <div id="predictionsTable" style="margin-top: 15px; overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; background: white;">
+                                <thead>
+                                    <tr style="background: #e7f3ff; border-bottom: 2px solid #b3d9ff;">
+                                        <th style="padding: 10px; text-align: left;">Tooth</th>
+                                        <th style="padding: 10px; text-align: left;">XGBoost</th>
+                                        <th style="padding: 10px; text-align: left;">Random Forest</th>
+                                        <th style="padding: 10px; text-align: left;">Ensemble (Avg)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${result.results.map(r => `
+                                        <tr style="border-bottom: 1px solid #eee;">
+                                            <td style="padding: 10px;">${r.input.tooth_label}</td>
+                                            <td style="padding: 10px; font-size: 0.85em;">
+                                                ${r.individual_predictions?.xgboost_prediction ?
+                            `O:${r.individual_predictions.xgboost_prediction.offset.toFixed(3)}<br>
+                                                     U:${r.individual_predictions.xgboost_prediction.undercut.toFixed(3)}<br>
+                                                     T:${r.individual_predictions.xgboost_prediction.thickness.toFixed(1)}<br>
+                                                     E:${r.individual_predictions.xgboost_prediction.embrasure}` : 'N/A'}
+                                            </td>
+                                            <td style="padding: 10px; font-size: 0.85em;">
+                                                ${r.individual_predictions?.random_forest_prediction ?
+                            `O:${r.individual_predictions.random_forest_prediction.offset.toFixed(3)}<br>
+                                                     U:${r.individual_predictions.random_forest_prediction.undercut.toFixed(3)}<br>
+                                                     T:${r.individual_predictions.random_forest_prediction.thickness.toFixed(1)}<br>
+                                                     E:${r.individual_predictions.random_forest_prediction.embrasure}` : 'N/A'}
+                                            </td>
+                                            <td style="padding: 10px; font-size: 0.85em; font-weight: bold;">
+                                                ${r.prediction ?
+                            `O:${r.prediction.offset.toFixed(3)}<br>
+                                                     U:${r.prediction.undercut.toFixed(3)}<br>
+                                                     T:${r.prediction.thickness.toFixed(1)}<br>
+                                                     E:${r.prediction.embrasure}` : 'Error'}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                            <p style="font-size: 0.8em; color: #666; margin-top: 5px;">O: Offset, U: Undercut, T: Thickness, E: Embrasure</p>
+                        </div>
+                        <details style="margin-top: 15px;">
+                            <summary><strong>View Raw JSON Data</strong></summary>
                             <pre>${JSON.stringify(result.quadrant_results, null, 2)}</pre>
                         </details>
                     `;
@@ -265,5 +328,5 @@
         });
     </script>
 </body>
-</html>
 
+</html>

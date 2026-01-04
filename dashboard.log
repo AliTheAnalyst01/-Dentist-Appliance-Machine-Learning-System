@@ -1,0 +1,184 @@
+ * Serving Flask app 'app'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.18.139:5001
+[33mPress CTRL+C to quit[0m
+Downloading artifacts:   0%|          | 0/13 [00:00<?, ?it/s]Downloading artifacts:   8%|▊         | 1/13 [00:00<00:00, 23172.95it/s]Downloading artifacts:  15%|█▌        | 2/13 [00:00<00:00, 14004.35it/s]Downloading artifacts:  23%|██▎       | 3/13 [00:00<00:00, 13888.42it/s]Downloading artifacts:  31%|███       | 4/13 [00:00<00:00, 15993.53it/s]Downloading artifacts:  38%|███▊      | 5/13 [00:00<00:00, 17893.79it/s]
+Downloading artifacts:   0%|          | 0/13 [00:00<?, ?it/s][A
+Downloading artifacts:   8%|▊         | 1/13 [00:00<00:00, 9576.04it/s][A
+Downloading artifacts:  15%|█▌        | 2/13 [00:00<00:00, 7061.12it/s][A
+Downloading artifacts:  23%|██▎       | 3/13 [00:00<00:00, 2106.63it/s][A
+Downloading artifacts:  31%|███       | 4/13 [00:00<00:00, 952.11it/s] [ADownloading artifacts:  46%|████▌     | 6/13 [00:00<00:00, 102.22it/s]  Downloading artifacts:  54%|█████▍    | 7/13 [00:00<00:00, 116.45it/s]
+Downloading artifacts:  38%|███▊      | 5/13 [00:00<00:00, 277.03it/s][A
+Downloading artifacts:  46%|████▌     | 6/13 [00:00<00:00, 119.90it/s][ADownloading artifacts:  62%|██████▏   | 8/13 [00:00<00:00, 84.90it/s] Downloading artifacts:  69%|██████▉   | 9/13 [00:00<00:00, 95.11it/s]
+Downloading artifacts:  54%|█████▍    | 7/13 [00:00<00:00, 118.38it/s][A
+Downloading artifacts:  62%|██████▏   | 8/13 [00:00<00:00, 123.12it/s][ADownloading artifacts:  77%|███████▋  | 10/13 [00:00<00:00, 76.36it/s]Downloading artifacts:  77%|███████▋  | 10/13 [00:00<00:00, 76.36it/s]Downloading artifacts:  85%|████████▍ | 11/13 [00:00<00:00, 76.36it/s]
+Downloading artifacts:  69%|██████▉   | 9/13 [00:00<00:00, 64.83it/s] [A
+Downloading artifacts:  69%|██████▉   | 9/13 [00:00<00:00, 64.83it/s][A
+Downloading artifacts:  77%|███████▋  | 10/13 [00:00<00:00, 64.83it/s][ADownloading artifacts:  92%|█████████▏| 12/13 [00:00<00:00, 76.36it/s]
+Downloading artifacts:  85%|████████▍ | 11/13 [00:00<00:00, 64.83it/s][A
+Downloading artifacts:  92%|█████████▏| 12/13 [00:00<00:00, 64.83it/s][ADownloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 76.36it/s]Downloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 52.53it/s]
+
+Downloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 64.83it/s][ADownloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 52.30it/s]
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/mlflow/pyfunc/model.py:186: UserWarning: [31mType hint used in the model's predict function is not supported for MLflow's schema validation. Type hints must be wrapped in list[...] because MLflow assumes the predict method to take multiple input instances. Specify your type hint as `list[list[code_model_7541af86f633467b923755706e6e8502.Input] | list[dict] | pandas.core.frame.DataFrame]` for a valid signature. Remove the type hint to disable this warning. To enable validation for the input data, specify input example or model signature when logging the model. [0m
+  func_info = _get_func_info_if_type_hint_supported(predict_attr)
+2026-01-04 14:52:52,930 [INFO] Initializing model backend...
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/mlflow/pyfunc/model.py:186: UserWarning: [31mType hint used in the model's predict function is not supported for MLflow's schema validation. Type hints must be wrapped in list[...] because MLflow assumes the predict method to take multiple input instances. Specify your type hint as `list[list[code_model_ae61a246462a46a99e51acb3ca188e07.Input] | list[dict] | pandas.core.frame.DataFrame]` for a valid signature. Remove the type hint to disable this warning. To enable validation for the input data, specify input example or model signature when logging the model. [0m
+  func_info = _get_func_info_if_type_hint_supported(predict_attr)
+2026-01-04 14:52:52,930 [INFO] Initializing model backend...
+2026-01-04 14:52:52,931 [INFO] Backend: src.inference.backend.Local
+2026-01-04 14:52:52,931 [INFO] Backend: src.inference.backend.Local
+2026-01-04 14:52:52,931 [INFO] Keras backend: tensorflow
+2026-01-04 14:52:52,931 [INFO] Keras backend: tensorflow
+2026-01-04 14:52:53,088 [INFO] Model is ready to receive requests
+2026-01-04 14:52:53,088 [INFO] Model is ready to receive requests
+2026-01-04 14:52:53,089 [INFO] Received prediction request with 3 samples
+2026-01-04 14:52:53,089 [INFO] Transforming payload...
+2026-01-04 14:52:53,112 [INFO] Making a prediction using the transformed payload...
+2026-01-04 14:52:53,117 [INFO] Processing prediction received from the model...
+2026-01-04 14:52:53,145 [INFO] Received prediction request with 4 samples
+2026-01-04 14:52:53,145 [INFO] Transforming payload...
+2026-01-04 14:52:53,165 [INFO] Making a prediction using the transformed payload...
+2026-01-04 14:52:53,165 [INFO] Returning prediction to the client
+[2026-01-04 14:52:53,166] INFO in app: Model xgboost predicted type: <class 'list'>
+2026-01-04 14:52:53,166 [INFO] Model xgboost predicted type: <class 'list'>
+[2026-01-04 14:52:53,166] INFO in app: Predictions list for xgboost has 3 items
+2026-01-04 14:52:53,166 [INFO] Predictions list for xgboost has 3 items
+[2026-01-04 14:52:53,166] INFO in app: First prediction type: <class 'dict'>
+2026-01-04 14:52:53,166 [INFO] First prediction type: <class 'dict'>
+[2026-01-04 14:52:53,166] INFO in app: ✓ Loaded and predicted with xgboost for MXL (3 rows)
+2026-01-04 14:52:53,166 [INFO] ✓ Loaded and predicted with xgboost for MXL (3 rows)
+[2026-01-04 14:52:53,166] INFO in app: Loading model: appliance_mxl_random_forest
+2026-01-04 14:52:53,166 [INFO] Loading model: appliance_mxl_random_forest
+2026-01-04 14:52:53,169 [INFO] Processing prediction received from the model...
+2026-01-04 14:52:53,174 [INFO] Returning prediction to the client
+[2026-01-04 14:52:53,174] INFO in app: Model xgboost predicted type: <class 'list'>
+2026-01-04 14:52:53,174 [INFO] Model xgboost predicted type: <class 'list'>
+[2026-01-04 14:52:53,174] INFO in app: Predictions list for xgboost has 4 items
+2026-01-04 14:52:53,174 [INFO] Predictions list for xgboost has 4 items
+[2026-01-04 14:52:53,174] INFO in app: First prediction type: <class 'dict'>
+2026-01-04 14:52:53,174 [INFO] First prediction type: <class 'dict'>
+[2026-01-04 14:52:53,174] INFO in app: ✓ Loaded and predicted with xgboost for MXR (4 rows)
+2026-01-04 14:52:53,174 [INFO] ✓ Loaded and predicted with xgboost for MXR (4 rows)
+[2026-01-04 14:52:53,174] INFO in app: Loading model: appliance_mxr_random_forest
+2026-01-04 14:52:53,174 [INFO] Loading model: appliance_mxr_random_forest
+Downloading artifacts:   0%|          | 0/13 [00:00<?, ?it/s]Downloading artifacts:   8%|▊         | 1/13 [00:00<00:00, 32017.59it/s]Downloading artifacts:  15%|█▌        | 2/13 [00:00<00:00, 25191.02it/s]Downloading artifacts:  23%|██▎       | 3/13 [00:00<00:00, 15709.00it/s]Downloading artifacts:  31%|███       | 4/13 [00:00<00:00, 258.73it/s]  Downloading artifacts:  38%|███▊      | 5/13 [00:00<00:00, 174.24it/s]Downloading artifacts:  46%|████▌     | 6/13 [00:00<00:00, 147.25it/s]Downloading artifacts:  54%|█████▍    | 7/13 [00:00<00:00, 140.34it/s]Downloading artifacts:  62%|██████▏   | 8/13 [00:00<00:00, 159.48it/s]Downloading artifacts:  69%|██████▉   | 9/13 [00:00<00:00, 108.84it/s]
+Downloading artifacts:   0%|          | 0/13 [00:00<?, ?it/s][A
+Downloading artifacts:   8%|▊         | 1/13 [00:00<00:00, 597.56it/s][A
+Downloading artifacts:  15%|█▌        | 2/13 [00:00<00:00, 725.28it/s][A
+Downloading artifacts:  23%|██▎       | 3/13 [00:00<00:00, 843.87it/s][A
+Downloading artifacts:  31%|███       | 4/13 [00:00<00:00, 1016.12it/s][A
+Downloading artifacts:  38%|███▊      | 5/13 [00:00<00:00, 410.03it/s] [ADownloading artifacts:  77%|███████▋  | 10/13 [00:00<00:00, 100.27it/s]
+Downloading artifacts:  46%|████▌     | 6/13 [00:00<00:00, 357.42it/s][A
+Downloading artifacts:  54%|█████▍    | 7/13 [00:00<00:00, 245.39it/s][A
+Downloading artifacts:  62%|██████▏   | 8/13 [00:00<00:00, 275.74it/s][ADownloading artifacts:  85%|████████▍ | 11/13 [00:00<00:00, 91.88it/s] Downloading artifacts:  85%|████████▍ | 11/13 [00:00<00:00, 91.88it/s]
+Downloading artifacts:  69%|██████▉   | 9/13 [00:00<00:00, 190.53it/s][A
+Downloading artifacts:  77%|███████▋  | 10/13 [00:00<00:00, 134.58it/s][ADownloading artifacts:  92%|█████████▏| 12/13 [00:00<00:00, 91.88it/s]Downloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 91.88it/s]Downloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 71.03it/s]
+2026-01-04 14:52:53,389 [WARNING] Connection pool is full, discarding connection: 127.0.0.1. Connection pool size: 10
+
+Downloading artifacts:  85%|████████▍ | 11/13 [00:00<00:00, 106.13it/s][A
+Downloading artifacts:  85%|████████▍ | 11/13 [00:00<00:00, 106.13it/s][A2026-01-04 14:52:53,400 [WARNING] Connection pool is full, discarding connection: 127.0.0.1. Connection pool size: 10
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/mlflow/pyfunc/model.py:186: UserWarning: [31mType hint used in the model's predict function is not supported for MLflow's schema validation. Type hints must be wrapped in list[...] because MLflow assumes the predict method to take multiple input instances. Specify your type hint as `list[list[code_model_4d0e842ded8e4b169f78968d7f83d4e8.Input] | list[dict] | pandas.core.frame.DataFrame]` for a valid signature. Remove the type hint to disable this warning. To enable validation for the input data, specify input example or model signature when logging the model. [0m
+  func_info = _get_func_info_if_type_hint_supported(predict_attr)
+2026-01-04 14:52:53,401 [INFO] Initializing model backend...
+
+Downloading artifacts:  92%|█████████▏| 12/13 [00:00<00:00, 106.13it/s][A2026-01-04 14:52:53,402 [WARNING] Connection pool is full, discarding connection: 127.0.0.1. Connection pool size: 10
+
+Downloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 106.13it/s][ADownloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 112.21it/s]
+2026-01-04 14:52:53,410 [INFO] Backend: src.inference.backend.Local
+2026-01-04 14:52:53,411 [INFO] Keras backend: tensorflow
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/mlflow/pyfunc/model.py:186: UserWarning: [31mType hint used in the model's predict function is not supported for MLflow's schema validation. Type hints must be wrapped in list[...] because MLflow assumes the predict method to take multiple input instances. Specify your type hint as `list[list[code_model_ac079050be3c4d769e1cefe5d257e8d6.Input] | list[dict] | pandas.core.frame.DataFrame]` for a valid signature. Remove the type hint to disable this warning. To enable validation for the input data, specify input example or model signature when logging the model. [0m
+  func_info = _get_func_info_if_type_hint_supported(predict_attr)
+2026-01-04 14:52:53,425 [INFO] Initializing model backend...
+2026-01-04 14:52:53,434 [INFO] Backend: src.inference.backend.Local
+2026-01-04 14:52:53,434 [INFO] Keras backend: tensorflow
+2026-01-04 14:52:53,460 [INFO] Model is ready to receive requests
+2026-01-04 14:52:53,461 [INFO] Received prediction request with 4 samples
+2026-01-04 14:52:53,461 [INFO] Transforming payload...
+2026-01-04 14:52:53,501 [INFO] Model is ready to receive requests
+2026-01-04 14:52:53,505 [INFO] Making a prediction using the transformed payload...
+2026-01-04 14:52:53,506 [INFO] Received prediction request with 3 samples
+2026-01-04 14:52:53,506 [INFO] Transforming payload...
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+2026-01-04 14:52:53,526 [INFO] Making a prediction using the transformed payload...
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+2026-01-04 14:52:53,682 [INFO] Processing prediction received from the model...
+2026-01-04 14:52:53,705 [INFO] Processing prediction received from the model...
+2026-01-04 14:52:53,757 [INFO] Returning prediction to the client
+[2026-01-04 14:52:53,758] INFO in app: Model random_forest predicted type: <class 'list'>
+2026-01-04 14:52:53,758 [INFO] Model random_forest predicted type: <class 'list'>
+[2026-01-04 14:52:53,758] INFO in app: Predictions list for random_forest has 4 items
+2026-01-04 14:52:53,758 [INFO] Predictions list for random_forest has 4 items
+[2026-01-04 14:52:53,759] INFO in app: First prediction type: <class 'dict'>
+2026-01-04 14:52:53,759 [INFO] First prediction type: <class 'dict'>
+[2026-01-04 14:52:53,759] INFO in app: ✓ Loaded and predicted with random_forest for MXR (4 rows)
+2026-01-04 14:52:53,759 [INFO] ✓ Loaded and predicted with random_forest for MXR (4 rows)
+2026-01-04 14:52:53,763 [INFO] Returning prediction to the client
+[2026-01-04 14:52:53,764] INFO in app: Model random_forest predicted type: <class 'list'>
+2026-01-04 14:52:53,764 [INFO] Model random_forest predicted type: <class 'list'>
+[2026-01-04 14:52:53,764] INFO in app: Predictions list for random_forest has 3 items
+2026-01-04 14:52:53,764 [INFO] Predictions list for random_forest has 3 items
+[2026-01-04 14:52:53,764] INFO in app: First prediction type: <class 'dict'>
+2026-01-04 14:52:53,764 [INFO] First prediction type: <class 'dict'>
+[2026-01-04 14:52:53,764] INFO in app: ✓ Loaded and predicted with random_forest for MXL (3 rows)
+2026-01-04 14:52:53,764 [INFO] ✓ Loaded and predicted with random_forest for MXL (3 rows)
+[2026-01-04 14:52:53,768] INFO in app: Backend is available. Attempting to save 7 results.
+2026-01-04 14:52:53,768 [INFO] Backend is available. Attempting to save 7 results.
+[2026-01-04 14:52:53,769] INFO in app: DEBUG: backend is <src.inference.backend.Local object at 0x760b6d103380>
+2026-01-04 14:52:53,769 [INFO] DEBUG: backend is <src.inference.backend.Local object at 0x760b6d103380>
+[2026-01-04 14:52:53,769] INFO in app: DEBUG: backend class is <class 'src.inference.backend.Local'>
+2026-01-04 14:52:53,769 [INFO] DEBUG: backend class is <class 'src.inference.backend.Local'>
+[2026-01-04 14:52:53,769] INFO in app: DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+2026-01-04 14:52:53,769 [INFO] DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+[2026-01-04 14:52:53,769] INFO in app: Saving 4 rows for quadrant MXR
+2026-01-04 14:52:53,769 [INFO] Saving 4 rows for quadrant MXR
+[2026-01-04 14:52:53,771] INFO in backend: Storing production data in the database (quadrant: MXR)...
+2026-01-04 14:52:53,771 [INFO] Storing production data in the database (quadrant: MXR)...
+[2026-01-04 14:52:53,772] INFO in backend: Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+2026-01-04 14:52:53,772 [INFO] Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+[2026-01-04 14:52:53,775] INFO in backend: Writing 4 rows to data_all
+2026-01-04 14:52:53,775 [INFO] Writing 4 rows to data_all
+[2026-01-04 14:52:53,777] INFO in backend: Writing 4 rows to data_mxr
+2026-01-04 14:52:53,777 [INFO] Writing 4 rows to data_mxr
+[2026-01-04 14:52:53,780] INFO in backend: Data lineage tables created/verified successfully
+2026-01-04 14:52:53,780 [INFO] Data lineage tables created/verified successfully
+[2026-01-04 14:52:53,784] INFO in backend: Successfully saved data and predictions to database
+2026-01-04 14:52:53,784 [INFO] Successfully saved data and predictions to database
+[2026-01-04 14:52:53,785] INFO in app: Successfully called backend.save for MXR
+2026-01-04 14:52:53,785 [INFO] Successfully called backend.save for MXR
+[2026-01-04 14:52:53,785] INFO in app: DEBUG: backend is <src.inference.backend.Local object at 0x760b6d103380>
+2026-01-04 14:52:53,785 [INFO] DEBUG: backend is <src.inference.backend.Local object at 0x760b6d103380>
+[2026-01-04 14:52:53,785] INFO in app: DEBUG: backend class is <class 'src.inference.backend.Local'>
+2026-01-04 14:52:53,785 [INFO] DEBUG: backend class is <class 'src.inference.backend.Local'>
+[2026-01-04 14:52:53,786] INFO in app: DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+2026-01-04 14:52:53,786 [INFO] DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+[2026-01-04 14:52:53,786] INFO in app: Saving 3 rows for quadrant MXL
+2026-01-04 14:52:53,786 [INFO] Saving 3 rows for quadrant MXL
+[2026-01-04 14:52:53,788] INFO in backend: Storing production data in the database (quadrant: MXL)...
+2026-01-04 14:52:53,788 [INFO] Storing production data in the database (quadrant: MXL)...
+[2026-01-04 14:52:53,788] INFO in backend: Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+2026-01-04 14:52:53,788 [INFO] Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+[2026-01-04 14:52:53,793] INFO in backend: Writing 3 rows to data_all
+2026-01-04 14:52:53,793 [INFO] Writing 3 rows to data_all
+[2026-01-04 14:52:53,795] INFO in backend: Writing 3 rows to data_mxl
+2026-01-04 14:52:53,795 [INFO] Writing 3 rows to data_mxl
+[2026-01-04 14:52:53,797] INFO in backend: Data lineage tables created/verified successfully
+2026-01-04 14:52:53,797 [INFO] Data lineage tables created/verified successfully
+[2026-01-04 14:52:53,799] INFO in backend: Successfully saved data and predictions to database
+2026-01-04 14:52:53,799 [INFO] Successfully saved data and predictions to database
+[2026-01-04 14:52:53,799] INFO in app: Successfully called backend.save for MXL
+2026-01-04 14:52:53,799 [INFO] Successfully called backend.save for MXL
+127.0.0.1 - - [04/Jan/2026 14:52:53] "POST /api/upload-csv HTTP/1.1" 200 -
+2026-01-04 14:52:53,801 [INFO] 127.0.0.1 - - [04/Jan/2026 14:52:53] "POST /api/upload-csv HTTP/1.1" 200 -

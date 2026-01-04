@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
             padding: 20px;
             background-color: #f5f5f5;
         }
+
         .container {
             max-width: 1400px;
             margin: 0 auto;
@@ -18,32 +20,41 @@
             padding: 20px;
             border-radius: 8px;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 20px;
         }
-        th, td {
+
+        th,
+        td {
             padding: 12px;
             text-align: left;
             border-bottom: 1px solid #ddd;
         }
+
         th {
             background-color: #4CAF50;
             color: white;
         }
+
         tr:hover {
             background-color: #f5f5f5;
         }
+
         .filter {
             margin: 20px 0;
         }
-        .filter select, .filter input {
+
+        .filter select,
+        .filter input {
             padding: 8px;
             margin-right: 10px;
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <h1>Predictions</h1>
@@ -51,21 +62,22 @@
             <a href="/">Home</a>
             <a href="/predictions">Predictions</a>
             <a href="/feedback">Feedback</a>
+            <a href="/database">Database Explorer</a>
         </div>
-        
+
         <div class="filter">
             <label>Quadrant:</label>
             <select id="quadrantFilter" onchange="filterPredictions()">
                 <option value="">All</option>
-                <option value="MXR" {{ 'selected' if quadrant == 'MXR' else '' }}>MXR</option>
-                <option value="MXL" {{ 'selected' if quadrant == 'MXL' else '' }}>MXL</option>
-                <option value="MDR" {{ 'selected' if quadrant == 'MDR' else '' }}>MDR</option>
-                <option value="MDL" {{ 'selected' if quadrant == 'MDL' else '' }}>MDL</option>
+                <option value="MXR" {{ 'selected' if quadrant=='MXR' else '' }}>MXR</option>
+                <option value="MXL" {{ 'selected' if quadrant=='MXL' else '' }}>MXL</option>
+                <option value="MDR" {{ 'selected' if quadrant=='MDR' else '' }}>MDR</option>
+                <option value="MDL" {{ 'selected' if quadrant=='MDL' else '' }}>MDL</option>
             </select>
             <label>Limit:</label>
             <input type="number" id="limitFilter" value="100" onchange="filterPredictions()">
         </div>
-        
+
         <table>
             <thead>
                 <tr>
@@ -91,14 +103,14 @@
                     <td>{{ pred.get('embrasure_pred', 'N/A') }}</td>
                     <td>
                         <a href="/lineage/{{ pred.get('uuid', '') }}">View Lineage</a> |
-                        <a href="/feedback?prediction_id={{ pred.get('id', '') }}">Correct</a>
+                        <a href="/feedback?prediction_uuid={{ pred.get('uuid', '') }}">Correct</a>
                     </td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
-    
+
     <script>
         function filterPredictions() {
             const quadrant = document.getElementById('quadrantFilter').value;
@@ -107,5 +119,5 @@
         }
     </script>
 </body>
-</html>
 
+</html>

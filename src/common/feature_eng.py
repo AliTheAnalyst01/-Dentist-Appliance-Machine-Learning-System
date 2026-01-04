@@ -51,23 +51,39 @@ def apply_feature_engineering(df: pd.DataFrame) -> pd.DataFrame:
         if col not in df.columns:
             pass
 
-    # CLEANUP: Drop columns that the scaler was trained to ignore
-    # 1. ID columns
-    id_cols = ['subject_id', 'tooth_label', 'tooth', 'quadrant']
-    df = df.drop(columns=[c for c in id_cols if c in df.columns], errors='ignore')
-
-    # 2. Target encoded columns (targets, not features)
-    encoding_cols = [c for c in df.columns if '_target_encoded' in c]
-    df = df.drop(columns=encoding_cols, errors='ignore')
+    # Whitelist of allowed features (Raw + All potential Engineered features)
+    # This must include ALL columns that ANY encoder might add, otherwise they'll be dropped
+    # before reaching the scaler/model.
+    allowed_features = required_cols + [
+        # Embrasure features
+        'embrasure_global_height', 'embrasure_lingual_height', 'embrasure_buccal_height',
+        'embrasure_lingual_contour', 'embrasure_buccal_contour', 'embrasure_height_diff',
+        'embrasure_avg_height', 'embrasure_contour_diff',
+        # Thickness features
+        'thickness_lingual_undercut', 'thickness_buccal_undercut', 'thickness_max_undercut',
+        'thickness_avg_undercut', 'thickness_undercut_diff', 'thickness_abs_lingual_undercut',
+        'thickness_abs_buccal_undercut', 'thickness_global_height', 'thickness_avg_height',
+        'thickness_has_positive_undercut', 'thickness_undercut_severity'
+    ]
+    
+    # 1. Standard technical cleanup (Drop IDs and anything else)
+    # We drop EVERYTHING that is not in our allowed_features whitelist
+    cols_to_keep = [c for c in df.columns if c in allowed_features]
+    df = df[cols_to_keep]
+    
+    # 2. Additional safety: drop any residual target encoded columns
+    # (specifically 'offset_target_encoded' which is technically in allowed_features prefix)
+    drop_patterns = ['_target_encoded']
+    for pattern in drop_patterns:
+        cols_to_drop = [c for c in df.columns if pattern in c]
+        if cols_to_drop:
+            df = df.drop(columns=cols_to_drop)
 
     # ENFORCE ORDER: The scaler requires columns to be in the exact order as training
     # 1. Required raw columns (in specific order)
     # 2. Any additional columns (e.g. generated features) preserved in their current order
     
-    # Filter required_cols to only those present (though we expect all)
     ordered_required = [c for c in required_cols if c in df.columns]
-    
-    # Get remaining columns
     other_cols = [c for c in df.columns if c not in ordered_required]
     
     # Apply order

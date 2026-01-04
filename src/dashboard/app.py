@@ -11,15 +11,16 @@ if str(project_root) not in sys.path:
 
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-
-
+import traceback
 import pandas as pd
+import numpy as np
 import mlflow
 from flask import Flask, render_template, request, jsonify
 
 from src.common.quadrant_mapper import detect_quadrants, map_to_quadrant
 from src.inference.backend import Local
 from src.inference.feedback import FeedbackManager
+from src.common.training_utils import FeatureEngineeringTransformer
 
 # Get the directory where this file is located
 dashboard_dir = Path(__file__).parent
@@ -33,7 +34,7 @@ backend = None
 feedback_manager = None
 
 try:
-    backend = Local(config={"database": database})
+    backend = Local(config={"database": database}, logger=app.logger)
 except Exception as e:
     import logging
     logging.warning(f"Failed to initialize backend: {e}. Backend features will be disabled.")
@@ -85,7 +86,7 @@ def predictions():
     try:
         data = backend.load(limit=limit, quadrant=quadrant)
         if data is not None:
-            predictions_list = data.to_dict(orient="records")
+            predictions_list = data.replace({np.nan: None}).to_dict(orient="records")
         else:
             predictions_list = []
     except Exception as e:
@@ -110,7 +111,7 @@ def feedback_view():
         else:
             corrections = feedback_manager.get_feedback_history(limit=limit)
         
-        corrections_list = corrections.to_dict(orient="records") if not corrections.empty else []
+        corrections_list = corrections.replace({np.nan: None}).to_dict(orient="records") if not corrections.empty else []
     except Exception as e:
         app.logger.error(f"Error loading feedback: {e}")
         corrections_list = []
@@ -137,6 +138,68 @@ def accuracy_view():
     """Model accuracy dashboard."""
     # TODO: Load accuracy metrics from model_versions table
     return render_template("accuracy.html")
+
+@app.route("/database")
+def database_view():
+    """Database explorer view."""
+    return render_template("database.html")
+
+@app.route("/api/database/stats")
+def api_database_stats():
+    """API endpoint for database table statistics."""
+    if backend is None:
+        return jsonify({"error": "Backend not available"}), 503
+    
+    tables = ["data_all", "data_mxl", "data_mxr", "data_mdl", "data_mdr"]
+    stats = {}
+    
+    import sqlite3
+    try:
+        conn = sqlite3.connect(backend.database)
+        cursor = conn.cursor()
+        
+        for table in tables:
+            try:
+                cursor.execute(f"SELECT COUNT(*) FROM {table}")
+                count = cursor.fetchone()[0]
+                
+                # Get last update time
+                cursor.execute(f"SELECT MAX(date) FROM {table}")
+                last_update = cursor.fetchone()[0]
+                
+                stats[table] = {
+                    "count": count,
+                    "last_update": last_update
+                }
+            except sqlite3.OperationalError:
+                stats[table] = {"count": 0, "last_update": None}
+        
+        conn.close()
+        return jsonify(stats)
+    except Exception as e:
+        app.logger.error(f"Error fetching database stats: {e}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route("/api/database/table/<table_name>")
+def api_database_table(table_name):
+    """API endpoint for table data."""
+    if backend is None:
+        return jsonify({"error": "Backend not available"}), 503
+    
+    limit = int(request.args.get("limit", 50))
+    
+    import sqlite3
+    try:
+        conn = sqlite3.connect(backend.database)
+        # Use pandas for convenience
+        query = f"SELECT * FROM {table_name} ORDER BY date DESC LIMIT ?"
+        df = pd.read_sql_query(query, conn, params=(limit,))
+        conn.close()
+        
+        return jsonify(df.replace({np.nan: None}).to_dict(orient="records"))
+    except Exception as e:
+        app.logger.error(f"Error fetching table data: {e}")
+        return jsonify({"error": str(e)}), 500
 
 @app.route("/upload")
 def upload_page():
@@ -248,59 +311,133 @@ def _load_quadrant_model(quadrant: str, model_type: str = "xgboost") -> mlflow.p
     return model
 
 
-def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str, model_type: str = "xgboost") -> list[dict]:
-    """Process a batch of data for a specific quadrant."""
+def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str, model_types: list[str] = None) -> list[dict]:
+    """Process a batch of data for a specific quadrant using ensemble of multiple models.
+    
+    Args:
+        df_quadrant: DataFrame with tooth measurements for this quadrant
+        quadrant: Quadrant name (MXR, MXL, MDR, MDL)
+        model_types: List of model types to use in ensemble (default: ['xgboost', 'random_forest'])
+    
+    Returns:
+        List of prediction results with ensemble predictions
+    """
+    if model_types is None:
+        model_types = ['xgboost', 'random_forest']
+    
     results = []
     
     try:
-        # Load model
-        model = _load_quadrant_model(quadrant, model_type)
-        
-        # Pass DataFrame directly to model (model.predict handles DataFrame)
-        # Remove any columns that shouldn't be passed to the model
+        # Prepare input DataFrame
         feature_columns = [
-            'tooth_label', 'subject_id',
+            'tooth_label', 'subject_id', 'tooth_number',
             'global_height_mm', 'lingual_height_mm', 'lingual_contour_mm', 'lingual_undercut_mm',
             'buccal_height_mm', 'buccal_contour_mm', 'buccal_undercut_mm'
         ]
-        # Keep only columns that exist in the DataFrame
         available_features = [col for col in feature_columns if col in df_quadrant.columns]
         df_for_prediction = df_quadrant[available_features].copy()
         
-        # Make predictions using DataFrame
-        predictions = model.predict(df_for_prediction)
+        app.logger.info(f"Predicting for {quadrant} with columns: {list(df_for_prediction.columns)}")
         
-        # Format results
-        # Convert predictions to list if needed
-        if isinstance(predictions, pd.DataFrame):
-            predictions_list = predictions.to_dict(orient="records")
-        elif isinstance(predictions, list):
-            predictions_list = predictions
-        else:
-            predictions_list = [predictions]
+        # Load models and get predictions from each
+        model_predictions = {}
+        loaded_models = []
+        
+        for model_type in model_types:
+            try:
+                model = _load_quadrant_model(quadrant, model_type)
+                predictions = model.predict(df_for_prediction)
+                
+                # Convert predictions to list of dicts
+                app.logger.info(f"Model {model_type} predicted type: {type(predictions)}")
+                if isinstance(predictions, pd.DataFrame):
+                    predictions_list = predictions.to_dict(orient="records")
+                elif hasattr(predictions, "tolist"): # Handles numpy arrays
+                    predictions_list = predictions.tolist()
+                elif isinstance(predictions, (list, tuple)):
+                    predictions_list = list(predictions)
+                else:
+                    predictions_list = [predictions]
+                
+                app.logger.info(f"Predictions list for {model_type} has {len(predictions_list)} items")
+                if len(predictions_list) > 0:
+                    app.logger.info(f"First prediction type: {type(predictions_list[0])}")
+                
+                # Verify length matches input
+                if len(predictions_list) != len(df_for_prediction):
+                    app.logger.error(f"Prediction length mismatch for {model_type}: expected {len(df_for_prediction)}, got {len(predictions_list)}")
+                    # If it's a single prediction for multiple rows, duplicate it (last resort)
+                    if len(predictions_list) == 1:
+                        predictions_list = predictions_list * len(df_for_prediction)
+                
+                model_predictions[model_type] = predictions_list
+                loaded_models.append(model_type)
+                app.logger.info(f"✓ Loaded and predicted with {model_type} for {quadrant} ({len(predictions_list)} rows)")
+                
+            except Exception as e:
+                app.logger.warning(f"Failed to load/predict {model_type} for {quadrant}: {e}")
+                app.logger.error(traceback.format_exc())
+                continue
+        
+        if not loaded_models:
+            raise ValueError(f"No models could be loaded for {quadrant}")
         
         # Convert input DataFrame to records for output
         input_records = df_quadrant.to_dict(orient="records")
         
-        for i, (input_row, pred) in enumerate(zip(input_records, predictions_list)):
+        # Combine predictions using ensemble (averaging for regression, rounding for classification)
+        for i, input_row in enumerate(input_records):
+            # Store individual model predictions
+            individual_predictions = {}
+            valid_preds = []
+            for mt in loaded_models:
+                try:
+                    p = model_predictions[mt][i]
+                    if isinstance(p, dict):
+                        individual_predictions[f"{mt}_prediction"] = p
+                        valid_preds.append(p)
+                except IndexError:
+                    continue
+            
+            if not valid_preds:
+                ensemble_pred = None
+            elif len(valid_preds) == 1:
+                ensemble_pred = valid_preds[0]
+            else:
+                # Still calculate ensemble average as a convenience
+                ensemble_pred = {}
+                for key in ['offset', 'undercut', 'thickness']:
+                    values = [p[key] for p in valid_preds if key in p and p[key] is not None]
+                    if values:
+                        ensemble_pred[key] = sum(values) / len(values)
+                
+                if any('embrasure' in p for p in valid_preds):
+                    values = [p['embrasure'] for p in valid_preds if 'embrasure' in p and p['embrasure'] is not None]
+                    if values:
+                        ensemble_pred['embrasure'] = int(round(sum(values) / len(values)))
+            
             result = {
                 "input": input_row,
-                "prediction": pred if isinstance(pred, dict) else {"prediction": pred},
+                "prediction": ensemble_pred,
+                "individual_predictions": individual_predictions,
                 "quadrant": quadrant,
-                "model_type": model_type,
+                "model_types": [mt for mt in loaded_models if i < len(model_predictions[mt])],
+                "ensemble": len(valid_preds) > 1,
                 "cached": False
             }
             results.append(result)
             
     except Exception as e:
-        app.logger.error(f"Error processing {quadrant} with {model_type}: {e}")
+        app.logger.error(f"Error processing {quadrant} with ensemble: {e}", exc_info=True)
+        app.logger.error(f"Available columns in DataFrame: {list(df_quadrant.columns)}")
         # Return empty predictions for failed quadrant
         for input_row in df_quadrant.to_dict(orient="records"):
             results.append({
                 "input": input_row,
                 "prediction": None,
                 "quadrant": quadrant,
-                "model_type": model_type,
+                "model_types": [],
+                "ensemble": False,
                 "error": str(e),
                 "cached": False
             })
@@ -318,8 +455,6 @@ def api_upload_csv():
         file = request.files['file']
         if file.filename == '':
             return jsonify({"success": False, "error": "No file selected"}), 400
-        
-        model_type = request.form.get("model_type", "xgboost")  # xgboost or random_forest
         
         # Parse CSV
         df = pd.read_csv(file)
@@ -396,6 +531,17 @@ def api_upload_csv():
             df['subject_id'] = 'CSV_UPLOAD_001'  # Dummy subject ID for CSV uploads
             app.logger.info("Added dummy subject_id column")
         
+        # Filter out rows where all measurements are zero (invalid teeth)
+        feature_cols = [
+            'global_height_mm', 'lingual_height_mm', 'lingual_contour_mm',
+            'lingual_undercut_mm', 'buccal_height_mm', 'buccal_contour_mm',
+            'buccal_undercut_mm'
+        ]
+        # Keep rows where at least one feature is non-zero
+        non_zero_mask = (df[feature_cols].fillna(0).abs() > 0).any(axis=1)
+        df = df[non_zero_mask].copy()
+        app.logger.info(f"Filtered to {len(df)} rows with non-zero measurements")
+        
         # Detect quadrants
         quadrant_teeth = detect_quadrants(df['tooth_label'].tolist())
         app.logger.info(f"Detected quadrants: {list(quadrant_teeth.keys())}")
@@ -407,14 +553,18 @@ def api_upload_csv():
         df['quadrant'] = df['tooth_label'].apply(map_to_quadrant)
         df_by_quadrant = {q: df[df['quadrant'] == q].copy() for q in quadrant_teeth.keys()}
         
-        # Process each quadrant in parallel
+        # Process each quadrant in parallel using ensemble of models
         start_time = time.time()
         all_results = []
+        
+        # Use ensemble of XGBoost and Random Forest by default
+        model_types = ['xgboost', 'random_forest']
+        app.logger.info(f"Using ensemble of models: {model_types}")
         
         with ThreadPoolExecutor(max_workers=4) as executor:
             futures = {}
             for quadrant, df_q in df_by_quadrant.items():
-                future = executor.submit(_process_quadrant_batch, df_q, quadrant, model_type)
+                future = executor.submit(_process_quadrant_batch, df_q, quadrant, model_types)
                 futures[future] = quadrant
             
             for future in as_completed(futures):
@@ -429,19 +579,41 @@ def api_upload_csv():
         
         # Store results in backend if available
         if backend is not None:
+            app.logger.info(f"Backend is available. Attempting to save {len(all_results)} results.")
             try:
+                # Group results by quadrant for batch saving
+                quadrant_data = {}
                 for result in all_results:
-                    if result.get("prediction"):
-                        input_df = pd.DataFrame([result["input"]])
+                    q = result["quadrant"]
+                    if q not in quadrant_data:
+                        quadrant_data[q] = {"inputs": [], "preds": []}
+                    quadrant_data[q]["inputs"].append(result["input"])
+                    quadrant_data[q]["preds"].append(result["prediction"])
+                
+                for q, q_payload in quadrant_data.items():
+                    if q_payload["preds"]:
+                        app.logger.info(f"DEBUG: backend is {backend}")
+                        app.logger.info(f"DEBUG: backend class is {backend.__class__}")
+                        import inspect
+                        try:
+                            app.logger.info(f"DEBUG: backend file is {inspect.getfile(backend.__class__)}")
+                        except:
+                            app.logger.info("DEBUG: could not get backend file")
+                        
+                        app.logger.info(f"Saving {len(q_payload['preds'])} rows for quadrant {q}")
+                        input_df = pd.DataFrame(q_payload["inputs"])
                         backend.save(
                             input_df,
-                            [result["prediction"]],
-                            quadrant=result["quadrant"]
+                            q_payload["preds"],
+                            quadrant=q
                         )
+                        app.logger.info(f"Successfully called backend.save for {q}")
             except Exception as e:
                 app.logger.warning(f"Failed to save to backend: {e}")
+        else:
+            app.logger.warning("Backend is None! Skipping storage.")
         
-        # Aggregate results by quadrant
+        # Aggregate results by quadrant for response
         quadrant_results = {}
         for result in all_results:
             q = result["quadrant"]
@@ -456,7 +628,8 @@ def api_upload_csv():
             "results": all_results,
             "quadrant_results": quadrant_results,
             "processing_time_seconds": round(processing_time, 2),
-            "model_type": model_type
+            "ensemble": True,
+            "models_used": model_types
         })
         
     except Exception as e:

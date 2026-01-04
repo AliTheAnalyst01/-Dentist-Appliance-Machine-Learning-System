@@ -55,29 +55,29 @@ test:
 
 # Run training pipeline (all quadrants)
 [group('training')]
-@train quadrant='all' model-type='xgboost':
+@train quadrant='all' model-type='xgboost' args='':
     uv run src/pipelines/training.py run \
         --model-type {{model-type}} \
         --quadrant {{quadrant}} \
-        --dataset data/raw/full_data.csv \
+        --dataset data/raw/full_data.csv {{args}} \
         --with retry
 
 # Train MXL quadrant model
 [group('training')]
-@train-mxl model-type='xgboost':
+@train-mxl model-type='xgboost' args='':
     uv run src/pipelines/training.py run \
         --model-type {{model-type}} \
         --quadrant MXL \
-        --dataset data/raw/MXL_full_with_zeor.csv \
+        --dataset data/raw/MXL_full_with_zeor.csv {{args}} \
         --with retry
 
 # Train MXR quadrant model
 [group('training')]
-@train-mxr model-type='xgboost':
+@train-mxr model-type='xgboost' args='':
     uv run src/pipelines/training.py run \
         --model-type {{model-type}} \
         --quadrant MXR \
-        --dataset data/raw/MXR_full_with_zeor.csv \
+        --dataset data/raw/MXR_full_with_zeor.csv {{args}} \
         --with retry
 
 # Train MDR quadrant model
@@ -108,20 +108,20 @@ test:
 
 # Train MXL quadrant with Random Forest
 [group('training')]
-@train-mxl-rf:
+@train-mxl-rf args='':
     uv run src/pipelines/training.py run \
         --model-type random_forest \
         --quadrant MXL \
-        --dataset data/raw/MXL_full_with_zeor.csv \
+        --dataset data/raw/MXL_full_with_zeor.csv {{args}} \
         --with retry
 
 # Train MXR quadrant with Random Forest
 [group('training')]
-@train-mxr-rf:
+@train-mxr-rf args='':
     uv run src/pipelines/training.py run \
         --model-type random_forest \
         --quadrant MXR \
-        --dataset data/raw/MXR_full_with_zeor.csv \
+        --dataset data/raw/MXR_full_with_zeor.csv {{args}} \
         --with retry
 
 # Train MDR quadrant with Random Forest
