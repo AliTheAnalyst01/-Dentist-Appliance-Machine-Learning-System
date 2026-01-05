@@ -1,0 +1,158 @@
+[
+  {
+    "name": "appliance_mxl_gradient_boosting",
+    "quadrant": "MXL",
+    "model_type": "gradient_boosting",
+    "params": {
+      "quadrant": "MXL",
+      "model_type": "gradient_boosting",
+      "learning_rate": "0.1",
+      "n_estimators": "100",
+      "max_depth": "4"
+    }
+  },
+  {
+    "name": "appliance_mxl_random_forest",
+    "quadrant": "MXL",
+    "model_type": "random_forest",
+    "params": {
+      "quadrant": "MXL",
+      "model_type": "random_forest",
+      "learning_rate": "0.1",
+      "n_estimators": "100",
+      "max_depth": "4"
+    }
+  },
+  {
+    "name": "appliance_mxl_xgboost",
+    "quadrant": "MXL",
+    "model_type": "xgboost",
+    "params": {
+      "quadrant": "MXL",
+      "model_type": "xgboost",
+      "learning_rate": "0.1",
+      "n_estimators": "100",
+      "max_depth": "4"
+    }
+  },
+  {
+    "name": "appliance_mxr_random_forest",
+    "quadrant": "MXR",
+    "model_type": "random_forest",
+    "params": {
+      "quadrant": "MXR",
+      "model_type": "random_forest",
+      "learning_rate": "0.1",
+      "n_estimators": "100",
+      "max_depth": "4"
+    }
+  },
+  {
+    "name": "appliance_mxr_gradient_boosting",
+    "quadrant": "MXR",
+    "model_type": "gradient_boosting",
+    "params": {
+      "quadrant": "MXR",
+      "model_type": "gradient_boosting",
+      "learning_rate": "0.1",
+      "n_estimators": "100",
+      "max_depth": "4"
+    }
+  },
+  {
+    "name": "appliance_mxr_xgboost",
+    "quadrant": "MXR",
+    "model_type": "xgboost",
+    "params": {
+      "quadrant": "MXR",
+      "model_type": "xgboost",
+      "learning_rate": "0.1",
+      "n_estimators": "100",
+      "max_depth": "4"
+    }
+  },
+  {
+    "name": "appliance_mdr_random_forest",
+    "quadrant": "MDR",
+    "model_type": "random_forest",
+    "params": {
+      "quadrant": "MDR",
+      "model_type": "random_forest",
+      "learning_rate": "0.1",
+      "n_estimators": "100",
+      "max_depth": "4"
+    }
+  },
+  {
+    "name": "appliance_mdr_gradient_boosting",
+    "quadrant": "MDR",
+    "model_type": "gradient_boosting",
+    "params": {
+      "quadrant": "MDR",
+      "model_type": "gradient_boosting",
+      "learning_rate": "0.1",
+      "n_estimators": "100",
+      "max_depth": "4"
+    }
+  },
+  {
+    "name": "appliance_mdr_xgboost",
+    "quadrant": "MDR",
+    "model_type": "xgboost",
+    "params": {
+      "quadrant": "MDR",
+      "model_type": "xgboost",
+      "learning_rate": "0.1",
+      "n_estimators": "100",
+      "max_depth": "4"
+    }
+  },
+  {
+    "name": "appliance_all_xgboost",
+    "quadrant": "ALL",
+    "model_type": "xgboost",
+    "params": {
+      "quadrant": "all",
+      "model_type": "xgboost",
+      "learning_rate": "0.1",
+      "n_estimators": "100",
+      "max_depth": "4"
+    }
+  },
+  {
+    "name": "appliance_mdl_gradient_boosting",
+    "quadrant": "MDL",
+    "model_type": "gradient_boosting",
+    "params": {
+      "quadrant": "MDL",
+      "model_type": "gradient_boosting",
+      "learning_rate": "0.1",
+      "n_estimators": "100",
+      "max_depth": "4"
+    }
+  },
+  {
+    "name": "appliance_mdl_random_forest",
+    "quadrant": "MDL",
+    "model_type": "random_forest",
+    "params": {
+      "quadrant": "MDL",
+      "model_type": "random_forest",
+      "learning_rate": "0.1",
+      "n_estimators": "100",
+      "max_depth": "4"
+    }
+  },
+  {
+    "name": "appliance_mdl_xgboost",
+    "quadrant": "MDL",
+    "model_type": "xgboost",
+    "params": {
+      "quadrant": "MDL",
+      "model_type": "xgboost",
+      "learning_rate": "0.1",
+      "n_estimators": "100",
+      "max_depth": "4"
+    }
+  }
+]
