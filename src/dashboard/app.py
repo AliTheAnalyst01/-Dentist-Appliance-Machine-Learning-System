@@ -332,29 +332,32 @@ def _load_quadrant_model(quadrant: str, model_type: str = "xgboost", task_type: 
     return model
 
 
-def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str, model_types: list[str] = None) -> list[dict]:
-    """Process a batch of data for a specific quadrant using ensemble of multiple models.
+def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str) -> list[dict]:
+    """Process a batch of data for a specific quadrant using Umpire ensemble logic.
+    
+    Logic:
+    1. Run Model 1 (XGBoost Regressor) and Model 2 (Random Forest Regressor).
+    2. Compare their "Offset" predictions (rounded to nearest class index 1-7).
+    3. If they agree, the result is the average or Model 1 (user preferred consistency).
+    4. If they disagree, run Model 3 (Umpire - Bagging/Extra Trees/Gradient Boosting) to decide.
     
     Args:
         df_quadrant: DataFrame with tooth measurements for this quadrant
         quadrant: Quadrant name (MXR, MXL, MDR, MDL)
-        model_types: List of model types to use in ensemble (default: ['xgboost', 'random_forest'])
     
     Returns:
-        List of prediction results with ensemble predictions
+        List of prediction results with ensemble/umpire predictions
     """
-    if model_types is None:
-        # Define combinations: (model, task)
-        # Total 4 models per quadrant = 16 models total across 4 quadrants
-        combinations = [
-            ('xgboost', 'regressor'),
-            ('xgboost', 'classifier'),
-            ('random_forest', 'regressor'),
-            ('random_forest', 'classifier')
-        ]
-    else:
-        # Default to regressor if not specified
-        combinations = [(mt, 'regressor') for mt in model_types]
+    # Define models for this quadrant
+    # Model 1: XGBoost Regressor
+    # Model 2: Random Forest Regressor
+    # Model 3: Umpire (Bagging, Extra Trees, or Gradient Boosting depending on what's available)
+    
+    model_types = ['xgboost', 'random_forest']
+    
+    # Try to find an umpire model
+    umpire_types = ['bagging', 'extra_trees', 'gradient_boosting']
+    umpire_type = None
     
     results = []
     
@@ -368,162 +371,104 @@ def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str, model_type
         available_features = [col for col in feature_columns if col in df_quadrant.columns]
         df_for_prediction = df_quadrant[available_features].copy()
         
-        app.logger.info(f"Predicting for {quadrant} with columns: {list(df_for_prediction.columns)}")
+        app.logger.info(f"Predicting for {quadrant} with Umpire logic")
         
-        # Load models and get predictions from each
-        model_predictions = {}
-        loaded_models = []
+        # Load Model 1 and Model 2
+        m1 = _load_quadrant_model(quadrant, 'xgboost', 'regressor')
+        m2 = _load_quadrant_model(quadrant, 'random_forest', 'regressor')
         
-        for model_type, task_type in combinations:
+        # Get predictions
+        p1_all = m1.predict(df_for_prediction) # List of dicts
+        p2_all = m2.predict(df_for_prediction) # List of dicts
+        
+        # Determine Umpire model if needed
+        m3 = None
+        for ut in umpire_types:
             try:
-                model = _load_quadrant_model(quadrant, model_type, task_type)
-                predictions = model.predict(df_for_prediction)
-                
-                # Use a specific key in model_predictions to distinguish them
-                model_key = f"{model_type}_{task_type}"
-                
-                # Convert predictions to list of dicts
-                app.logger.info(f"Model {model_type} predicted type: {type(predictions)}")
-                if isinstance(predictions, pd.DataFrame):
-                    predictions_list = predictions.to_dict(orient="records")
-                elif hasattr(predictions, "tolist"): # Handles numpy arrays
-                    predictions_list = predictions.tolist()
-                elif isinstance(predictions, (list, tuple)):
-                    predictions_list = list(predictions)
-                else:
-                    predictions_list = [predictions]
-                
-                app.logger.info(f"Predictions list for {model_type} has {len(predictions_list)} items")
-                if len(predictions_list) > 0:
-                    app.logger.info(f"First prediction type: {type(predictions_list[0])}")
-                
-                # Verify length matches input
-                if len(predictions_list) != len(df_for_prediction):
-                    app.logger.error(f"Prediction length mismatch for {model_type}: expected {len(df_for_prediction)}, got {len(predictions_list)}")
-                    # If it's a single prediction for multiple rows, duplicate it (last resort)
-                    if len(predictions_list) == 1:
-                        predictions_list = predictions_list * len(df_for_prediction)
-                
-                model_predictions[model_key] = predictions_list
-                loaded_models.append(model_key)
-                app.logger.info(f"✓ Loaded and predicted with {model_key} for {quadrant} ({len(predictions_list)} rows)")
-                
-            except Exception as e:
-                app.logger.warning(f"Failed to load/predict {model_type} for {quadrant}: {e}")
-                app.logger.error(traceback.format_exc())
+                m3 = _load_quadrant_model(quadrant, ut, 'regressor')
+                umpire_type = ut
+                app.logger.info(f"Found Umpire model: {ut} for {quadrant}")
+                break
+            except:
                 continue
         
-        if not loaded_models:
-            raise ValueError(f"No models could be loaded for {quadrant}")
+        p3_all = None
+        if m3:
+            p3_all = m3.predict(df_for_prediction)
+            
+        offset_classes = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07]
         
-        # Convert input DataFrame to records for output
+        def get_class_idx(val):
+            # Map continuous value to class index 1-7
+            if val is None: return 0
+            best_class = min(offset_classes, key=lambda x: abs(x - val))
+            return offset_classes.index(best_class) + 1
+
         input_records = df_quadrant.to_dict(orient="records")
         
-        # Combine predictions using ensemble (averaging for regression, rounding for classification)
-        for i, input_row in enumerate(input_records):
-            # Store individual model predictions
-            individual_predictions = {}
-            valid_preds = []
-            for mt in loaded_models:
-                try:
-                    p = model_predictions[mt][i]
-                    if isinstance(p, dict):
-                        individual_predictions[f"{mt}_prediction"] = p
-                        valid_preds.append(p)
-                except IndexError:
-                    continue
+        for i in range(len(input_records)):
+            input_row = input_records[i]
+            p1 = p1_all[i]
+            p2 = p2_all[i]
+            p3 = p3_all[i] if p3_all else None
             
-            if not valid_preds:
-                ensemble_pred = None
-            elif len(valid_preds) == 1:
-                ensemble_pred = valid_preds[0]
+            o1 = p1.get('offset', 0)
+            o2 = p2.get('offset', 0)
+            o3 = p3.get('offset', 0) if p3 else None
+            
+            c1 = get_class_idx(o1)
+            c2 = get_class_idx(o2)
+            c3 = get_class_idx(o3) if o3 is not None else None
+            
+            has_conflict = c1 != c2
+            
+            if not has_conflict:
+                # No conflict: Use Model 1 (or average, but user said "if there is no conflict show that value")
+                ensemble_pred = p1.copy()
+                decision_method = "Agreement"
             else:
-                # Weighted Consensus Accuracy (Robust Method)
-                ensemble_pred = {}
-                confidences = []
-                
-                # We have up to 4 predictions per tooth (XGB_Reg, XGB_Clf, RF_Reg, RF_Clf)
-                
-                for key in ['offset', 'thickness', 'embrasure']:
-                    # Get all predictions for this specific design parameter
-                    values = [p[key] for p in valid_preds if key in p and p[key] is not None]
-                    if not values: continue
-
-                    # 1. Calculate the final decision (Winning value)
-                    if key == 'embrasure':
-                        # For categorical, use the most frequent (mode) or rounded mean
-                        final_val = int(round(sum(values) / len(values)))
-                        ensemble_pred[key] = final_val
-                        
-                        # Categorical Agreement: ratio of models that agree with winner
-                        agreement = sum(1 for v in values if int(round(v)) == final_val) / len(values)
-                        confidences.append(agreement)
-                    else:
-                        # For numerical, use a weighted average
-                        final_val = sum(values) / len(values)
-                        ensemble_pred[key] = final_val
-                        
-                        # Numerical Consistency: Standard Deviation relative to total range
-                        if len(values) > 1:
-                            # How much do they disagree?
-                            std = np.std(values)
-                            # Normalize error: For offset (0.01-0.07 range is 0.06)
-                            # We use a penalty factor based on the spread
-                            penalty = std / (abs(final_val) + 0.01)
-                            reliability = max(0, min(1, 1 - (penalty * 2))) # Sensitive penalty
-                            confidences.append(reliability)
-                        else:
-                            confidences.append(0.85) # Single model baseline
-
-                # 2. Cross-Method Validation (Classifier vs Regressor Agreement)
-                # Check if the Classifiers and Regressors are pointing to different clusters
-                reg_vals = [p['offset'] for mt, p in individual_predictions.items() if 'regressor' in mt and 'offset' in p]
-                clf_vals = [p['offset'] for mt, p in individual_predictions.items() if 'classifier' in mt and 'offset' in p]
-                
-                if reg_vals and clf_vals:
-                    reg_mean = sum(reg_vals) / len(reg_vals)
-                    clf_mean = sum(clf_vals) / len(clf_vals)
-                    # If they disagree on the main category, slash confidence
-                    if abs(reg_mean - clf_mean) > 0.015:
-                        confidences.append(0.5) # Heavy penalty for cross-method conflict
-                
-                # Final Consensus Confidence Score
-                if confidences:
-                    # We use a non-linear average (penalize low individual scores more heavily)
-                    # This ensures that if ONE parameter is very uncertain, the whole score drops.
-                    ensemble_pred['confidence'] = float(np.min(confidences) * 0.4 + np.mean(confidences) * 0.6)
+                # Conflict! Call Umpire (Model 3)
+                if p3:
+                    # Model 3 makes the final decision
+                    ensemble_pred = p3.copy()
+                    decision_method = f"Umpire ({umpire_type})"
+                    app.logger.info(f"Conflict at row {i}: M1={c1}, M2={c2}. Umpire {umpire_type} decided {c3}")
                 else:
-                    ensemble_pred['confidence'] = 0.0
+                    # No Umpire available, fallback to Model 1 (user said return p1 if no conflict, so p1 is primary)
+                    ensemble_pred = p1.copy()
+                    decision_method = "Conflict Fallback (M1)"
+                    app.logger.warning(f"Conflict at row {i}: M1={c1}, M2={c2}. No Umpire available!")
 
-                # Always calculate Undercut from the final Offset consensus
-                ensemble_pred['undercut'] = float(UndercutRuleBased.predict(ensemble_pred.get('offset', 0.04)))
+            # Add confidence or other metadata
+            ensemble_pred['confidence'] = 0.9 if not has_conflict else (0.7 if p3 else 0.5)
             
-            result = {
+            # Recalculate undercut based on final offset
+            ensemble_pred['undercut'] = float(UndercutRuleBased.predict(ensemble_pred.get('offset', 0.04)))
+            
+            results.append({
                 "input": input_row,
                 "prediction": ensemble_pred,
-                "individual_predictions": individual_predictions,
+                "individual_predictions": {
+                    "xgboost": p1,
+                    "random_forest": p2,
+                    "umpire": p3
+                },
+                "conflict": has_conflict,
+                "decision_method": decision_method,
                 "quadrant": quadrant,
-                "model_types": [mt for mt in loaded_models if i < len(model_predictions[mt])],
-                "ensemble": len(valid_preds) > 1,
-                "cached": False
-            }
-            results.append(result)
+                "ensemble": True
+            })
             
     except Exception as e:
-        app.logger.error(f"Error processing {quadrant} with ensemble: {e}", exc_info=True)
-        app.logger.error(f"Available columns in DataFrame: {list(df_quadrant.columns)}")
-        # Return empty predictions for failed quadrant
+        app.logger.error(f"Error processing {quadrant} with Umpire ensemble: {e}", exc_info=True)
         for input_row in df_quadrant.to_dict(orient="records"):
             results.append({
                 "input": input_row,
                 "prediction": None,
                 "quadrant": quadrant,
-                "model_types": [],
-                "ensemble": False,
-                "error": str(e),
-                "cached": False
+                "error": str(e)
             })
-    
+            
     return results
 
 
@@ -639,13 +584,22 @@ def api_upload_csv():
         start_time = time.time()
         all_results = []
         
-        # Use full ensemble (XGBoost + Random Forest, both Regressors and Classifiers)
-        app.logger.info("Using full ensemble of models (Regressors + Classifiers)")
+        # Use Umpire ensemble (XGBoost + Random Forest, with Bagging/ExtraTrees as tie-breaker)
+        app.logger.info("Using Umpire ensemble strategy")
         
-        with ThreadPoolExecutor(max_workers=4) as executor:
+        # Pre-load common models to avoid connection pool bursts
+        with app.app_context():
+            for q in df_by_quadrant.keys():
+                try:
+                    _load_quadrant_model(q, 'xgboost', 'regressor')
+                    _load_quadrant_model(q, 'random_forest', 'regressor')
+                except:
+                    pass
+
+        with ThreadPoolExecutor(max_workers=2) as executor:
             futures = {}
             for quadrant, df_q in df_by_quadrant.items():
-                future = executor.submit(_process_quadrant_batch, df_q, quadrant, None)
+                future = executor.submit(_process_quadrant_batch, df_q, quadrant)
                 futures[future] = quadrant
             
             for future in as_completed(futures):
@@ -710,7 +664,7 @@ def api_upload_csv():
             "quadrant_results": quadrant_results,
             "processing_time_seconds": round(processing_time, 2),
             "ensemble": True,
-            "models_used": ["xgboost_regressor", "xgboost_classifier", "random_forest_regressor", "random_forest_classifier"]
+            "models_used": ["xgboost", "random_forest"]
         })
         
     except Exception as e:

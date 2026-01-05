@@ -231,10 +231,21 @@ class Local(Backend):
                     created_at TEXT NOT NULL,
                     tooth_label TEXT,
                     subject_id TEXT,
+                    conflict INTEGER,
+                    decision_method TEXT,
                     FOREIGN KEY (transformed_data_id) REFERENCES transformed_data(id),
                     FOREIGN KEY (raw_input_id) REFERENCES raw_input_data(id)
                 )
             """)
+            
+            # Migration for existing tables: add conflict and decision_method if missing
+            cursor = connection.cursor()
+            cursor.execute("PRAGMA table_info(predictions)")
+            columns = [col[1] for col in cursor.fetchall()]
+            if columns and "conflict" not in columns:
+                connection.execute("ALTER TABLE predictions ADD COLUMN conflict INTEGER")
+            if columns and "decision_method" not in columns:
+                connection.execute("ALTER TABLE predictions ADD COLUMN decision_method TEXT")
             
             # 4. feedback_corrections table
             connection.execute("""
@@ -402,7 +413,9 @@ class Local(Backend):
             thickness_target REAL,
             embrasure_target REAL,
             confidence REAL,
-            uuid TEXT
+            uuid TEXT,
+            conflict INTEGER,
+            decision_method TEXT
         )
         """
         connection.execute(create_table_query)
@@ -419,6 +432,22 @@ class Local(Backend):
                 self._info(f"Added confidence column to {table_name}")
             except sqlite3.OperationalError as e:
                 self._error(f"Failed to add confidence column to {table_name}: {e}")
+        
+        if 'conflict' not in columns:
+            try:
+                connection.execute(f"ALTER TABLE {table_name} ADD COLUMN conflict INTEGER")
+                connection.commit()
+                self._info(f"Added conflict column to {table_name}")
+            except sqlite3.OperationalError as e:
+                self._error(f"Failed to add conflict column to {table_name}: {e}")
+
+        if 'decision_method' not in columns:
+            try:
+                connection.execute(f"ALTER TABLE {table_name} ADD COLUMN decision_method TEXT")
+                connection.commit()
+                self._info(f"Added decision_method column to {table_name}")
+            except sqlite3.OperationalError as e:
+                self._error(f"Failed to add decision_method column to {table_name}: {e}")
 
     def load(self, limit: int = 100, quadrant: str | None = None) -> pd.DataFrame | None:
         """Load production data from a SQLite database.
@@ -714,12 +743,16 @@ class Local(Backend):
                 data["embrasure_pred"] = [item.get("embrasure") if item else None for item in model_output]
                 # Check for confidence in prediction dictionary
                 data["confidence"] = [item.get("confidence") if item else None for item in model_output]
+                data["conflict"] = [1 if item.get("conflict") else 0 for item in model_output]
+                data["decision_method"] = [item.get("decision_method") for item in model_output]
             else:
                 data["offset_pred"] = None
                 data["undercut_pred"] = None
                 data["thickness_pred"] = None
                 data["embrasure_pred"] = None
                 data["confidence"] = None
+                data["conflict"] = None
+                data["decision_method"] = None
 
             # Initialize target columns
             data["offset_target"] = None
@@ -769,14 +802,16 @@ class Local(Backend):
                     INSERT INTO predictions (
                         uuid, quadrant, model_version, offset_pred, undercut_pred,
                         thickness_pred, embrasure_pred, confidence_score, created_at, tooth_label, 
-                        subject_id
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        subject_id, conflict, decision_method
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, (
                     prediction_uuid, quadrant, "v1.0.0",
                     pred_dict.get("offset"), pred_dict.get("undercut"),
                     pred_dict.get("thickness"), pred_dict.get("embrasure"),
                     pred_dict.get("confidence"),
-                    row["date"], row.get("tooth_label"), row.get("subject_id")
+                    row["date"], row.get("tooth_label"), row.get("subject_id"),
+                    1 if pred_dict.get("conflict") else 0,
+                    pred_dict.get("decision_method")
                 ))
             
             connection.commit()

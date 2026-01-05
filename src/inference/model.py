@@ -97,7 +97,7 @@ class Model(mlflow.pyfunc.PythonModel):
     def predict(
         self,
         context,  # noqa: ARG002
-        model_input: list[Input] | list[dict] | pd.DataFrame,
+        model_input,
         params: dict[str, Any] | None = None,  # noqa: ARG002
     ) -> list[Output]:
         """Handle the request received from the client.
@@ -210,6 +210,11 @@ class Model(mlflow.pyfunc.PythonModel):
 
             # 5. Final transformation (Scaling) via the pipeline
             result = self.features_transformer.transform(payload)
+            
+            # 6. Return as DataFrame to preserve feature names for downstream models
+            if hasattr(self.features_transformer, 'get_feature_names_out'):
+                feature_names = self.features_transformer.get_feature_names_out()
+                result = pd.DataFrame(result, columns=feature_names)
         except Exception:
             self.logger.exception("There was an error processing the payload.")
             return None

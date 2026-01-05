@@ -1,3 +1,4 @@
+nohup: ignoring input
  * Serving Flask app 'app'
  * Debug mode: on
 [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
@@ -5,180 +6,397 @@
  * Running on http://127.0.0.1:5001
  * Running on http://192.168.18.139:5001
 [33mPress CTRL+C to quit[0m
-Downloading artifacts:   0%|          | 0/13 [00:00<?, ?it/s]Downloading artifacts:   8%|▊         | 1/13 [00:00<00:00, 23172.95it/s]Downloading artifacts:  15%|█▌        | 2/13 [00:00<00:00, 14004.35it/s]Downloading artifacts:  23%|██▎       | 3/13 [00:00<00:00, 13888.42it/s]Downloading artifacts:  31%|███       | 4/13 [00:00<00:00, 15993.53it/s]Downloading artifacts:  38%|███▊      | 5/13 [00:00<00:00, 17893.79it/s]
-Downloading artifacts:   0%|          | 0/13 [00:00<?, ?it/s][A
-Downloading artifacts:   8%|▊         | 1/13 [00:00<00:00, 9576.04it/s][A
-Downloading artifacts:  15%|█▌        | 2/13 [00:00<00:00, 7061.12it/s][A
-Downloading artifacts:  23%|██▎       | 3/13 [00:00<00:00, 2106.63it/s][A
-Downloading artifacts:  31%|███       | 4/13 [00:00<00:00, 952.11it/s] [ADownloading artifacts:  46%|████▌     | 6/13 [00:00<00:00, 102.22it/s]  Downloading artifacts:  54%|█████▍    | 7/13 [00:00<00:00, 116.45it/s]
-Downloading artifacts:  38%|███▊      | 5/13 [00:00<00:00, 277.03it/s][A
-Downloading artifacts:  46%|████▌     | 6/13 [00:00<00:00, 119.90it/s][ADownloading artifacts:  62%|██████▏   | 8/13 [00:00<00:00, 84.90it/s] Downloading artifacts:  69%|██████▉   | 9/13 [00:00<00:00, 95.11it/s]
-Downloading artifacts:  54%|█████▍    | 7/13 [00:00<00:00, 118.38it/s][A
-Downloading artifacts:  62%|██████▏   | 8/13 [00:00<00:00, 123.12it/s][ADownloading artifacts:  77%|███████▋  | 10/13 [00:00<00:00, 76.36it/s]Downloading artifacts:  77%|███████▋  | 10/13 [00:00<00:00, 76.36it/s]Downloading artifacts:  85%|████████▍ | 11/13 [00:00<00:00, 76.36it/s]
-Downloading artifacts:  69%|██████▉   | 9/13 [00:00<00:00, 64.83it/s] [A
-Downloading artifacts:  69%|██████▉   | 9/13 [00:00<00:00, 64.83it/s][A
-Downloading artifacts:  77%|███████▋  | 10/13 [00:00<00:00, 64.83it/s][ADownloading artifacts:  92%|█████████▏| 12/13 [00:00<00:00, 76.36it/s]
-Downloading artifacts:  85%|████████▍ | 11/13 [00:00<00:00, 64.83it/s][A
-Downloading artifacts:  92%|█████████▏| 12/13 [00:00<00:00, 64.83it/s][ADownloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 76.36it/s]Downloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 52.53it/s]
-
-Downloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 64.83it/s][ADownloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 52.30it/s]
-/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/mlflow/pyfunc/model.py:186: UserWarning: [31mType hint used in the model's predict function is not supported for MLflow's schema validation. Type hints must be wrapped in list[...] because MLflow assumes the predict method to take multiple input instances. Specify your type hint as `list[list[code_model_7541af86f633467b923755706e6e8502.Input] | list[dict] | pandas.core.frame.DataFrame]` for a valid signature. Remove the type hint to disable this warning. To enable validation for the input data, specify input example or model signature when logging the model. [0m
+Downloading artifacts:   0%|          | 0/14 [00:00<?, ?it/s]Downloading artifacts:   7%|▋         | 1/14 [00:00<00:00, 15947.92it/s]Downloading artifacts:  14%|█▍        | 2/14 [00:00<00:00, 8516.35it/s] Downloading artifacts:  21%|██▏       | 3/14 [00:00<00:00, 7145.32it/s]Downloading artifacts:  29%|██▊       | 4/14 [00:00<00:00, 6978.88it/s]Downloading artifacts:  36%|███▌      | 5/14 [00:00<00:00, 7872.19it/s]Downloading artifacts:  43%|████▎     | 6/14 [00:00<00:00, 8719.97it/s]Downloading artifacts:  50%|█████     | 7/14 [00:00<00:00, 9510.89it/s]Downloading artifacts:  57%|█████▋    | 8/14 [00:00<00:00, 1323.28it/s]Downloading artifacts:  64%|██████▍   | 9/14 [00:00<00:00, 696.72it/s] Downloading artifacts:  71%|███████▏  | 10/14 [00:00<00:00, 201.81it/s]Downloading artifacts:  79%|███████▊  | 11/14 [00:00<00:00, 144.86it/s]Downloading artifacts:  86%|████████▌ | 12/14 [00:00<00:00, 152.53it/s]Downloading artifacts:  93%|█████████▎| 13/14 [00:00<00:00, 125.79it/s]Downloading artifacts:  93%|█████████▎| 13/14 [00:00<00:00, 125.79it/s]Downloading artifacts: 100%|██████████| 14/14 [00:00<00:00, 125.79it/s]Downloading artifacts: 100%|██████████| 14/14 [00:00<00:00, 123.93it/s]
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/mlflow/pyfunc/model.py:186: UserWarning: [31mType hint used in the model's predict function is not supported for MLflow's schema validation. Type hints must be wrapped in list[...] because MLflow assumes the predict method to take multiple input instances. Specify your type hint as `list[list[code_model_b0fea38d9a6b4a7e91366628e0fa3f7d.Input] | list[dict] | pandas.core.frame.DataFrame]` for a valid signature. Remove the type hint to disable this warning. To enable validation for the input data, specify input example or model signature when logging the model. [0m
   func_info = _get_func_info_if_type_hint_supported(predict_attr)
-2026-01-04 14:52:52,930 [INFO] Initializing model backend...
-/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/mlflow/pyfunc/model.py:186: UserWarning: [31mType hint used in the model's predict function is not supported for MLflow's schema validation. Type hints must be wrapped in list[...] because MLflow assumes the predict method to take multiple input instances. Specify your type hint as `list[list[code_model_ae61a246462a46a99e51acb3ca188e07.Input] | list[dict] | pandas.core.frame.DataFrame]` for a valid signature. Remove the type hint to disable this warning. To enable validation for the input data, specify input example or model signature when logging the model. [0m
+2026-01-05 23:20:21,013 [INFO] Initializing model backend...
+2026-01-05 23:20:21,014 [INFO] Backend: src.inference.backend.Local
+2026-01-05 23:20:21,014 [INFO] Keras backend: tensorflow
+2026-01-05 23:20:21,134 [INFO] Loaded model task type: regressor
+2026-01-05 23:20:21,134 [INFO] Model is ready to receive requests
+[2026-01-05 23:20:21,166] INFO in app: Loading model: appliance_mxr_random_forest_regressor
+2026-01-05 23:20:21,166 [INFO] Loading model: appliance_mxr_random_forest_regressor
+Downloading artifacts:   0%|          | 0/14 [00:00<?, ?it/s]Downloading artifacts:   7%|▋         | 1/14 [00:00<00:00, 9576.04it/s]Downloading artifacts:  14%|█▍        | 2/14 [00:00<00:00, 1548.00it/s]Downloading artifacts:  21%|██▏       | 3/14 [00:00<00:00, 1300.83it/s]Downloading artifacts:  29%|██▊       | 4/14 [00:00<00:00, 1307.04it/s]Downloading artifacts:  36%|███▌      | 5/14 [00:00<00:00, 1399.31it/s]Downloading artifacts:  43%|████▎     | 6/14 [00:00<00:00, 1571.59it/s]Downloading artifacts:  50%|█████     | 7/14 [00:00<00:00, 102.59it/s] Downloading artifacts:  57%|█████▋    | 8/14 [00:00<00:00, 111.03it/s]Downloading artifacts:  64%|██████▍   | 9/14 [00:00<00:00, 120.25it/s]Downloading artifacts:  71%|███████▏  | 10/14 [00:00<00:00, 129.42it/s]Downloading artifacts:  79%|███████▊  | 11/14 [00:00<00:00, 141.59it/s]Downloading artifacts:  86%|████████▌ | 12/14 [00:00<00:00, 126.53it/s]Downloading artifacts:  93%|█████████▎| 13/14 [00:00<00:00, 123.25it/s]Downloading artifacts:  93%|█████████▎| 13/14 [00:00<00:00, 123.25it/s]Downloading artifacts: 100%|██████████| 14/14 [00:00<00:00, 123.25it/s]Downloading artifacts: 100%|██████████| 14/14 [00:00<00:00, 129.76it/s]
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/mlflow/pyfunc/model.py:186: UserWarning: [31mType hint used in the model's predict function is not supported for MLflow's schema validation. Type hints must be wrapped in list[...] because MLflow assumes the predict method to take multiple input instances. Specify your type hint as `list[list[code_model_ea8a39120d534aa4950ddd7ecf93bdf8.Input] | list[dict] | pandas.core.frame.DataFrame]` for a valid signature. Remove the type hint to disable this warning. To enable validation for the input data, specify input example or model signature when logging the model. [0m
   func_info = _get_func_info_if_type_hint_supported(predict_attr)
-2026-01-04 14:52:52,930 [INFO] Initializing model backend...
-2026-01-04 14:52:52,931 [INFO] Backend: src.inference.backend.Local
-2026-01-04 14:52:52,931 [INFO] Backend: src.inference.backend.Local
-2026-01-04 14:52:52,931 [INFO] Keras backend: tensorflow
-2026-01-04 14:52:52,931 [INFO] Keras backend: tensorflow
-2026-01-04 14:52:53,088 [INFO] Model is ready to receive requests
-2026-01-04 14:52:53,088 [INFO] Model is ready to receive requests
-2026-01-04 14:52:53,089 [INFO] Received prediction request with 3 samples
-2026-01-04 14:52:53,089 [INFO] Transforming payload...
-2026-01-04 14:52:53,112 [INFO] Making a prediction using the transformed payload...
-2026-01-04 14:52:53,117 [INFO] Processing prediction received from the model...
-2026-01-04 14:52:53,145 [INFO] Received prediction request with 4 samples
-2026-01-04 14:52:53,145 [INFO] Transforming payload...
-2026-01-04 14:52:53,165 [INFO] Making a prediction using the transformed payload...
-2026-01-04 14:52:53,165 [INFO] Returning prediction to the client
-[2026-01-04 14:52:53,166] INFO in app: Model xgboost predicted type: <class 'list'>
-2026-01-04 14:52:53,166 [INFO] Model xgboost predicted type: <class 'list'>
-[2026-01-04 14:52:53,166] INFO in app: Predictions list for xgboost has 3 items
-2026-01-04 14:52:53,166 [INFO] Predictions list for xgboost has 3 items
-[2026-01-04 14:52:53,166] INFO in app: First prediction type: <class 'dict'>
-2026-01-04 14:52:53,166 [INFO] First prediction type: <class 'dict'>
-[2026-01-04 14:52:53,166] INFO in app: ✓ Loaded and predicted with xgboost for MXL (3 rows)
-2026-01-04 14:52:53,166 [INFO] ✓ Loaded and predicted with xgboost for MXL (3 rows)
-[2026-01-04 14:52:53,166] INFO in app: Loading model: appliance_mxl_random_forest
-2026-01-04 14:52:53,166 [INFO] Loading model: appliance_mxl_random_forest
-2026-01-04 14:52:53,169 [INFO] Processing prediction received from the model...
-2026-01-04 14:52:53,174 [INFO] Returning prediction to the client
-[2026-01-04 14:52:53,174] INFO in app: Model xgboost predicted type: <class 'list'>
-2026-01-04 14:52:53,174 [INFO] Model xgboost predicted type: <class 'list'>
-[2026-01-04 14:52:53,174] INFO in app: Predictions list for xgboost has 4 items
-2026-01-04 14:52:53,174 [INFO] Predictions list for xgboost has 4 items
-[2026-01-04 14:52:53,174] INFO in app: First prediction type: <class 'dict'>
-2026-01-04 14:52:53,174 [INFO] First prediction type: <class 'dict'>
-[2026-01-04 14:52:53,174] INFO in app: ✓ Loaded and predicted with xgboost for MXR (4 rows)
-2026-01-04 14:52:53,174 [INFO] ✓ Loaded and predicted with xgboost for MXR (4 rows)
-[2026-01-04 14:52:53,174] INFO in app: Loading model: appliance_mxr_random_forest
-2026-01-04 14:52:53,174 [INFO] Loading model: appliance_mxr_random_forest
-Downloading artifacts:   0%|          | 0/13 [00:00<?, ?it/s]Downloading artifacts:   8%|▊         | 1/13 [00:00<00:00, 32017.59it/s]Downloading artifacts:  15%|█▌        | 2/13 [00:00<00:00, 25191.02it/s]Downloading artifacts:  23%|██▎       | 3/13 [00:00<00:00, 15709.00it/s]Downloading artifacts:  31%|███       | 4/13 [00:00<00:00, 258.73it/s]  Downloading artifacts:  38%|███▊      | 5/13 [00:00<00:00, 174.24it/s]Downloading artifacts:  46%|████▌     | 6/13 [00:00<00:00, 147.25it/s]Downloading artifacts:  54%|█████▍    | 7/13 [00:00<00:00, 140.34it/s]Downloading artifacts:  62%|██████▏   | 8/13 [00:00<00:00, 159.48it/s]Downloading artifacts:  69%|██████▉   | 9/13 [00:00<00:00, 108.84it/s]
-Downloading artifacts:   0%|          | 0/13 [00:00<?, ?it/s][A
-Downloading artifacts:   8%|▊         | 1/13 [00:00<00:00, 597.56it/s][A
-Downloading artifacts:  15%|█▌        | 2/13 [00:00<00:00, 725.28it/s][A
-Downloading artifacts:  23%|██▎       | 3/13 [00:00<00:00, 843.87it/s][A
-Downloading artifacts:  31%|███       | 4/13 [00:00<00:00, 1016.12it/s][A
-Downloading artifacts:  38%|███▊      | 5/13 [00:00<00:00, 410.03it/s] [ADownloading artifacts:  77%|███████▋  | 10/13 [00:00<00:00, 100.27it/s]
-Downloading artifacts:  46%|████▌     | 6/13 [00:00<00:00, 357.42it/s][A
-Downloading artifacts:  54%|█████▍    | 7/13 [00:00<00:00, 245.39it/s][A
-Downloading artifacts:  62%|██████▏   | 8/13 [00:00<00:00, 275.74it/s][ADownloading artifacts:  85%|████████▍ | 11/13 [00:00<00:00, 91.88it/s] Downloading artifacts:  85%|████████▍ | 11/13 [00:00<00:00, 91.88it/s]
-Downloading artifacts:  69%|██████▉   | 9/13 [00:00<00:00, 190.53it/s][A
-Downloading artifacts:  77%|███████▋  | 10/13 [00:00<00:00, 134.58it/s][ADownloading artifacts:  92%|█████████▏| 12/13 [00:00<00:00, 91.88it/s]Downloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 91.88it/s]Downloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 71.03it/s]
-2026-01-04 14:52:53,389 [WARNING] Connection pool is full, discarding connection: 127.0.0.1. Connection pool size: 10
-
-Downloading artifacts:  85%|████████▍ | 11/13 [00:00<00:00, 106.13it/s][A
-Downloading artifacts:  85%|████████▍ | 11/13 [00:00<00:00, 106.13it/s][A2026-01-04 14:52:53,400 [WARNING] Connection pool is full, discarding connection: 127.0.0.1. Connection pool size: 10
-/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/mlflow/pyfunc/model.py:186: UserWarning: [31mType hint used in the model's predict function is not supported for MLflow's schema validation. Type hints must be wrapped in list[...] because MLflow assumes the predict method to take multiple input instances. Specify your type hint as `list[list[code_model_4d0e842ded8e4b169f78968d7f83d4e8.Input] | list[dict] | pandas.core.frame.DataFrame]` for a valid signature. Remove the type hint to disable this warning. To enable validation for the input data, specify input example or model signature when logging the model. [0m
+2026-01-05 23:20:21,336 [INFO] Initializing model backend...
+2026-01-05 23:20:21,337 [INFO] Backend: src.inference.backend.Local
+2026-01-05 23:20:21,337 [INFO] Keras backend: tensorflow
+2026-01-05 23:20:21,376 [INFO] Loaded model task type: regressor
+2026-01-05 23:20:21,376 [INFO] Model is ready to receive requests
+[2026-01-05 23:20:21,376] INFO in app: Loading model: appliance_mxl_xgboost_regressor
+2026-01-05 23:20:21,376 [INFO] Loading model: appliance_mxl_xgboost_regressor
+Downloading artifacts:   0%|          | 0/14 [00:00<?, ?it/s]Downloading artifacts:   7%|▋         | 1/14 [00:00<00:00, 35246.25it/s]Downloading artifacts:  14%|█▍        | 2/14 [00:00<00:00, 20919.22it/s]Downloading artifacts:  21%|██▏       | 3/14 [00:00<00:00, 23831.27it/s]Downloading artifacts:  29%|██▊       | 4/14 [00:00<00:00, 26337.86it/s]Downloading artifacts:  36%|███▌      | 5/14 [00:00<00:00, 1648.06it/s] Downloading artifacts:  43%|████▎     | 6/14 [00:00<00:00, 1204.80it/s]Downloading artifacts:  50%|█████     | 7/14 [00:00<00:00, 1025.65it/s]Downloading artifacts:  57%|█████▋    | 8/14 [00:00<00:00, 718.34it/s] Downloading artifacts:  64%|██████▍   | 9/14 [00:00<00:00, 355.58it/s]Downloading artifacts:  71%|███████▏  | 10/14 [00:00<00:00, 340.78it/s]Downloading artifacts:  79%|███████▊  | 11/14 [00:00<00:00, 99.22it/s] Downloading artifacts:  79%|███████▊  | 11/14 [00:00<00:00, 99.22it/s]Downloading artifacts:  86%|████████▌ | 12/14 [00:00<00:00, 99.22it/s]Downloading artifacts:  93%|█████████▎| 13/14 [00:00<00:00, 99.22it/s]Downloading artifacts: 100%|██████████| 14/14 [00:00<00:00, 99.22it/s]Downloading artifacts: 100%|██████████| 14/14 [00:00<00:00, 71.03it/s]
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/mlflow/pyfunc/model.py:186: UserWarning: [31mType hint used in the model's predict function is not supported for MLflow's schema validation. Type hints must be wrapped in list[...] because MLflow assumes the predict method to take multiple input instances. Specify your type hint as `list[list[code_model_bd53ef21c4d74d219c6945f2380f013a.Input] | list[dict] | pandas.core.frame.DataFrame]` for a valid signature. Remove the type hint to disable this warning. To enable validation for the input data, specify input example or model signature when logging the model. [0m
   func_info = _get_func_info_if_type_hint_supported(predict_attr)
-2026-01-04 14:52:53,401 [INFO] Initializing model backend...
-
-Downloading artifacts:  92%|█████████▏| 12/13 [00:00<00:00, 106.13it/s][A2026-01-04 14:52:53,402 [WARNING] Connection pool is full, discarding connection: 127.0.0.1. Connection pool size: 10
-
-Downloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 106.13it/s][ADownloading artifacts: 100%|██████████| 13/13 [00:00<00:00, 112.21it/s]
-2026-01-04 14:52:53,410 [INFO] Backend: src.inference.backend.Local
-2026-01-04 14:52:53,411 [INFO] Keras backend: tensorflow
-/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/mlflow/pyfunc/model.py:186: UserWarning: [31mType hint used in the model's predict function is not supported for MLflow's schema validation. Type hints must be wrapped in list[...] because MLflow assumes the predict method to take multiple input instances. Specify your type hint as `list[list[code_model_ac079050be3c4d769e1cefe5d257e8d6.Input] | list[dict] | pandas.core.frame.DataFrame]` for a valid signature. Remove the type hint to disable this warning. To enable validation for the input data, specify input example or model signature when logging the model. [0m
+2026-01-05 23:20:21,622 [INFO] Initializing model backend...
+2026-01-05 23:20:21,623 [INFO] Backend: src.inference.backend.Local
+2026-01-05 23:20:21,623 [INFO] Keras backend: tensorflow
+2026-01-05 23:20:21,632 [INFO] Loaded model task type: regressor
+2026-01-05 23:20:21,632 [INFO] Model is ready to receive requests
+[2026-01-05 23:20:21,632] INFO in app: Loading model: appliance_mxl_random_forest_regressor
+2026-01-05 23:20:21,632 [INFO] Loading model: appliance_mxl_random_forest_regressor
+Downloading artifacts:   0%|          | 0/14 [00:00<?, ?it/s]Downloading artifacts:   7%|▋         | 1/14 [00:00<00:00, 12228.29it/s]Downloading artifacts:  14%|█▍        | 2/14 [00:00<00:00, 1185.33it/s] Downloading artifacts:  21%|██▏       | 3/14 [00:00<00:00, 501.13it/s] Downloading artifacts:  29%|██▊       | 4/14 [00:00<00:00, 599.36it/s]Downloading artifacts:  36%|███▌      | 5/14 [00:00<00:00, 504.14it/s]Downloading artifacts:  43%|████▎     | 6/14 [00:00<00:00, 558.88it/s]Downloading artifacts:  50%|█████     | 7/14 [00:00<00:00, 291.47it/s]Downloading artifacts:  57%|█████▋    | 8/14 [00:00<00:00, 293.06it/s]Downloading artifacts:  64%|██████▍   | 9/14 [00:00<00:00, 290.47it/s]Downloading artifacts:  71%|███████▏  | 10/14 [00:00<00:00, 253.05it/s]Downloading artifacts:  79%|███████▊  | 11/14 [00:00<00:00, 107.97it/s]Downloading artifacts:  79%|███████▊  | 11/14 [00:00<00:00, 107.97it/s]Downloading artifacts:  86%|████████▌ | 12/14 [00:00<00:00, 107.97it/s]Downloading artifacts:  93%|█████████▎| 13/14 [00:00<00:00, 107.97it/s]Downloading artifacts: 100%|██████████| 14/14 [00:00<00:00, 107.97it/s]Downloading artifacts: 100%|██████████| 14/14 [00:00<00:00, 83.79it/s] 
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/mlflow/pyfunc/model.py:186: UserWarning: [31mType hint used in the model's predict function is not supported for MLflow's schema validation. Type hints must be wrapped in list[...] because MLflow assumes the predict method to take multiple input instances. Specify your type hint as `list[list[code_model_b01f03c369334cecbe5b5a76460a3644.Input] | list[dict] | pandas.core.frame.DataFrame]` for a valid signature. Remove the type hint to disable this warning. To enable validation for the input data, specify input example or model signature when logging the model. [0m
   func_info = _get_func_info_if_type_hint_supported(predict_attr)
-2026-01-04 14:52:53,425 [INFO] Initializing model backend...
-2026-01-04 14:52:53,434 [INFO] Backend: src.inference.backend.Local
-2026-01-04 14:52:53,434 [INFO] Keras backend: tensorflow
-2026-01-04 14:52:53,460 [INFO] Model is ready to receive requests
-2026-01-04 14:52:53,461 [INFO] Received prediction request with 4 samples
-2026-01-04 14:52:53,461 [INFO] Transforming payload...
-2026-01-04 14:52:53,501 [INFO] Model is ready to receive requests
-2026-01-04 14:52:53,505 [INFO] Making a prediction using the transformed payload...
-2026-01-04 14:52:53,506 [INFO] Received prediction request with 3 samples
-2026-01-04 14:52:53,506 [INFO] Transforming payload...
+2026-01-05 23:20:21,862 [INFO] Initializing model backend...
+2026-01-05 23:20:21,863 [INFO] Backend: src.inference.backend.Local
+2026-01-05 23:20:21,863 [INFO] Keras backend: tensorflow
+2026-01-05 23:20:21,890 [INFO] Loaded model task type: regressor
+2026-01-05 23:20:21,890 [INFO] Model is ready to receive requests
+[2026-01-05 23:20:21,892] INFO in app: Predicting for MXR with Umpire logic
+2026-01-05 23:20:21,892 [INFO] Predicting for MXR with Umpire logic
+[2026-01-05 23:20:21,892] INFO in app: Predicting for MXL with Umpire logic
+2026-01-05 23:20:21,893 [INFO] Received prediction request with 4 samples
+2026-01-05 23:20:21,892 [INFO] Predicting for MXL with Umpire logic
+2026-01-05 23:20:21,893 [INFO] Transforming payload...
+2026-01-05 23:20:21,893 [INFO] Received prediction request with 3 samples
+2026-01-05 23:20:21,901 [INFO] Transforming payload...
+2026-01-05 23:20:21,986 [INFO] Making a prediction using the transformed payload...
+2026-01-05 23:20:21,992 [INFO] Making a prediction using the transformed payload...
+2026-01-05 23:20:21,995 [INFO] Processing prediction received from the model...
+2026-01-05 23:20:21,995 [INFO] Processing prediction received from the model...
+2026-01-05 23:20:22,037 [INFO] Returning prediction to the client
+2026-01-05 23:20:22,038 [INFO] Received prediction request with 3 samples
+2026-01-05 23:20:22,038 [INFO] Transforming payload...
+2026-01-05 23:20:22,066 [INFO] Making a prediction using the transformed payload...
 /home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
   warnings.warn(
-2026-01-04 14:52:53,526 [INFO] Making a prediction using the transformed payload...
+2026-01-05 23:20:22,073 [INFO] Returning prediction to the client
+2026-01-05 23:20:22,075 [INFO] Received prediction request with 4 samples
+2026-01-05 23:20:22,078 [INFO] Transforming payload...
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+2026-01-05 23:20:22,101 [INFO] Making a prediction using the transformed payload...
 /home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
   warnings.warn(
 /home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
   warnings.warn(
 /home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
   warnings.warn(
+2026-01-05 23:20:22,195 [INFO] Processing prediction received from the model...
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+2026-01-05 23:20:22,293 [INFO] Processing prediction received from the model...
+2026-01-05 23:20:22,306 [INFO] Returning prediction to the client
+[2026-01-05 23:20:22,306] INFO in app: Loading model: appliance_mxl_bagging_regressor
+2026-01-05 23:20:22,306 [INFO] Loading model: appliance_mxl_bagging_regressor
+[2026-01-05 23:20:22,318] ERROR in app: Failed to load model appliance_mxl_bagging_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_bagging_regressor not found
+2026-01-05 23:20:22,318 [ERROR] Failed to load model appliance_mxl_bagging_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_bagging_regressor not found
+[2026-01-05 23:20:22,319] INFO in app: Loading model: appliance_mxl_extra_trees_regressor
+2026-01-05 23:20:22,319 [INFO] Loading model: appliance_mxl_extra_trees_regressor
+[2026-01-05 23:20:22,325] ERROR in app: Failed to load model appliance_mxl_extra_trees_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_extra_trees_regressor not found
+2026-01-05 23:20:22,325 [ERROR] Failed to load model appliance_mxl_extra_trees_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_extra_trees_regressor not found
+[2026-01-05 23:20:22,326] INFO in app: Loading model: appliance_mxl_gradient_boosting_regressor
+2026-01-05 23:20:22,326 [INFO] Loading model: appliance_mxl_gradient_boosting_regressor
+[2026-01-05 23:20:22,329] ERROR in app: Failed to load model appliance_mxl_gradient_boosting_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_gradient_boosting_regressor not found
+2026-01-05 23:20:22,329 [ERROR] Failed to load model appliance_mxl_gradient_boosting_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_gradient_boosting_regressor not found
+2026-01-05 23:20:22,330 [INFO] Returning prediction to the client
+[2026-01-05 23:20:22,330] INFO in app: Loading model: appliance_mxr_bagging_regressor
+2026-01-05 23:20:22,330 [INFO] Loading model: appliance_mxr_bagging_regressor
+[2026-01-05 23:20:22,333] ERROR in app: Failed to load model appliance_mxr_bagging_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_bagging_regressor not found
+2026-01-05 23:20:22,333 [ERROR] Failed to load model appliance_mxr_bagging_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_bagging_regressor not found
+[2026-01-05 23:20:22,333] INFO in app: Loading model: appliance_mxr_extra_trees_regressor
+2026-01-05 23:20:22,333 [INFO] Loading model: appliance_mxr_extra_trees_regressor
+[2026-01-05 23:20:22,336] ERROR in app: Failed to load model appliance_mxr_extra_trees_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_extra_trees_regressor not found
+2026-01-05 23:20:22,336 [ERROR] Failed to load model appliance_mxr_extra_trees_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_extra_trees_regressor not found
+[2026-01-05 23:20:22,336] INFO in app: Loading model: appliance_mxr_gradient_boosting_regressor
+2026-01-05 23:20:22,336 [INFO] Loading model: appliance_mxr_gradient_boosting_regressor
+[2026-01-05 23:20:22,339] ERROR in app: Failed to load model appliance_mxr_gradient_boosting_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_gradient_boosting_regressor not found
+2026-01-05 23:20:22,339 [ERROR] Failed to load model appliance_mxr_gradient_boosting_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_gradient_boosting_regressor not found
+[2026-01-05 23:20:22,341] INFO in app: Backend is available. Attempting to save 7 results.
+2026-01-05 23:20:22,341 [INFO] Backend is available. Attempting to save 7 results.
+[2026-01-05 23:20:22,341] INFO in app: DEBUG: backend is <src.inference.backend.Local object at 0x7b5bc1bb24e0>
+2026-01-05 23:20:22,341 [INFO] DEBUG: backend is <src.inference.backend.Local object at 0x7b5bc1bb24e0>
+[2026-01-05 23:20:22,341] INFO in app: DEBUG: backend class is <class 'src.inference.backend.Local'>
+2026-01-05 23:20:22,341 [INFO] DEBUG: backend class is <class 'src.inference.backend.Local'>
+[2026-01-05 23:20:22,341] INFO in app: DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+2026-01-05 23:20:22,341 [INFO] DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+[2026-01-05 23:20:22,341] INFO in app: Saving 3 rows for quadrant MXL
+2026-01-05 23:20:22,341 [INFO] Saving 3 rows for quadrant MXL
+[2026-01-05 23:20:22,343] INFO in backend: Storing production data in the database (quadrant: MXL)...
+2026-01-05 23:20:22,343 [INFO] Storing production data in the database (quadrant: MXL)...
+[2026-01-05 23:20:22,343] INFO in backend: Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+2026-01-05 23:20:22,343 [INFO] Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+[2026-01-05 23:20:22,347] INFO in backend: Writing 3 rows to data_mxl
+2026-01-05 23:20:22,347 [INFO] Writing 3 rows to data_mxl
+[2026-01-05 23:20:22,349] INFO in backend: Writing 3 rows to data_all
+2026-01-05 23:20:22,349 [INFO] Writing 3 rows to data_all
+[2026-01-05 23:20:22,351] INFO in backend: Data lineage tables created/verified successfully
+2026-01-05 23:20:22,351 [INFO] Data lineage tables created/verified successfully
+[2026-01-05 23:20:22,354] INFO in backend: Successfully saved data and predictions to database
+2026-01-05 23:20:22,354 [INFO] Successfully saved data and predictions to database
+[2026-01-05 23:20:22,355] INFO in app: Successfully called backend.save for MXL
+2026-01-05 23:20:22,355 [INFO] Successfully called backend.save for MXL
+[2026-01-05 23:20:22,355] INFO in app: DEBUG: backend is <src.inference.backend.Local object at 0x7b5bc1bb24e0>
+2026-01-05 23:20:22,355 [INFO] DEBUG: backend is <src.inference.backend.Local object at 0x7b5bc1bb24e0>
+[2026-01-05 23:20:22,355] INFO in app: DEBUG: backend class is <class 'src.inference.backend.Local'>
+2026-01-05 23:20:22,355 [INFO] DEBUG: backend class is <class 'src.inference.backend.Local'>
+[2026-01-05 23:20:22,355] INFO in app: DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+2026-01-05 23:20:22,355 [INFO] DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+[2026-01-05 23:20:22,356] INFO in app: Saving 4 rows for quadrant MXR
+2026-01-05 23:20:22,356 [INFO] Saving 4 rows for quadrant MXR
+[2026-01-05 23:20:22,357] INFO in backend: Storing production data in the database (quadrant: MXR)...
+2026-01-05 23:20:22,357 [INFO] Storing production data in the database (quadrant: MXR)...
+[2026-01-05 23:20:22,357] INFO in backend: Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+2026-01-05 23:20:22,357 [INFO] Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+[2026-01-05 23:20:22,361] INFO in backend: Writing 4 rows to data_all
+2026-01-05 23:20:22,361 [INFO] Writing 4 rows to data_all
+[2026-01-05 23:20:22,363] INFO in backend: Writing 4 rows to data_mxr
+2026-01-05 23:20:22,363 [INFO] Writing 4 rows to data_mxr
+[2026-01-05 23:20:22,364] INFO in backend: Data lineage tables created/verified successfully
+2026-01-05 23:20:22,364 [INFO] Data lineage tables created/verified successfully
+[2026-01-05 23:20:22,366] INFO in backend: Successfully saved data and predictions to database
+2026-01-05 23:20:22,366 [INFO] Successfully saved data and predictions to database
+[2026-01-05 23:20:22,367] INFO in app: Successfully called backend.save for MXR
+2026-01-05 23:20:22,367 [INFO] Successfully called backend.save for MXR
+127.0.0.1 - - [05/Jan/2026 23:20:22] "POST /api/upload-csv HTTP/1.1" 200 -
+2026-01-05 23:20:22,368 [INFO] 127.0.0.1 - - [05/Jan/2026 23:20:22] "POST /api/upload-csv HTTP/1.1" 200 -
+[2026-01-05 23:21:56,293] INFO in app: Loaded CSV with 32 rows
+2026-01-05 23:21:56,293 [INFO] Loaded CSV with 32 rows
+[2026-01-05 23:21:56,293] INFO in app: CSV columns: ['tooth', 'Global Height', 'Lingual Height', 'Lingual Contour', 'Lingual Undercut', 'Buccal Height', 'Buccal Contour', 'Buccal Undercut']
+2026-01-05 23:21:56,293 [INFO] CSV columns: ['tooth', 'Global Height', 'Lingual Height', 'Lingual Contour', 'Lingual Undercut', 'Buccal Height', 'Buccal Contour', 'Buccal Undercut']
+[2026-01-05 23:21:56,293] INFO in app: Renamed 'tooth' column to 'tooth_label'
+2026-01-05 23:21:56,293 [INFO] Renamed 'tooth' column to 'tooth_label'
+[2026-01-05 23:21:56,294] INFO in app: Renamed columns: {'Global Height': 'global_height_mm', 'Lingual Height': 'lingual_height_mm', 'Lingual Contour': 'lingual_contour_mm', 'Lingual Undercut': 'lingual_undercut_mm', 'Buccal Height': 'buccal_height_mm', 'Buccal Contour': 'buccal_contour_mm', 'Buccal Undercut': 'buccal_undercut_mm'}
+2026-01-05 23:21:56,294 [INFO] Renamed columns: {'Global Height': 'global_height_mm', 'Lingual Height': 'lingual_height_mm', 'Lingual Contour': 'lingual_contour_mm', 'Lingual Undercut': 'lingual_undercut_mm', 'Buccal Height': 'buccal_height_mm', 'Buccal Contour': 'buccal_contour_mm', 'Buccal Undercut': 'buccal_undercut_mm'}
+[2026-01-05 23:21:56,294] INFO in app: Added dummy subject_id column
+2026-01-05 23:21:56,294 [INFO] Added dummy subject_id column
+[2026-01-05 23:21:56,295] INFO in app: Filtered to 7 rows with non-zero measurements
+2026-01-05 23:21:56,295 [INFO] Filtered to 7 rows with non-zero measurements
+[2026-01-05 23:21:56,296] INFO in app: Detected quadrants: ['MXR', 'MXL']
+2026-01-05 23:21:56,296 [INFO] Detected quadrants: ['MXR', 'MXL']
+[2026-01-05 23:21:56,298] INFO in app: Using Umpire ensemble strategy
+2026-01-05 23:21:56,298 [INFO] Using Umpire ensemble strategy
+[2026-01-05 23:21:56,301] INFO in app: Predicting for MXR with Umpire logic
+2026-01-05 23:21:56,301 [INFO] Predicting for MXR with Umpire logic
+[2026-01-05 23:21:56,303] INFO in app: Predicting for MXL with Umpire logic
+2026-01-05 23:21:56,304 [INFO] Received prediction request with 4 samples
+2026-01-05 23:21:56,303 [INFO] Predicting for MXL with Umpire logic
+2026-01-05 23:21:56,304 [INFO] Transforming payload...
+2026-01-05 23:21:56,305 [INFO] Received prediction request with 3 samples
+2026-01-05 23:21:56,310 [INFO] Transforming payload...
+2026-01-05 23:21:56,375 [INFO] Making a prediction using the transformed payload...
+2026-01-05 23:21:56,378 [INFO] Making a prediction using the transformed payload...
+2026-01-05 23:21:56,380 [INFO] Processing prediction received from the model...
+2026-01-05 23:21:56,381 [INFO] Processing prediction received from the model...
+2026-01-05 23:21:56,422 [INFO] Returning prediction to the client
+2026-01-05 23:21:56,423 [INFO] Received prediction request with 3 samples
+2026-01-05 23:21:56,423 [INFO] Transforming payload...
+2026-01-05 23:21:56,461 [INFO] Making a prediction using the transformed payload...
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+2026-01-05 23:21:56,475 [INFO] Returning prediction to the client
+2026-01-05 23:21:56,475 [INFO] Received prediction request with 4 samples
+2026-01-05 23:21:56,475 [INFO] Transforming payload...
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+2026-01-05 23:21:56,508 [INFO] Making a prediction using the transformed payload...
 /home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
   warnings.warn(
 /home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
   warnings.warn(
-2026-01-04 14:52:53,682 [INFO] Processing prediction received from the model...
-2026-01-04 14:52:53,705 [INFO] Processing prediction received from the model...
-2026-01-04 14:52:53,757 [INFO] Returning prediction to the client
-[2026-01-04 14:52:53,758] INFO in app: Model random_forest predicted type: <class 'list'>
-2026-01-04 14:52:53,758 [INFO] Model random_forest predicted type: <class 'list'>
-[2026-01-04 14:52:53,758] INFO in app: Predictions list for random_forest has 4 items
-2026-01-04 14:52:53,758 [INFO] Predictions list for random_forest has 4 items
-[2026-01-04 14:52:53,759] INFO in app: First prediction type: <class 'dict'>
-2026-01-04 14:52:53,759 [INFO] First prediction type: <class 'dict'>
-[2026-01-04 14:52:53,759] INFO in app: ✓ Loaded and predicted with random_forest for MXR (4 rows)
-2026-01-04 14:52:53,759 [INFO] ✓ Loaded and predicted with random_forest for MXR (4 rows)
-2026-01-04 14:52:53,763 [INFO] Returning prediction to the client
-[2026-01-04 14:52:53,764] INFO in app: Model random_forest predicted type: <class 'list'>
-2026-01-04 14:52:53,764 [INFO] Model random_forest predicted type: <class 'list'>
-[2026-01-04 14:52:53,764] INFO in app: Predictions list for random_forest has 3 items
-2026-01-04 14:52:53,764 [INFO] Predictions list for random_forest has 3 items
-[2026-01-04 14:52:53,764] INFO in app: First prediction type: <class 'dict'>
-2026-01-04 14:52:53,764 [INFO] First prediction type: <class 'dict'>
-[2026-01-04 14:52:53,764] INFO in app: ✓ Loaded and predicted with random_forest for MXL (3 rows)
-2026-01-04 14:52:53,764 [INFO] ✓ Loaded and predicted with random_forest for MXL (3 rows)
-[2026-01-04 14:52:53,768] INFO in app: Backend is available. Attempting to save 7 results.
-2026-01-04 14:52:53,768 [INFO] Backend is available. Attempting to save 7 results.
-[2026-01-04 14:52:53,769] INFO in app: DEBUG: backend is <src.inference.backend.Local object at 0x760b6d103380>
-2026-01-04 14:52:53,769 [INFO] DEBUG: backend is <src.inference.backend.Local object at 0x760b6d103380>
-[2026-01-04 14:52:53,769] INFO in app: DEBUG: backend class is <class 'src.inference.backend.Local'>
-2026-01-04 14:52:53,769 [INFO] DEBUG: backend class is <class 'src.inference.backend.Local'>
-[2026-01-04 14:52:53,769] INFO in app: DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
-2026-01-04 14:52:53,769 [INFO] DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
-[2026-01-04 14:52:53,769] INFO in app: Saving 4 rows for quadrant MXR
-2026-01-04 14:52:53,769 [INFO] Saving 4 rows for quadrant MXR
-[2026-01-04 14:52:53,771] INFO in backend: Storing production data in the database (quadrant: MXR)...
-2026-01-04 14:52:53,771 [INFO] Storing production data in the database (quadrant: MXR)...
-[2026-01-04 14:52:53,772] INFO in backend: Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
-2026-01-04 14:52:53,772 [INFO] Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
-[2026-01-04 14:52:53,775] INFO in backend: Writing 4 rows to data_all
-2026-01-04 14:52:53,775 [INFO] Writing 4 rows to data_all
-[2026-01-04 14:52:53,777] INFO in backend: Writing 4 rows to data_mxr
-2026-01-04 14:52:53,777 [INFO] Writing 4 rows to data_mxr
-[2026-01-04 14:52:53,780] INFO in backend: Data lineage tables created/verified successfully
-2026-01-04 14:52:53,780 [INFO] Data lineage tables created/verified successfully
-[2026-01-04 14:52:53,784] INFO in backend: Successfully saved data and predictions to database
-2026-01-04 14:52:53,784 [INFO] Successfully saved data and predictions to database
-[2026-01-04 14:52:53,785] INFO in app: Successfully called backend.save for MXR
-2026-01-04 14:52:53,785 [INFO] Successfully called backend.save for MXR
-[2026-01-04 14:52:53,785] INFO in app: DEBUG: backend is <src.inference.backend.Local object at 0x760b6d103380>
-2026-01-04 14:52:53,785 [INFO] DEBUG: backend is <src.inference.backend.Local object at 0x760b6d103380>
-[2026-01-04 14:52:53,785] INFO in app: DEBUG: backend class is <class 'src.inference.backend.Local'>
-2026-01-04 14:52:53,785 [INFO] DEBUG: backend class is <class 'src.inference.backend.Local'>
-[2026-01-04 14:52:53,786] INFO in app: DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
-2026-01-04 14:52:53,786 [INFO] DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
-[2026-01-04 14:52:53,786] INFO in app: Saving 3 rows for quadrant MXL
-2026-01-04 14:52:53,786 [INFO] Saving 3 rows for quadrant MXL
-[2026-01-04 14:52:53,788] INFO in backend: Storing production data in the database (quadrant: MXL)...
-2026-01-04 14:52:53,788 [INFO] Storing production data in the database (quadrant: MXL)...
-[2026-01-04 14:52:53,788] INFO in backend: Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
-2026-01-04 14:52:53,788 [INFO] Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
-[2026-01-04 14:52:53,793] INFO in backend: Writing 3 rows to data_all
-2026-01-04 14:52:53,793 [INFO] Writing 3 rows to data_all
-[2026-01-04 14:52:53,795] INFO in backend: Writing 3 rows to data_mxl
-2026-01-04 14:52:53,795 [INFO] Writing 3 rows to data_mxl
-[2026-01-04 14:52:53,797] INFO in backend: Data lineage tables created/verified successfully
-2026-01-04 14:52:53,797 [INFO] Data lineage tables created/verified successfully
-[2026-01-04 14:52:53,799] INFO in backend: Successfully saved data and predictions to database
-2026-01-04 14:52:53,799 [INFO] Successfully saved data and predictions to database
-[2026-01-04 14:52:53,799] INFO in app: Successfully called backend.save for MXL
-2026-01-04 14:52:53,799 [INFO] Successfully called backend.save for MXL
-127.0.0.1 - - [04/Jan/2026 14:52:53] "POST /api/upload-csv HTTP/1.1" 200 -
-2026-01-04 14:52:53,801 [INFO] 127.0.0.1 - - [04/Jan/2026 14:52:53] "POST /api/upload-csv HTTP/1.1" 200 -
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+2026-01-05 23:21:56,663 [INFO] Processing prediction received from the model...
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+2026-01-05 23:21:56,734 [INFO] Processing prediction received from the model...
+2026-01-05 23:21:56,746 [INFO] Returning prediction to the client
+[2026-01-05 23:21:56,747] INFO in app: Loading model: appliance_mxl_bagging_regressor
+2026-01-05 23:21:56,747 [INFO] Loading model: appliance_mxl_bagging_regressor
+[2026-01-05 23:21:56,753] ERROR in app: Failed to load model appliance_mxl_bagging_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_bagging_regressor not found
+2026-01-05 23:21:56,753 [ERROR] Failed to load model appliance_mxl_bagging_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_bagging_regressor not found
+[2026-01-05 23:21:56,753] INFO in app: Loading model: appliance_mxl_extra_trees_regressor
+2026-01-05 23:21:56,753 [INFO] Loading model: appliance_mxl_extra_trees_regressor
+[2026-01-05 23:21:56,756] ERROR in app: Failed to load model appliance_mxl_extra_trees_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_extra_trees_regressor not found
+2026-01-05 23:21:56,756 [ERROR] Failed to load model appliance_mxl_extra_trees_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_extra_trees_regressor not found
+[2026-01-05 23:21:56,756] INFO in app: Loading model: appliance_mxl_gradient_boosting_regressor
+2026-01-05 23:21:56,756 [INFO] Loading model: appliance_mxl_gradient_boosting_regressor
+2026-01-05 23:21:56,758 [INFO] Returning prediction to the client
+[2026-01-05 23:21:56,759] INFO in app: Loading model: appliance_mxr_bagging_regressor
+2026-01-05 23:21:56,759 [INFO] Loading model: appliance_mxr_bagging_regressor
+[2026-01-05 23:21:56,761] ERROR in app: Failed to load model appliance_mxl_gradient_boosting_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_gradient_boosting_regressor not found
+2026-01-05 23:21:56,761 [ERROR] Failed to load model appliance_mxl_gradient_boosting_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_gradient_boosting_regressor not found
+[2026-01-05 23:21:56,762] ERROR in app: Failed to load model appliance_mxr_bagging_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_bagging_regressor not found
+2026-01-05 23:21:56,762 [ERROR] Failed to load model appliance_mxr_bagging_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_bagging_regressor not found
+[2026-01-05 23:21:56,762] INFO in app: Loading model: appliance_mxr_extra_trees_regressor
+2026-01-05 23:21:56,762 [INFO] Loading model: appliance_mxr_extra_trees_regressor
+[2026-01-05 23:21:56,764] ERROR in app: Failed to load model appliance_mxr_extra_trees_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_extra_trees_regressor not found
+2026-01-05 23:21:56,764 [ERROR] Failed to load model appliance_mxr_extra_trees_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_extra_trees_regressor not found
+[2026-01-05 23:21:56,764] INFO in app: Loading model: appliance_mxr_gradient_boosting_regressor
+2026-01-05 23:21:56,764 [INFO] Loading model: appliance_mxr_gradient_boosting_regressor
+[2026-01-05 23:21:56,767] ERROR in app: Failed to load model appliance_mxr_gradient_boosting_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_gradient_boosting_regressor not found
+2026-01-05 23:21:56,767 [ERROR] Failed to load model appliance_mxr_gradient_boosting_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_gradient_boosting_regressor not found
+[2026-01-05 23:21:56,768] INFO in app: Backend is available. Attempting to save 7 results.
+2026-01-05 23:21:56,768 [INFO] Backend is available. Attempting to save 7 results.
+[2026-01-05 23:21:56,768] INFO in app: DEBUG: backend is <src.inference.backend.Local object at 0x7b5bc1bb24e0>
+2026-01-05 23:21:56,768 [INFO] DEBUG: backend is <src.inference.backend.Local object at 0x7b5bc1bb24e0>
+[2026-01-05 23:21:56,768] INFO in app: DEBUG: backend class is <class 'src.inference.backend.Local'>
+2026-01-05 23:21:56,768 [INFO] DEBUG: backend class is <class 'src.inference.backend.Local'>
+[2026-01-05 23:21:56,768] INFO in app: DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+2026-01-05 23:21:56,768 [INFO] DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+[2026-01-05 23:21:56,768] INFO in app: Saving 3 rows for quadrant MXL
+2026-01-05 23:21:56,768 [INFO] Saving 3 rows for quadrant MXL
+[2026-01-05 23:21:56,769] INFO in backend: Storing production data in the database (quadrant: MXL)...
+2026-01-05 23:21:56,769 [INFO] Storing production data in the database (quadrant: MXL)...
+[2026-01-05 23:21:56,769] INFO in backend: Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+2026-01-05 23:21:56,769 [INFO] Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+[2026-01-05 23:21:56,771] INFO in backend: Writing 3 rows to data_mxl
+2026-01-05 23:21:56,771 [INFO] Writing 3 rows to data_mxl
+[2026-01-05 23:21:56,772] INFO in backend: Writing 3 rows to data_all
+2026-01-05 23:21:56,772 [INFO] Writing 3 rows to data_all
+[2026-01-05 23:21:56,773] INFO in backend: Data lineage tables created/verified successfully
+2026-01-05 23:21:56,773 [INFO] Data lineage tables created/verified successfully
+[2026-01-05 23:21:56,774] INFO in backend: Successfully saved data and predictions to database
+2026-01-05 23:21:56,774 [INFO] Successfully saved data and predictions to database
+[2026-01-05 23:21:56,775] INFO in app: Successfully called backend.save for MXL
+2026-01-05 23:21:56,775 [INFO] Successfully called backend.save for MXL
+[2026-01-05 23:21:56,775] INFO in app: DEBUG: backend is <src.inference.backend.Local object at 0x7b5bc1bb24e0>
+2026-01-05 23:21:56,775 [INFO] DEBUG: backend is <src.inference.backend.Local object at 0x7b5bc1bb24e0>
+[2026-01-05 23:21:56,775] INFO in app: DEBUG: backend class is <class 'src.inference.backend.Local'>
+2026-01-05 23:21:56,775 [INFO] DEBUG: backend class is <class 'src.inference.backend.Local'>
+[2026-01-05 23:21:56,775] INFO in app: DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+2026-01-05 23:21:56,775 [INFO] DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+[2026-01-05 23:21:56,775] INFO in app: Saving 4 rows for quadrant MXR
+2026-01-05 23:21:56,775 [INFO] Saving 4 rows for quadrant MXR
+[2026-01-05 23:21:56,775] INFO in backend: Storing production data in the database (quadrant: MXR)...
+2026-01-05 23:21:56,775 [INFO] Storing production data in the database (quadrant: MXR)...
+[2026-01-05 23:21:56,775] INFO in backend: Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+2026-01-05 23:21:56,775 [INFO] Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+[2026-01-05 23:21:56,776] INFO in backend: Writing 4 rows to data_all
+2026-01-05 23:21:56,776 [INFO] Writing 4 rows to data_all
+[2026-01-05 23:21:56,778] INFO in backend: Writing 4 rows to data_mxr
+2026-01-05 23:21:56,778 [INFO] Writing 4 rows to data_mxr
+[2026-01-05 23:21:56,779] INFO in backend: Data lineage tables created/verified successfully
+2026-01-05 23:21:56,779 [INFO] Data lineage tables created/verified successfully
+[2026-01-05 23:21:56,780] INFO in backend: Successfully saved data and predictions to database
+2026-01-05 23:21:56,780 [INFO] Successfully saved data and predictions to database
+[2026-01-05 23:21:56,781] INFO in app: Successfully called backend.save for MXR
+2026-01-05 23:21:56,781 [INFO] Successfully called backend.save for MXR
+192.168.18.139 - - [05/Jan/2026 23:21:56] "POST /api/upload-csv HTTP/1.1" 200 -
+2026-01-05 23:21:56,781 [INFO] 192.168.18.139 - - [05/Jan/2026 23:21:56] "POST /api/upload-csv HTTP/1.1" 200 -
+[2026-01-05 23:22:20,669] INFO in app: Loaded CSV with 32 rows
+2026-01-05 23:22:20,669 [INFO] Loaded CSV with 32 rows
+[2026-01-05 23:22:20,670] INFO in app: CSV columns: ['tooth', 'Global Height', 'Lingual Height', 'Lingual Contour', 'Lingual Undercut', 'Buccal Height', 'Buccal Contour', 'Buccal Undercut']
+2026-01-05 23:22:20,670 [INFO] CSV columns: ['tooth', 'Global Height', 'Lingual Height', 'Lingual Contour', 'Lingual Undercut', 'Buccal Height', 'Buccal Contour', 'Buccal Undercut']
+[2026-01-05 23:22:20,671] INFO in app: Renamed 'tooth' column to 'tooth_label'
+2026-01-05 23:22:20,671 [INFO] Renamed 'tooth' column to 'tooth_label'
+[2026-01-05 23:22:20,672] INFO in app: Renamed columns: {'Global Height': 'global_height_mm', 'Lingual Height': 'lingual_height_mm', 'Lingual Contour': 'lingual_contour_mm', 'Lingual Undercut': 'lingual_undercut_mm', 'Buccal Height': 'buccal_height_mm', 'Buccal Contour': 'buccal_contour_mm', 'Buccal Undercut': 'buccal_undercut_mm'}
+2026-01-05 23:22:20,672 [INFO] Renamed columns: {'Global Height': 'global_height_mm', 'Lingual Height': 'lingual_height_mm', 'Lingual Contour': 'lingual_contour_mm', 'Lingual Undercut': 'lingual_undercut_mm', 'Buccal Height': 'buccal_height_mm', 'Buccal Contour': 'buccal_contour_mm', 'Buccal Undercut': 'buccal_undercut_mm'}
+[2026-01-05 23:22:20,674] INFO in app: Added dummy subject_id column
+2026-01-05 23:22:20,674 [INFO] Added dummy subject_id column
+[2026-01-05 23:22:20,677] INFO in app: Filtered to 7 rows with non-zero measurements
+2026-01-05 23:22:20,677 [INFO] Filtered to 7 rows with non-zero measurements
+[2026-01-05 23:22:20,678] INFO in app: Detected quadrants: ['MXR', 'MXL']
+2026-01-05 23:22:20,678 [INFO] Detected quadrants: ['MXR', 'MXL']
+[2026-01-05 23:22:20,680] INFO in app: Using Umpire ensemble strategy
+2026-01-05 23:22:20,680 [INFO] Using Umpire ensemble strategy
+[2026-01-05 23:22:20,683] INFO in app: Predicting for MXR with Umpire logic
+2026-01-05 23:22:20,683 [INFO] Predicting for MXR with Umpire logic
+[2026-01-05 23:22:20,685] INFO in app: Predicting for MXL with Umpire logic
+2026-01-05 23:22:20,687 [INFO] Received prediction request with 4 samples
+2026-01-05 23:22:20,687 [INFO] Transforming payload...
+2026-01-05 23:22:20,685 [INFO] Predicting for MXL with Umpire logic
+2026-01-05 23:22:20,698 [INFO] Received prediction request with 3 samples
+2026-01-05 23:22:20,699 [INFO] Transforming payload...
+2026-01-05 23:22:20,742 [INFO] Making a prediction using the transformed payload...
+2026-01-05 23:22:20,747 [INFO] Making a prediction using the transformed payload...
+2026-01-05 23:22:20,750 [INFO] Processing prediction received from the model...
+2026-01-05 23:22:20,752 [INFO] Processing prediction received from the model...
+2026-01-05 23:22:20,794 [INFO] Returning prediction to the client
+2026-01-05 23:22:20,794 [INFO] Received prediction request with 4 samples
+2026-01-05 23:22:20,795 [INFO] Transforming payload...
+2026-01-05 23:22:20,822 [INFO] Making a prediction using the transformed payload...
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+2026-01-05 23:22:20,834 [INFO] Returning prediction to the client
+2026-01-05 23:22:20,834 [INFO] Received prediction request with 3 samples
+2026-01-05 23:22:20,835 [INFO] Transforming payload...
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+2026-01-05 23:22:20,855 [INFO] Making a prediction using the transformed payload...
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+2026-01-05 23:22:20,920 [INFO] Processing prediction received from the model...
+/home/faizan/Development/Dentist_Appliance_ML/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestRegressor was fitted with feature names
+  warnings.warn(
+2026-01-05 23:22:21,045 [INFO] Processing prediction received from the model...
+2026-01-05 23:22:21,058 [INFO] Returning prediction to the client
+[2026-01-05 23:22:21,058] INFO in app: Loading model: appliance_mxr_bagging_regressor
+2026-01-05 23:22:21,058 [INFO] Loading model: appliance_mxr_bagging_regressor
+[2026-01-05 23:22:21,077] ERROR in app: Failed to load model appliance_mxr_bagging_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_bagging_regressor not found
+2026-01-05 23:22:21,077 [ERROR] Failed to load model appliance_mxr_bagging_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_bagging_regressor not found
+[2026-01-05 23:22:21,078] INFO in app: Loading model: appliance_mxr_extra_trees_regressor
+2026-01-05 23:22:21,078 [INFO] Loading model: appliance_mxr_extra_trees_regressor
+2026-01-05 23:22:21,085 [INFO] Returning prediction to the client
+[2026-01-05 23:22:21,086] INFO in app: Loading model: appliance_mxl_bagging_regressor
+2026-01-05 23:22:21,086 [INFO] Loading model: appliance_mxl_bagging_regressor
+[2026-01-05 23:22:21,095] ERROR in app: Failed to load model appliance_mxr_extra_trees_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_extra_trees_regressor not found
+2026-01-05 23:22:21,095 [ERROR] Failed to load model appliance_mxr_extra_trees_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_extra_trees_regressor not found
+[2026-01-05 23:22:21,096] INFO in app: Loading model: appliance_mxr_gradient_boosting_regressor
+2026-01-05 23:22:21,096 [INFO] Loading model: appliance_mxr_gradient_boosting_regressor
+[2026-01-05 23:22:21,103] ERROR in app: Failed to load model appliance_mxl_bagging_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_bagging_regressor not found
+2026-01-05 23:22:21,103 [ERROR] Failed to load model appliance_mxl_bagging_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_bagging_regressor not found
+[2026-01-05 23:22:21,104] INFO in app: Loading model: appliance_mxl_extra_trees_regressor
+2026-01-05 23:22:21,104 [INFO] Loading model: appliance_mxl_extra_trees_regressor
+[2026-01-05 23:22:21,110] ERROR in app: Failed to load model appliance_mxr_gradient_boosting_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_gradient_boosting_regressor not found
+2026-01-05 23:22:21,110 [ERROR] Failed to load model appliance_mxr_gradient_boosting_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxr_gradient_boosting_regressor not found
+[2026-01-05 23:22:21,113] ERROR in app: Failed to load model appliance_mxl_extra_trees_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_extra_trees_regressor not found
+2026-01-05 23:22:21,113 [ERROR] Failed to load model appliance_mxl_extra_trees_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_extra_trees_regressor not found
+[2026-01-05 23:22:21,114] INFO in app: Loading model: appliance_mxl_gradient_boosting_regressor
+2026-01-05 23:22:21,114 [INFO] Loading model: appliance_mxl_gradient_boosting_regressor
+[2026-01-05 23:22:21,119] ERROR in app: Failed to load model appliance_mxl_gradient_boosting_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_gradient_boosting_regressor not found
+2026-01-05 23:22:21,119 [ERROR] Failed to load model appliance_mxl_gradient_boosting_regressor: RESOURCE_DOES_NOT_EXIST: Registered Model with name=appliance_mxl_gradient_boosting_regressor not found
+[2026-01-05 23:22:21,121] INFO in app: Backend is available. Attempting to save 7 results.
+2026-01-05 23:22:21,121 [INFO] Backend is available. Attempting to save 7 results.
+[2026-01-05 23:22:21,121] INFO in app: DEBUG: backend is <src.inference.backend.Local object at 0x7b5bc1bb24e0>
+2026-01-05 23:22:21,121 [INFO] DEBUG: backend is <src.inference.backend.Local object at 0x7b5bc1bb24e0>
+[2026-01-05 23:22:21,121] INFO in app: DEBUG: backend class is <class 'src.inference.backend.Local'>
+2026-01-05 23:22:21,121 [INFO] DEBUG: backend class is <class 'src.inference.backend.Local'>
+[2026-01-05 23:22:21,121] INFO in app: DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+2026-01-05 23:22:21,121 [INFO] DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+[2026-01-05 23:22:21,121] INFO in app: Saving 4 rows for quadrant MXR
+2026-01-05 23:22:21,121 [INFO] Saving 4 rows for quadrant MXR
+[2026-01-05 23:22:21,122] INFO in backend: Storing production data in the database (quadrant: MXR)...
+2026-01-05 23:22:21,122 [INFO] Storing production data in the database (quadrant: MXR)...
+[2026-01-05 23:22:21,122] INFO in backend: Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+2026-01-05 23:22:21,122 [INFO] Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+[2026-01-05 23:22:21,124] INFO in backend: Writing 4 rows to data_all
+2026-01-05 23:22:21,124 [INFO] Writing 4 rows to data_all
+[2026-01-05 23:22:21,126] INFO in backend: Writing 4 rows to data_mxr
+2026-01-05 23:22:21,126 [INFO] Writing 4 rows to data_mxr
+[2026-01-05 23:22:21,128] INFO in backend: Data lineage tables created/verified successfully
+2026-01-05 23:22:21,128 [INFO] Data lineage tables created/verified successfully
+[2026-01-05 23:22:21,131] INFO in backend: Successfully saved data and predictions to database
+2026-01-05 23:22:21,131 [INFO] Successfully saved data and predictions to database
+[2026-01-05 23:22:21,132] INFO in app: Successfully called backend.save for MXR
+2026-01-05 23:22:21,132 [INFO] Successfully called backend.save for MXR
+[2026-01-05 23:22:21,132] INFO in app: DEBUG: backend is <src.inference.backend.Local object at 0x7b5bc1bb24e0>
+2026-01-05 23:22:21,132 [INFO] DEBUG: backend is <src.inference.backend.Local object at 0x7b5bc1bb24e0>
+[2026-01-05 23:22:21,132] INFO in app: DEBUG: backend class is <class 'src.inference.backend.Local'>
+2026-01-05 23:22:21,132 [INFO] DEBUG: backend class is <class 'src.inference.backend.Local'>
+[2026-01-05 23:22:21,132] INFO in app: DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+2026-01-05 23:22:21,132 [INFO] DEBUG: backend file is /home/faizan/Development/Dentist_Appliance_ML/src/inference/backend.py
+[2026-01-05 23:22:21,132] INFO in app: Saving 3 rows for quadrant MXL
+2026-01-05 23:22:21,132 [INFO] Saving 3 rows for quadrant MXL
+[2026-01-05 23:22:21,133] INFO in backend: Storing production data in the database (quadrant: MXL)...
+2026-01-05 23:22:21,133 [INFO] Storing production data in the database (quadrant: MXL)...
+[2026-01-05 23:22:21,134] INFO in backend: Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+2026-01-05 23:22:21,134 [INFO] Using database at: /home/faizan/Development/Dentist_Appliance_ML/data/appliance.db
+[2026-01-05 23:22:21,140] INFO in backend: Writing 3 rows to data_mxl
+2026-01-05 23:22:21,140 [INFO] Writing 3 rows to data_mxl
+[2026-01-05 23:22:21,142] INFO in backend: Writing 3 rows to data_all
+2026-01-05 23:22:21,142 [INFO] Writing 3 rows to data_all
+[2026-01-05 23:22:21,145] INFO in backend: Data lineage tables created/verified successfully
+2026-01-05 23:22:21,145 [INFO] Data lineage tables created/verified successfully
+[2026-01-05 23:22:21,147] INFO in backend: Successfully saved data and predictions to database
+2026-01-05 23:22:21,147 [INFO] Successfully saved data and predictions to database
+[2026-01-05 23:22:21,147] INFO in app: Successfully called backend.save for MXL
+2026-01-05 23:22:21,147 [INFO] Successfully called backend.save for MXL
+192.168.18.139 - - [05/Jan/2026 23:22:21] "POST /api/upload-csv HTTP/1.1" 200 -
+2026-01-05 23:22:21,149 [INFO] 192.168.18.139 - - [05/Jan/2026 23:22:21] "POST /api/upload-csv HTTP/1.1" 200 -
