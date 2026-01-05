@@ -1,6 +1,10 @@
 set dotenv-load
 set positional-arguments
 
+# Retrain all 16 models (4 Quadrants x 2 Types x 2 Tasks)
+retrain-all:
+    bash retrain_all.sh
+
 KERAS_BACKEND := env("KERAS_BACKEND", "tensorflow")
 MLFLOW_TRACKING_URI := env("MLFLOW_TRACKING_URI", "http://127.0.0.1:5000")
 ENDPOINT_NAME := env("ENDPOINT_NAME", "Dental_Appliance")
@@ -82,20 +86,20 @@ test:
 
 # Train MDR quadrant model
 [group('training')]
-@train-mdr model-type='xgboost':
+@train-mdr model-type='xgboost' args='':
     uv run src/pipelines/training.py run \
         --model-type {{model-type}} \
         --quadrant MDR \
-        --dataset data/raw/MDR_full_with_zero.csv \
+        --dataset data/raw/MDR_full_with_zero.csv {{args}} \
         --with retry
 
 # Train MDL quadrant model
 [group('training')]
-@train-mdl model-type='xgboost':
+@train-mdl model-type='xgboost' args='':
     uv run src/pipelines/training.py run \
         --model-type {{model-type}} \
         --quadrant MDL \
-        --dataset data/raw/MDL_full_with_zero.csv \
+        --dataset data/raw/MDL_full_with_zero.csv {{args}} \
         --with retry
 
 # Train all quadrants individually
@@ -126,20 +130,20 @@ test:
 
 # Train MDR quadrant with Random Forest
 [group('training')]
-@train-mdr-rf:
+@train-mdr-rf args='':
     uv run src/pipelines/training.py run \
         --model-type random_forest \
         --quadrant MDR \
-        --dataset data/raw/MDR_full_with_zero.csv \
+        --dataset data/raw/MDR_full_with_zero.csv {{args}} \
         --with retry
 
 # Train MDL quadrant with Random Forest
 [group('training')]
-@train-mdl-rf:
+@train-mdl-rf args='':
     uv run src/pipelines/training.py run \
         --model-type random_forest \
         --quadrant MDL \
-        --dataset data/raw/MDL_full_with_zero.csv \
+        --dataset data/raw/MDL_full_with_zero.csv {{args}} \
         --with retry
 
 # Train all quadrants with Random Forest
@@ -154,42 +158,42 @@ test:
 
 # Train MXL quadrant with Random Forest Classifier
 [group('training')]
-@train-mxl-rf-clf:
+@train-mxl-rf-clf args='':
     uv run src/pipelines/training.py run \
         --model-type random_forest \
         --task-type classifier \
         --quadrant MXL \
-        --dataset data/raw/MXL_full_with_zeor.csv \
+        --dataset data/raw/MXL_full_with_zeor.csv {{args}} \
         --with retry
 
 # Train MXR quadrant with Random Forest Classifier
 [group('training')]
-@train-mxr-rf-clf:
+@train-mxr-rf-clf args='':
     uv run src/pipelines/training.py run \
         --model-type random_forest \
         --task-type classifier \
         --quadrant MXR \
-        --dataset data/raw/MXR_full_with_zeor.csv \
+        --dataset data/raw/MXR_full_with_zeor.csv {{args}} \
         --with retry
 
 # Train MDR quadrant with Random Forest Classifier
 [group('training')]
-@train-mdr-rf-clf:
+@train-mdr-rf-clf args='':
     uv run src/pipelines/training.py run \
         --model-type random_forest \
         --task-type classifier \
         --quadrant MDR \
-        --dataset data/raw/MDR_full_with_zero.csv \
+        --dataset data/raw/MDR_full_with_zero.csv {{args}} \
         --with retry
 
 # Train MDL quadrant with Random Forest Classifier
 [group('training')]
-@train-mdl-rf-clf:
+@train-mdl-rf-clf args='':
     uv run src/pipelines/training.py run \
         --model-type random_forest \
         --task-type classifier \
         --quadrant MDL \
-        --dataset data/raw/MDL_full_with_zero.csv \
+        --dataset data/raw/MDL_full_with_zero.csv {{args}} \
         --with retry
 
 # Train all quadrants with Random Forest Classifier
@@ -202,42 +206,42 @@ test:
 
 # Train MXL quadrant with Gradient Boosting Classifier
 [group('training')]
-@train-mxl-gb-clf:
+@train-mxl-gb-clf args='':
     uv run src/pipelines/training.py run \
         --model-type gradient_boosting \
         --task-type classifier \
         --quadrant MXL \
-        --dataset data/raw/MXL_full_with_zeor.csv \
+        --dataset data/raw/MXL_full_with_zeor.csv {{args}} \
         --with retry
 
 # Train MXR quadrant with Gradient Boosting Classifier
 [group('training')]
-@train-mxr-gb-clf:
+@train-mxr-gb-clf args='':
     uv run src/pipelines/training.py run \
         --model-type gradient_boosting \
         --task-type classifier \
         --quadrant MXR \
-        --dataset data/raw/MXR_full_with_zeor.csv \
+        --dataset data/raw/MXR_full_with_zeor.csv {{args}} \
         --with retry
 
 # Train MDR quadrant with Gradient Boosting Classifier
 [group('training')]
-@train-mdr-gb-clf:
+@train-mdr-gb-clf args='':
     uv run src/pipelines/training.py run \
         --model-type gradient_boosting \
         --task-type classifier \
         --quadrant MDR \
-        --dataset data/raw/MDR_full_with_zero.csv \
+        --dataset data/raw/MDR_full_with_zero.csv {{args}} \
         --with retry
 
 # Train MDL quadrant with Gradient Boosting Classifier
 [group('training')]
-@train-mdl-gb-clf:
+@train-mdl-gb-clf args='':
     uv run src/pipelines/training.py run \
         --model-type gradient_boosting \
         --task-type classifier \
         --quadrant MDL \
-        --dataset data/raw/MDL_full_with_zero.csv \
+        --dataset data/raw/MDL_full_with_zero.csv {{args}} \
         --with retry
 
 # Train all quadrants with Gradient Boosting Classifier
@@ -247,6 +251,56 @@ test:
     just train-mxr-gb-clf
     just train-mdr-gb-clf
     just train-mdl-gb-clf
+
+# ========== XGBOOST CLASSIFIER MODELS ==========
+
+# Train MXL quadrant with XGBoost Classifier
+[group('training')]
+@train-mxl-xg-clf args='':
+    uv run src/pipelines/training.py run \
+        --model-type xgboost \
+        --task-type classifier \
+        --quadrant MXL \
+        --dataset data/raw/MXL_full_with_zeor.csv {{args}} \
+        --with retry
+
+# Train MXR quadrant with XGBoost Classifier
+[group('training')]
+@train-mxr-xg-clf args='':
+    uv run src/pipelines/training.py run \
+        --model-type xgboost \
+        --task-type classifier \
+        --quadrant MXR \
+        --dataset data/raw/MXR_full_with_zeor.csv {{args}} \
+        --with retry
+
+# Train MDR quadrant with XGBoost Classifier
+[group('training')]
+@train-mdr-xg-clf args='':
+    uv run src/pipelines/training.py run \
+        --model-type xgboost \
+        --task-type classifier \
+        --quadrant MDR \
+        --dataset data/raw/MDR_full_with_zero.csv {{args}} \
+        --with retry
+
+# Train MDL quadrant with XGBoost Classifier
+[group('training')]
+@train-mdl-xg-clf args='':
+    uv run src/pipelines/training.py run \
+        --model-type xgboost \
+        --task-type classifier \
+        --quadrant MDL \
+        --dataset data/raw/MDL_full_with_zero.csv {{args}} \
+        --with retry
+
+# Train all quadrants with XGBoost Classifier
+[group('training')]
+@train-all-quadrants-xg-clf:
+    just train-mxl-xg-clf
+    just train-mxr-xg-clf
+    just train-mdr-xg-clf
+    just train-mdl-xg-clf
 
 # Test inference with registered model
 [group('inference')]

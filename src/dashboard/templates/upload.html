@@ -267,6 +267,7 @@
                                         <th style="padding: 10px; text-align: left;">XGBoost</th>
                                         <th style="padding: 10px; text-align: left;">Random Forest</th>
                                         <th style="padding: 10px; text-align: left;">Ensemble (Avg)</th>
+                                        <th style="padding: 10px; text-align: left;">Confidence</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -293,6 +294,9 @@
                                                      U:${r.prediction.undercut.toFixed(3)}<br>
                                                      T:${r.prediction.thickness.toFixed(1)}<br>
                                                      E:${r.prediction.embrasure}` : 'Error'}
+                                            </td>
+                                            <td style="padding: 10px; font-size: 0.85em; font-weight: bold; color: ${r.prediction?.confidence > 0.8 ? '#28a745' : r.prediction?.confidence > 0.6 ? '#ffc107' : '#dc3545'}">
+                                                ${r.prediction?.confidence ? (r.prediction.confidence * 100).toFixed(1) + '%' : 'N/A'}
                                             </td>
                                         </tr>
                                     `).join('')}

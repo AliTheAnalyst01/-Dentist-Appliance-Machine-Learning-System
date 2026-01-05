@@ -1,10 +1,13 @@
 import os
 import sys
 import time
+import json
 from pathlib import Path
 
 import pandas as pd
 import numpy as np
+import matplotlib
+matplotlib.use('Agg')
 
 # Add project root to Python path for Metaflow tasks
 project_root = Path(__file__).parent.parent.parent
@@ -116,6 +119,12 @@ class Training(Pipeline):
         default=0.4,
     )
 
+    accuracy_threshold = Parameter(
+        "accuracy-threshold",
+        help="Minimum Accuracy threshold required to register the model.",
+        default=0.5,
+    )
+
     @card
     @step
     def start(self):
@@ -131,6 +140,7 @@ class Training(Pipeline):
 
         self.mode = "production" if current.is_production else "development"
         self.logger.info("Running flow in %s mode.", self.mode)
+        self.registered = False
 
         # Load dataset directly (instead of using @dataset decorator)
         dataset_path = Path(self.dataset)
@@ -416,11 +426,7 @@ class Training(Pipeline):
             
             # Encode training labels to integers (0, 1, 2, ...)
             y_train_encoded = label_encoder.transform(train_data[col])
-            
-            # One-hot encode training labels
-            y_train_onehot = np.zeros((len(y_train_encoded), n_classes), dtype=int)
-            y_train_onehot[np.arange(len(y_train_encoded)), y_train_encoded] = 1
-            y_train_dict[col] = y_train_onehot
+            y_train_dict[col] = y_train_encoded
             
             # Handle test data
             y_test_encoded = np.zeros(len(test_data[col]), dtype=int)
@@ -428,18 +434,14 @@ class Training(Pipeline):
                 if val in unique_classes:
                     y_test_encoded[i] = label_encoder.transform([val])[0]
                 else:
-                    # Unknown class: assign to most common class
+                    # Unseen class: map to class 0 as fallback
                     y_test_encoded[i] = 0
-                    self.logger.warning(f"Unknown class {val} in test data for {col}, assigning to class 0")
             
-            # One-hot encode test labels
-            y_test_onehot = np.zeros((len(y_test_encoded), n_classes), dtype=int)
-            y_test_onehot[np.arange(len(y_test_encoded)), y_test_encoded] = 1
-            y_test_dict[col] = y_test_onehot
+            y_test_dict[col] = y_test_encoded
             
             self.logger.info(
-                f"✅ One-hot encoded {col}: {n_classes} classes, "
-                f"train shape: {y_train_onehot.shape}, test shape: {y_test_onehot.shape}"
+                f"✅ Discrete encoded {col}: {n_classes} classes, "
+                f"train shape: {y_train_encoded.shape}, test shape: {y_test_encoded.shape}"
             )
         
         return y_train_dict, y_test_dict, target_classes, n_classes_per_target
@@ -1299,9 +1301,9 @@ class Training(Pipeline):
 
             # Train model based on task type
             if self.task_type == "classifier":
-                # For classifiers, y_train is one-hot encoded, need to convert to class indices
-                y_train_classes = np.argmax(y_train, axis=1)
-                y_val_classes = np.argmax(y_val, axis=1)
+                # For classifiers, target variables are already integer class indices
+                y_train_classes = y_train
+                y_val_classes = y_val
                 
                 if sample_weight is not None:
                     model.fit(X_train, y_train_classes, sample_weight=sample_weight)
@@ -1912,8 +1914,8 @@ class Training(Pipeline):
                     # Train final model with best hyperparameters on FULL training set
                     # Handle special cases where base estimator needs separate params
                     if self.task_type == "classifier":
-                        # CLASSIFIER MODE: Convert one-hot to class indices
-                        y_train_classes = np.argmax(y_train_target_encoded, axis=1)
+                        # CLASSIFIER MODE: Target values are already class indices
+                        y_train_classes = y_train_target_encoded
                         
                         if self.model_type == "bagging":
                             from sklearn.tree import DecisionTreeClassifier
@@ -2352,17 +2354,16 @@ class Training(Pipeline):
             metrics = {}
             per_target_acc = []
             per_target_f1 = []
+            per_target_r2 = []
 
             # Evaluate each model
             for target_name, model in self.models.items():
                 if self.task_type == "classifier":
-                    # CLASSIFIER MODE: Get test labels (one-hot encoded)
-                    y_test_onehot = self.y_test_dict[target_name]
-                    y_test_classes = np.argmax(y_test_onehot, axis=1)
+                    # CLASSIFIER MODE: Get test labels (already encoded as integer indices)
+                    y_test_classes = self.y_test_dict[target_name]
                     
-                    # Predict probabilities and get class predictions
-                    y_pred_proba = model.predict_proba(self.x_test)
-                    y_pred_classes = np.argmax(y_pred_proba, axis=1)
+                    # Predict classes directly
+                    y_pred_classes = model.predict(self.x_test)
                     
                     # Calculate classification metrics
                     acc = accuracy_score(y_test_classes, y_pred_classes)
@@ -2377,6 +2378,7 @@ class Training(Pipeline):
                     
                     per_target_acc.append(acc)
                     per_target_f1.append(f1)
+                    per_target_r2.append(acc)
                     
                     # Get class labels
                     classes = self.target_classes[target_name]
@@ -2569,8 +2571,14 @@ class Training(Pipeline):
                     metrics[f"{target_name}_accuracy"] = acc
                     metrics[f"{target_name}_f1"] = f1
                     
+                    # Calculate encoded R2 for regressor
+                    from sklearn.metrics import r2_score
+                    r2 = r2_score(y_true_target_encoded, y_pred_target_encoded)
+                    metrics[f"{target_name}_r2"] = r2
+                    
                     per_target_acc.append(acc)
                     per_target_f1.append(f1)
+                    per_target_r2.append(r2)
                     
                     # ===== ENHANCED MLFLOW TRACKING: Per-class metrics and visualizations =====
                     
@@ -2682,9 +2690,7 @@ class Training(Pipeline):
             # Overall metrics
             self.test_accuracy = float(np.mean(per_target_acc))
             self.test_f1 = float(np.mean(per_target_f1))
-            
-            # For compatibility with registration logic, use accuracy as "R²"
-            self.test_r2 = self.test_accuracy
+            self.test_r2 = float(np.mean(per_target_r2))
 
             # Log all metrics to the nested run
             self.safe_log_metrics(metrics, context=f"evaluate_fold_{self.fold}_per_target")
@@ -2829,67 +2835,83 @@ class Training(Pipeline):
         # NOTE: Undercut is rule-based, NOT predicted - skip it
         targets_to_encode = ["offset", "thickness", "embrasure"]  # Exclude undercut
 
-        # Extract features
-        X = self.data[raw_feature_cols].copy()
+        if self.task_type == "classifier":
+            self.logger.info("Transforming entire dataset for final model training with ONE-HOT ENCODING (Classifier)...")
+            y_train_dict, _, target_classes, n_classes_per_target = self._one_hot_encode_targets(
+                train_data=self.data,
+                test_data=self.data, # Dummy test data
+                targets_to_encode=targets_to_encode
+            )
+            self.y_dict = y_train_dict
+            self.target_classes = target_classes
+            self.n_classes_per_target = n_classes_per_target
+            self.target_encoders = {}  # Not used for classifiers but required for artifacts
+            self.class_to_encoded = {} # Not used for classifiers but required for artifacts
+            X = self.data[raw_feature_cols].copy()
+        else:
+            self.logger.info("Transforming entire dataset for final model training with TARGET ENCODING (Regressor)...")
+            # Extract features
+            X = self.data[raw_feature_cols].copy()
 
-        # Initialize target encoders
-        self.target_encoders = {
-            "offset": OffsetTargetEncoder(),
-            "thickness": ThicknessTargetEncoder(),
-            "embrasure": EmbrasureTargetEncoder(),
-        }
-        
-        # Store original class labels and mappings
-        self.target_classes = {}
-        self.class_to_encoded = {}
-        y_dict = {}
-        
-        # Target encode each target
-        for col in targets_to_encode:
-            if col not in self.data.columns:
-                continue
+            # Initialize target encoders
+            self.target_encoders = {
+                "offset": OffsetTargetEncoder(),
+                "thickness": ThicknessTargetEncoder(),
+                "embrasure": EmbrasureTargetEncoder(),
+            }
             
-            encoder = self.target_encoders[col]
+            # Store original class labels and mappings
+            self.target_classes = {}
+            self.class_to_encoded = {}
+            y_dict = {}
             
-            # Fit and transform on full dataset
-            X_with_encoding, y_target_encoded = encoder.fit_transform(
-                X,
-                self.data[col]
-            )
-            
-            # Store target-encoded numeric values
-            y_dict[col] = y_target_encoded.values
-            
-            # Store original class labels and mapping
-            if hasattr(encoder, 'classes_'):
-                self.target_classes[col] = encoder.classes_
-            elif hasattr(encoder, 'offset_categories'):
-                self.target_classes[col] = encoder.offset_categories
-            else:
-                self.target_classes[col] = np.sort(self.data[col].unique())
-            
-            # Store class-to-encoded mapping
-            if hasattr(encoder, 'class_to_encoded'):
-                self.class_to_encoded[col] = encoder.class_to_encoded
-            else:
-                unique_classes = self.target_classes[col]
-                class_mapping = {}
-                for cls in unique_classes:
-                    mask = (self.data[col] == cls)
-                    if mask.sum() > 0:
-                        class_mapping[cls] = y_target_encoded[mask].iloc[0] if hasattr(y_target_encoded, 'iloc') else y_target_encoded[mask].values[0]
-                self.class_to_encoded[col] = class_mapping
-            
-            # Update feature set
-            X = X_with_encoding
-            
-            self.logger.info(
-                "✓ Target encoded %s: classes=%s, encoded_range=[%.6f, %.6f]",
-                col,
-                self.target_classes[col],
-                y_dict[col].min(),
-                y_dict[col].max()
-            )
+            # Target encode each target
+            for col in targets_to_encode:
+                if col not in self.data.columns:
+                    continue
+                
+                encoder = self.target_encoders[col]
+                
+                # Fit and transform on full dataset
+                X_with_encoding, y_target_encoded = encoder.fit_transform(
+                    X,
+                    self.data[col]
+                )
+                
+                # Store target-encoded numeric values
+                y_dict[col] = y_target_encoded.values
+                
+                # Store original class labels and mapping
+                if hasattr(encoder, 'classes_'):
+                    self.target_classes[col] = encoder.classes_
+                elif hasattr(encoder, 'offset_categories'):
+                    self.target_classes[col] = encoder.offset_categories
+                else:
+                    self.target_classes[col] = np.sort(self.data[col].unique())
+                
+                # Store class-to-encoded mapping
+                if hasattr(encoder, 'class_to_encoded'):
+                    self.class_to_encoded[col] = encoder.class_to_encoded
+                else:
+                    unique_classes = self.target_classes[col]
+                    class_mapping = {}
+                    for cls in unique_classes:
+                        mask = (self.data[col] == cls)
+                        if mask.sum() > 0:
+                            class_mapping[cls] = y_target_encoded[mask].iloc[0] if hasattr(y_target_encoded, 'iloc') else y_target_encoded[mask].values[0]
+                    self.class_to_encoded[col] = class_mapping
+                
+                # Update feature set
+                X = X_with_encoding
+                
+                self.logger.info(
+                    "✓ Target encoded %s: classes=%s, encoded_range=[%.6f, %.6f]",
+                    col,
+                    self.target_classes[col],
+                    y_dict[col].min(),
+                    y_dict[col].max()
+                )
+            self.y_dict = y_dict
 
         from src.common.feature_eng import apply_feature_engineering
         
@@ -2913,7 +2935,7 @@ class Training(Pipeline):
         self.logger.info("Final feature names (%d): %s", len(X_features.columns), X_features.columns.tolist())
         
         self.x = X_scaled
-        self.y_dict = y_dict  # Target-encoded numeric values (dict format)
+        # y_dict is already stored in self.y_dict in the task-specific branches above
         self.scaler = scaler
 
         self.logger.info("Transformation complete: X shape=%s", self.x.shape)
@@ -2928,32 +2950,57 @@ class Training(Pipeline):
         Supports XGBoost, RandomForest, Bagging, ExtraTrees, AdaBoost, GradientBoosting, and LightGBM."""
         import mlflow
 
-        # Import model class based on model_type
+        # Import model class based on model_type and task_type
         if self.model_type == "xgboost":
-            from xgboost import XGBRegressor
-            ModelClass = XGBRegressor
+            if self.task_type == "classifier":
+                from xgboost import XGBClassifier
+                ModelClass = XGBClassifier
+            else:
+                from xgboost import XGBRegressor
+                ModelClass = XGBRegressor
         elif self.model_type == "random_forest":
-            from sklearn.ensemble import RandomForestRegressor
-            ModelClass = RandomForestRegressor
+            if self.task_type == "classifier":
+                from sklearn.ensemble import RandomForestClassifier
+                ModelClass = RandomForestClassifier
+            else:
+                from sklearn.ensemble import RandomForestRegressor
+                ModelClass = RandomForestRegressor
         elif self.model_type == "bagging":
-            from sklearn.ensemble import BaggingRegressor
-            ModelClass = BaggingRegressor
+            if self.task_type == "classifier":
+                from sklearn.ensemble import BaggingClassifier
+                ModelClass = BaggingClassifier
+            else:
+                from sklearn.ensemble import BaggingRegressor
+                ModelClass = BaggingRegressor
         elif self.model_type == "extra_trees":
-            from sklearn.ensemble import ExtraTreesRegressor
-            ModelClass = ExtraTreesRegressor
+            if self.task_type == "classifier":
+                from sklearn.ensemble import ExtraTreesClassifier
+                ModelClass = ExtraTreesClassifier
+            else:
+                from sklearn.ensemble import ExtraTreesRegressor
+                ModelClass = ExtraTreesRegressor
         elif self.model_type == "adaboost":
-            from sklearn.ensemble import AdaBoostRegressor
-            ModelClass = AdaBoostRegressor
+            if self.task_type == "classifier":
+                from sklearn.ensemble import AdaBoostClassifier
+                ModelClass = AdaBoostClassifier
+            else:
+                from sklearn.ensemble import AdaBoostRegressor
+                ModelClass = AdaBoostRegressor
         elif self.model_type == "gradient_boosting":
-            from sklearn.ensemble import GradientBoostingRegressor
-            ModelClass = GradientBoostingRegressor
+            if self.task_type == "classifier":
+                from sklearn.ensemble import GradientBoostingClassifier
+                ModelClass = GradientBoostingClassifier
+            else:
+                from sklearn.ensemble import GradientBoostingRegressor
+                ModelClass = GradientBoostingRegressor
         elif self.model_type == "lightgbm":
             import lightgbm as lgb
-            ModelClass = lgb.LGBMRegressor
+            if self.task_type == "classifier":
+                ModelClass = lgb.LGBMClassifier
+            else:
+                ModelClass = lgb.LGBMRegressor
         else:
-            raise ValueError(f"Final training not supported for model_type='{self.model_type}'. "
-                           f"Supported: 'xgboost', 'random_forest', 'bagging', 'extra_trees', "
-                           f"'adaboost', 'gradient_boosting', 'lightgbm'.")
+            raise ValueError(f"Final training not supported for model_type='{self.model_type}'.")
 
         self.logger.info("Training final %s model on target-encoded values...", self.model_type)
 
@@ -3137,81 +3184,67 @@ class Training(Pipeline):
     @environment(vars=environment_variables)
     @step
     def register(self):
-        """Register model if R2 score meets threshold (dynamic based on best previous run)."""
+        """Register model if the primary metric meets threshold (dynamic based on best previous run)."""
         import tempfile
         import mlflow
-        import joblib
         from mlflow.tracking import MlflowClient
 
-        # Query MLflow for the best R² score from previous runs for this quadrant
         client = MlflowClient()
-        dynamic_threshold = self.r2_threshold  # Start with default threshold
-        best_previous_r2 = None  # Initialize outside try block for use later
+        best_previous_metric = None
         best_model_type = None
         
+        # Decide which metric to use for registration
+        is_clf = (self.task_type == "classifier")
+        metric_key = "cv_test_class_accuracy" if is_clf else "cv_test_encoded_r2"
+        alt_metric_key = "test_accuracy" if is_clf else "test_r2"
+        display_name = "Accuracy" if is_clf else "R²"
+        current_val = self.test_accuracy if is_clf else self.test_r2
+        default_threshold = self.accuracy_threshold if is_clf else self.r2_threshold
+
         try:
-            # Search for all experiments related to this quadrant
-            experiment_name_pattern = f"Dental_Appliance_.*_{self.quadrant}"
             experiments = client.search_experiments()
-            
-            # Search through all experiments for this quadrant
             for exp in experiments:
                 if self.quadrant in exp.name:
-                    # Search runs in this experiment
                     runs = client.search_runs(
                         experiment_ids=[exp.experiment_id],
-                        filter_string="",  # No filter, get all runs
-                        max_results=1000,
+                        filter_string=f"tags.task_type = '{self.task_type}'",
+                        max_results=100,
                         order_by=["attributes.end_time DESC"]
                     )
                     
                     for run in runs:
-                        # Get R² score from the run (could be cv_test_encoded_r2 or test_r2)
-                        r2_value = None
-                        if "cv_test_encoded_r2" in run.data.metrics:
-                            r2_value = run.data.metrics["cv_test_encoded_r2"]
-                        elif "test_r2" in run.data.metrics:
-                            r2_value = run.data.metrics["test_r2"]
+                        val = None
+                        if metric_key in run.data.metrics:
+                            val = run.data.metrics[metric_key]
+                        elif alt_metric_key in run.data.metrics:
+                            val = run.data.metrics[alt_metric_key]
                         
-                        if r2_value is not None:
-                            if best_previous_r2 is None or r2_value > best_previous_r2:
-                                best_previous_r2 = r2_value
-                                # Get model type from tags or params
-                                if "model_type" in run.data.tags:
-                                    best_model_type = run.data.tags["model_type"]
-                                elif "model-type" in run.data.params:
-                                    best_model_type = run.data.params["model-type"]
+                        if val is not None:
+                            if best_previous_metric is None or val > best_previous_metric:
+                                best_previous_metric = val
+                                best_model_type = run.data.tags.get("model_type", "unknown")
             
-            # Use the best previous R² as threshold (must beat it to register)
-            if best_previous_r2 is not None:
-                dynamic_threshold = best_previous_r2
+            if best_previous_metric is not None:
+                dynamic_threshold = best_previous_metric
                 self.logger.info(
-                    "📊 Found best previous R²: %.4f (from %s). "
-                    "Current model must exceed this to register.",
-                    best_previous_r2,
-                    best_model_type or "unknown algorithm"
+                    "📊 Found best previous %s: %.4f (from %s).",
+                    display_name, best_previous_metric, best_model_type
                 )
             else:
                 self.logger.info(
-                    "📊 No previous runs found for quadrant '%s'. Using default threshold: %.4f",
-                    self.quadrant,
-                    self.r2_threshold
+                    "📊 No previous %s runs found. Using default threshold: %.4f",
+                    display_name, default_threshold
                 )
+                dynamic_threshold = default_threshold
         except Exception as e:
-            self.logger.warning(
-                "⚠️  Could not query previous runs for dynamic threshold: %s. Using default threshold: %.4f",
-                e,
-                self.r2_threshold
-            )
-            dynamic_threshold = self.r2_threshold
+            self.logger.warning("⚠️ Could not query previous runs: %s. Using default threshold.", e)
+            dynamic_threshold = default_threshold
 
-        # Only register if current R² exceeds the best previous R² (or default threshold) OR if force_registration is True
-        if self.force_registration or self.test_r2 > dynamic_threshold:
+        # Only register if current metric exceeds threshold OR if force_registration is True
+        if self.force_registration or current_val > dynamic_threshold:
             self.registered = True
-            reason = "force-registration set to True" if self.force_registration else f"R2: {self.test_r2:.4f} > {dynamic_threshold:.4f} threshold"
-            self.logger.info(
-                f"✅ Registering model ({reason})..."
-            )
+            reason = "force-registration" if self.force_registration else f"{display_name}: {current_val:.4f} > {dynamic_threshold:.4f}"
+            self.logger.info(f"✅ Registering model ({reason})...")
 
             with (
                 mlflow.start_run(run_id=self.mlflow_run_id),
@@ -3241,8 +3274,8 @@ class Training(Pipeline):
                     str(model_path),
                 ]
 
-                # Register model with quadrant and model type in name
-                model_name = f"appliance_{self.quadrant.lower()}_{self.model_type}"
+                # Register model with quadrant, model type and task type in name
+                model_name = f"appliance_{self.quadrant.lower()}_{self.model_type}_{self.task_type}"
 
                 try:
                     # Check if registered model exists, but let mlflow.pyfunc.log_model() handle creation
@@ -3293,10 +3326,11 @@ class Training(Pipeline):
         else:
             self.registered = False
             self.logger.info(
-                "⏭️  Model R2 (%.4f) does not exceed threshold (%.4f from %s). Skipping registration.",
-                self.test_r2,
+                "⏭️  Model %s (%.4f) does not exceed threshold (%.4f from %s). Skipping registration.",
+                display_name,
+                current_val,
                 dynamic_threshold,
-                "previous best run" if best_previous_r2 is not None else "default"
+                "previous best run" if best_previous_metric is not None else "default"
             )
 
         self.next(self.end)
@@ -3357,6 +3391,17 @@ class Training(Pipeline):
         features_transformer_path = (Path(directory) / "features_transformer.joblib").as_posix()
         joblib.dump(features_transformer, features_transformer_path)
 
+        # Save metadata including task_type
+        metadata = {
+            "task_type": self.task_type,
+            "model_type": self.model_type,
+            "quadrant": self.quadrant,
+            "training_date": time.strftime("%Y-%m-%d %H:%M:%S"),
+        }
+        metadata_path = (Path(directory) / "metadata.json").as_posix()
+        with open(metadata_path, 'w') as f:
+            json.dump(metadata, f)
+
         return {
             "model": model_path,
             "scaler": scaler_path,
@@ -3364,8 +3409,7 @@ class Training(Pipeline):
             "target_encoders": encoders_path,
             "class_to_encoded": mapping_path,
             "features_transformer": features_transformer_path,
-            # Remove "model_type" - it's not a file path, just metadata
-            # The inference model doesn't need it from artifacts
+            "metadata": metadata_path,
         }
      
     def _get_model_pip_requirements(self):

@@ -162,8 +162,9 @@ class Local(Backend):
             self.database = os.getenv("MODEL_BACKEND_DATABASE", self.database)
 
         self._info(f"Backend database: {self.database}")
-        # Ensure lineage tables exist on initialization
+        # Ensure tables exist on initialization
         self._ensure_lineage_tables()
+        self._ensure_quadrant_tables()
 
     def _ensure_lineage_tables(self, connection: sqlite3.Connection | None = None) -> None:
         """Create all data lineage tables if they don't exist."""
@@ -350,6 +351,25 @@ class Local(Backend):
             if should_close and connection:
                 connection.close()
 
+    def _ensure_quadrant_tables(self, connection: sqlite3.Connection | None = None) -> None:
+        """Create all quadrant data tables if they don't exist."""
+        should_close = False
+        if connection is None:
+            connection = sqlite3.connect(self.database)
+            should_close = True
+            
+        try:
+            quadrants = [None, "MXL", "MXR", "MDR", "MDL"]
+            for quad in quadrants:
+                table_name = self._get_table_name(quad)
+                self._ensure_table_exists(connection, table_name)
+        except sqlite3.Error as e:
+            self._exception(f"Error creating quadrant tables: {e}")
+            raise
+        finally:
+            if should_close and connection:
+                connection.close()
+
     def _ensure_table_exists(self, connection: sqlite3.Connection, table_name: str) -> None:
         """Create table if it doesn't exist.
         
@@ -381,11 +401,24 @@ class Local(Backend):
             undercut_target REAL,
             thickness_target REAL,
             embrasure_target REAL,
+            confidence REAL,
             uuid TEXT
         )
         """
         connection.execute(create_table_query)
         connection.commit()
+        
+        # Check if confidence column exists, if not add it (migration)
+        cursor = connection.cursor()
+        cursor.execute(f"PRAGMA table_info({table_name})")
+        columns = [col[1] for col in cursor.fetchall()]
+        if 'confidence' not in columns:
+            try:
+                connection.execute(f"ALTER TABLE {table_name} ADD COLUMN confidence REAL")
+                connection.commit()
+                self._info(f"Added confidence column to {table_name}")
+            except sqlite3.OperationalError as e:
+                self._error(f"Failed to add confidence column to {table_name}: {e}")
 
     def load(self, limit: int = 100, quadrant: str | None = None) -> pd.DataFrame | None:
         """Load production data from a SQLite database.
@@ -417,7 +450,7 @@ class Local(Backend):
             f"lingual_undercut_mm, buccal_height_mm, buccal_contour_mm, "
             f"buccal_undercut_mm, tooth_label, tooth_number, subject_id, quadrant, "
             f"offset_pred, undercut_pred, thickness_pred, embrasure_pred, "
-            f"offset_target, undercut_target, thickness_target, embrasure_target "
+            f"offset_target, undercut_target, thickness_target, embrasure_target, confidence "
             f"FROM {table_name} ORDER BY date DESC LIMIT ?;"
         )
 
@@ -679,11 +712,14 @@ class Local(Backend):
                 data["undercut_pred"] = [item.get("undercut") if item else None for item in model_output]
                 data["thickness_pred"] = [item.get("thickness") if item else None for item in model_output]
                 data["embrasure_pred"] = [item.get("embrasure") if item else None for item in model_output]
+                # Check for confidence in prediction dictionary
+                data["confidence"] = [item.get("confidence") if item else None for item in model_output]
             else:
                 data["offset_pred"] = None
                 data["undercut_pred"] = None
                 data["thickness_pred"] = None
                 data["embrasure_pred"] = None
+                data["confidence"] = None
 
             # Initialize target columns
             data["offset_target"] = None
@@ -724,19 +760,22 @@ class Local(Backend):
             self._ensure_lineage_tables(connection)
             cursor = connection.cursor()
             for idx, (_, row) in enumerate(data.iterrows()):
-                pred_dict = model_output[idx] if model_output and idx < len(model_output) else {}
+                # Ensure pred_dict is a dictionary even if prediction failed
+                raw_pred = model_output[idx] if model_output and idx < len(model_output) else {}
+                pred_dict = raw_pred if raw_pred is not None else {}
                 prediction_uuid = row["uuid"]
                 
                 cursor.execute("""
                     INSERT INTO predictions (
                         uuid, quadrant, model_version, offset_pred, undercut_pred,
-                        thickness_pred, embrasure_pred, created_at, tooth_label, 
+                        thickness_pred, embrasure_pred, confidence_score, created_at, tooth_label, 
                         subject_id
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, (
                     prediction_uuid, quadrant, "v1.0.0",
                     pred_dict.get("offset"), pred_dict.get("undercut"),
                     pred_dict.get("thickness"), pred_dict.get("embrasure"),
+                    pred_dict.get("confidence"),
                     row["date"], row.get("tooth_label"), row.get("subject_id")
                 ))
             

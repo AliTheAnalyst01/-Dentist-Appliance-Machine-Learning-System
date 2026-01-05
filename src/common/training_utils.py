@@ -2,6 +2,8 @@
 
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use('Agg')
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
@@ -440,8 +442,8 @@ def create_comprehensive_visualizations(
             fig, ax = plt.subplots(figsize=(10, 6))
 
             targets = list(train_metrics.keys()) if train_metrics else []
-            train_r2s = [train_metrics[t].get('r2', 0) for t in targets]
-            test_r2s = [test_metrics.get(f"{t}_r2", 0) for t in targets]
+            train_r2s = [train_metrics[t].get('r2', train_metrics[t].get('accuracy', 0)) for t in targets]
+            test_r2s = [test_metrics.get(f"{t}_r2", test_metrics.get(f"{t}_accuracy", 0)) for t in targets]
 
             if train_r2s:
                 x = np.arange(len(targets))

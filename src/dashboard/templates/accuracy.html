@@ -31,13 +31,41 @@
         <a href="/database">Database Explorer</a>
 
         <div class="metric-card">
-            <h2>Per-Quadrant Accuracy</h2>
-            <p>Accuracy metrics will be displayed here once retraining is implemented.</p>
+            <h2>Average Prediction Confidence (Ensemble Agreement)</h2>
+            <div style="font-size: 3em; color: #4CAF50;">{{ (avg_confidence * 100) | round(1) }}%</div>
+            <p>Based on the agreement between models in the ensemble (XGBoost + Random Forest).</p>
         </div>
 
         <div class="metric-card">
-            <h2>Accuracy Over Time</h2>
-            <p>Charts and graphs will be displayed here.</p>
+            <h2>Model Training Metrics</h2>
+            {% if metrics %}
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: #4CAF50; color: white;">
+                        <th style="padding: 10px; text-align: left;">Date</th>
+                        <th style="padding: 10px; text-align: left;">Quadrant</th>
+                        <th style="padding: 10px; text-align: left;">Model Type</th>
+                        <th style="padding: 10px; text-align: left;">R² Score</th>
+                        <th style="padding: 10px; text-align: left;">MAE</th>
+                        <th style="padding: 10px; text-align: left;">Data Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in metrics %}
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 10px;">{{ m.training_date }}</td>
+                        <td style="padding: 10px;">{{ m.quadrant }}</td>
+                        <td style="padding: 10px;">{{ m.model_type }}</td>
+                        <td style="padding: 10px;">{{ m.r2_score | round(4) }}</td>
+                        <td style="padding: 10px;">{{ m.mae | round(4) }}</td>
+                        <td style="padding: 10px;">{{ m.training_data_count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No model metrics found in the database. Train and register models to see metrics here.</p>
+            {% endif %}
         </div>
     </div>
 </body>

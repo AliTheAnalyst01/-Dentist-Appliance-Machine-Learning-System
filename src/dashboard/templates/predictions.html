@@ -88,6 +88,7 @@
                     <th>Undercut</th>
                     <th>Thickness</th>
                     <th>Embrasure</th>
+                    <th>Confidence</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -101,6 +102,13 @@
                     <td>{{ pred.get('undercut_pred', 'N/A') }}</td>
                     <td>{{ pred.get('thickness_pred', 'N/A') }}</td>
                     <td>{{ pred.get('embrasure_pred', 'N/A') }}</td>
+                    <td>
+                        {% if pred.get('confidence') is not none %}
+                        {{ (pred.get('confidence') * 100) | round(1) }}%
+                        {% else %}
+                        N/A
+                        {% endif %}
+                    </td>
                     <td>
                         <a href="/lineage/{{ pred.get('uuid', '') }}">View Lineage</a> |
                         <a href="/feedback?prediction_uuid={{ pred.get('uuid', '') }}">Correct</a>

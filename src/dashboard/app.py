@@ -21,6 +21,7 @@ from src.common.quadrant_mapper import detect_quadrants, map_to_quadrant
 from src.inference.backend import Local
 from src.inference.feedback import FeedbackManager
 from src.common.training_utils import FeatureEngineeringTransformer
+from src.common.encoding import UndercutRuleBased
 
 # Get the directory where this file is located
 dashboard_dir = Path(__file__).parent
@@ -136,8 +137,28 @@ def lineage_view(uuid: str):
 @app.route("/accuracy")
 def accuracy_view():
     """Model accuracy dashboard."""
-    # TODO: Load accuracy metrics from model_versions table
-    return render_template("accuracy.html")
+    if backend is None:
+        return render_template("accuracy.html", metrics=[], avg_confidence=0)
+    
+    import sqlite3
+    try:
+        conn = sqlite3.connect(backend.database)
+        # Load model versions metrics
+        metrics_df = pd.read_sql_query("SELECT * FROM model_versions ORDER BY training_date DESC", conn)
+        metrics = metrics_df.to_dict(orient="records")
+        
+        # Load average confidence from data_all
+        cursor = conn.cursor()
+        cursor.execute("SELECT AVG(confidence) FROM data_all WHERE confidence IS NOT NULL")
+        avg_confidence = cursor.fetchone()[0] or 0
+        
+        conn.close()
+    except Exception as e:
+        app.logger.error(f"Error loading accuracy metrics: {e}")
+        metrics = []
+        avg_confidence = 0
+        
+    return render_template("accuracy.html", metrics=metrics, avg_confidence=avg_confidence)
 
 @app.route("/database")
 def database_view():
@@ -292,9 +313,9 @@ def api_predict():
 
 
 
-def _load_quadrant_model(quadrant: str, model_type: str = "xgboost") -> mlflow.pyfunc.PyFuncModel:
-    """Load model for a specific quadrant and model type."""
-    model_name = f"appliance_{quadrant.lower()}_{model_type}"
+def _load_quadrant_model(quadrant: str, model_type: str = "xgboost", task_type: str = "regressor") -> mlflow.pyfunc.PyFuncModel:
+    """Load model for a specific quadrant, model type, and task type."""
+    model_name = f"appliance_{quadrant.lower()}_{model_type}_{task_type}"
     model_key = f"{model_name}:latest"
     
     if model_key not in _models_cache:
@@ -323,7 +344,17 @@ def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str, model_type
         List of prediction results with ensemble predictions
     """
     if model_types is None:
-        model_types = ['xgboost', 'random_forest']
+        # Define combinations: (model, task)
+        # Total 4 models per quadrant = 16 models total across 4 quadrants
+        combinations = [
+            ('xgboost', 'regressor'),
+            ('xgboost', 'classifier'),
+            ('random_forest', 'regressor'),
+            ('random_forest', 'classifier')
+        ]
+    else:
+        # Default to regressor if not specified
+        combinations = [(mt, 'regressor') for mt in model_types]
     
     results = []
     
@@ -343,10 +374,13 @@ def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str, model_type
         model_predictions = {}
         loaded_models = []
         
-        for model_type in model_types:
+        for model_type, task_type in combinations:
             try:
-                model = _load_quadrant_model(quadrant, model_type)
+                model = _load_quadrant_model(quadrant, model_type, task_type)
                 predictions = model.predict(df_for_prediction)
+                
+                # Use a specific key in model_predictions to distinguish them
+                model_key = f"{model_type}_{task_type}"
                 
                 # Convert predictions to list of dicts
                 app.logger.info(f"Model {model_type} predicted type: {type(predictions)}")
@@ -370,9 +404,9 @@ def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str, model_type
                     if len(predictions_list) == 1:
                         predictions_list = predictions_list * len(df_for_prediction)
                 
-                model_predictions[model_type] = predictions_list
-                loaded_models.append(model_type)
-                app.logger.info(f"✓ Loaded and predicted with {model_type} for {quadrant} ({len(predictions_list)} rows)")
+                model_predictions[model_key] = predictions_list
+                loaded_models.append(model_key)
+                app.logger.info(f"✓ Loaded and predicted with {model_key} for {quadrant} ({len(predictions_list)} rows)")
                 
             except Exception as e:
                 app.logger.warning(f"Failed to load/predict {model_type} for {quadrant}: {e}")
@@ -404,17 +438,65 @@ def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str, model_type
             elif len(valid_preds) == 1:
                 ensemble_pred = valid_preds[0]
             else:
-                # Still calculate ensemble average as a convenience
+                # Weighted Consensus Accuracy (Robust Method)
                 ensemble_pred = {}
-                for key in ['offset', 'undercut', 'thickness']:
-                    values = [p[key] for p in valid_preds if key in p and p[key] is not None]
-                    if values:
-                        ensemble_pred[key] = sum(values) / len(values)
+                confidences = []
                 
-                if any('embrasure' in p for p in valid_preds):
-                    values = [p['embrasure'] for p in valid_preds if 'embrasure' in p and p['embrasure'] is not None]
-                    if values:
-                        ensemble_pred['embrasure'] = int(round(sum(values) / len(values)))
+                # We have up to 4 predictions per tooth (XGB_Reg, XGB_Clf, RF_Reg, RF_Clf)
+                
+                for key in ['offset', 'thickness', 'embrasure']:
+                    # Get all predictions for this specific design parameter
+                    values = [p[key] for p in valid_preds if key in p and p[key] is not None]
+                    if not values: continue
+
+                    # 1. Calculate the final decision (Winning value)
+                    if key == 'embrasure':
+                        # For categorical, use the most frequent (mode) or rounded mean
+                        final_val = int(round(sum(values) / len(values)))
+                        ensemble_pred[key] = final_val
+                        
+                        # Categorical Agreement: ratio of models that agree with winner
+                        agreement = sum(1 for v in values if int(round(v)) == final_val) / len(values)
+                        confidences.append(agreement)
+                    else:
+                        # For numerical, use a weighted average
+                        final_val = sum(values) / len(values)
+                        ensemble_pred[key] = final_val
+                        
+                        # Numerical Consistency: Standard Deviation relative to total range
+                        if len(values) > 1:
+                            # How much do they disagree?
+                            std = np.std(values)
+                            # Normalize error: For offset (0.01-0.07 range is 0.06)
+                            # We use a penalty factor based on the spread
+                            penalty = std / (abs(final_val) + 0.01)
+                            reliability = max(0, min(1, 1 - (penalty * 2))) # Sensitive penalty
+                            confidences.append(reliability)
+                        else:
+                            confidences.append(0.85) # Single model baseline
+
+                # 2. Cross-Method Validation (Classifier vs Regressor Agreement)
+                # Check if the Classifiers and Regressors are pointing to different clusters
+                reg_vals = [p['offset'] for mt, p in individual_predictions.items() if 'regressor' in mt and 'offset' in p]
+                clf_vals = [p['offset'] for mt, p in individual_predictions.items() if 'classifier' in mt and 'offset' in p]
+                
+                if reg_vals and clf_vals:
+                    reg_mean = sum(reg_vals) / len(reg_vals)
+                    clf_mean = sum(clf_vals) / len(clf_vals)
+                    # If they disagree on the main category, slash confidence
+                    if abs(reg_mean - clf_mean) > 0.015:
+                        confidences.append(0.5) # Heavy penalty for cross-method conflict
+                
+                # Final Consensus Confidence Score
+                if confidences:
+                    # We use a non-linear average (penalize low individual scores more heavily)
+                    # This ensures that if ONE parameter is very uncertain, the whole score drops.
+                    ensemble_pred['confidence'] = float(np.min(confidences) * 0.4 + np.mean(confidences) * 0.6)
+                else:
+                    ensemble_pred['confidence'] = 0.0
+
+                # Always calculate Undercut from the final Offset consensus
+                ensemble_pred['undercut'] = float(UndercutRuleBased.predict(ensemble_pred.get('offset', 0.04)))
             
             result = {
                 "input": input_row,
@@ -557,14 +639,13 @@ def api_upload_csv():
         start_time = time.time()
         all_results = []
         
-        # Use ensemble of XGBoost and Random Forest by default
-        model_types = ['xgboost', 'random_forest']
-        app.logger.info(f"Using ensemble of models: {model_types}")
+        # Use full ensemble (XGBoost + Random Forest, both Regressors and Classifiers)
+        app.logger.info("Using full ensemble of models (Regressors + Classifiers)")
         
         with ThreadPoolExecutor(max_workers=4) as executor:
             futures = {}
             for quadrant, df_q in df_by_quadrant.items():
-                future = executor.submit(_process_quadrant_batch, df_q, quadrant, model_types)
+                future = executor.submit(_process_quadrant_batch, df_q, quadrant, None)
                 futures[future] = quadrant
             
             for future in as_completed(futures):
@@ -629,7 +710,7 @@ def api_upload_csv():
             "quadrant_results": quadrant_results,
             "processing_time_seconds": round(processing_time, 2),
             "ensemble": True,
-            "models_used": model_types
+            "models_used": ["xgboost_regressor", "xgboost_classifier", "random_forest_regressor", "random_forest_classifier"]
         })
         
     except Exception as e:

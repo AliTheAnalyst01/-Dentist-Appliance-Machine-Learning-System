@@ -76,6 +76,13 @@ class Model(mlflow.pyfunc.PythonModel):
         self._initialize_backend()
         self._load_artifacts(context)
         
+        # Initialize task type from metadata
+        self.task_type = "regressor"
+        if hasattr(self, 'metadata'):
+            self.task_type = self.metadata.get('task_type', 'regressor')
+        
+        self.logger.info("Loaded model task type: %s", self.task_type)
+        
         # Initialize encoders from loaded artifacts if available
         if hasattr(self, 'target_encoders'):
             self.embrasure_encoder = self.target_encoders.get('embrasure')
@@ -232,34 +239,57 @@ class Model(mlflow.pyfunc.PythonModel):
             if output.ndim == 1:
                 output = output.reshape(1, -1)
             
+            # Default categories if artifacts missing
             offset_categories = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07]
+            if hasattr(self, 'target_classes') and 'offset' in self.target_classes:
+                offset_categories = self.target_classes['offset']
             
             for i in range(n_samples):
                 # Extract predictions
-                offset_pred = float(output[i, 0])
-                embrasure_pred_encoded = float(output[i, 1])
-                thickness_pred_encoded = float(output[i, 2])
+                # For classifiers, these are class indices (indices into target_classes)
+                # For regressors, these are continuous values (target-encoded)
+                offset_val = float(output[i, 0])
+                embrasure_val = float(output[i, 1])
+                thickness_val = float(output[i, 2])
                 
-                # Round offset to nearest category
-                offset_pred_rounded = min(offset_categories, key=lambda x: abs(x - offset_pred))
+                if self.task_type == "classifier":
+                    # CLASSIFIER: Map indices to labels
+                    # Offset
+                    idx = int(offset_val + 0.5)
+                    idx = max(0, min(len(offset_categories) - 1, idx))
+                    offset_pred = float(offset_categories[idx])
+                    
+                    # Embrasure
+                    emb_idx = int(embrasure_val + 0.5)
+                    emb_classes = self.target_classes.get('embrasure', [1, 2, 3, 4])
+                    emb_idx = max(0, min(len(emb_classes) - 1, emb_idx))
+                    embrasure_pred = int(emb_classes[emb_idx])
+                    
+                    # Thickness
+                    thk_idx = int(thickness_val + 0.5)
+                    thk_classes = self.target_classes.get('thickness', [1.0, 1.1])
+                    thk_idx = max(0, min(len(thk_classes) - 1, thk_idx))
+                    thickness_pred = float(thk_classes[thk_idx])
+                else:
+                    # REGRESSOR: Use decoding/rounding
+                    # Round offset to nearest category
+                    offset_pred = min(offset_categories, key=lambda x: abs(x - offset_val))
+                    
+                    # Decode embrasure (target encoded back to class)
+                    emb_val = int(embrasure_val + 0.5)
+                    emb_val = max(0, min(3, emb_val))
+                    embrasure_pred = self.embrasure_encoder.label_encoder.inverse_transform([emb_val])[0]
+                    
+                    # Decode thickness (target encoded back to class)
+                    thk_val = int(thickness_val + 0.5)
+                    thk_val = max(0, min(1, thk_val))
+                    thickness_pred = self.thickness_encoder.label_encoder.inverse_transform([thk_val])[0]
                 
-                # Decode embrasure (target encoded back to class)
-                # Clip to valid range (0-3 for 4 classes)
-                emb_val = int(embrasure_pred_encoded + 0.5)
-                emb_val = max(0, min(3, emb_val))
-                embrasure_pred = self.embrasure_encoder.label_encoder.inverse_transform([emb_val])[0]
-                
-                # Decode thickness (target encoded back to class)
-                # Clip to valid range (0-1 for 2 classes)
-                thk_val = int(thickness_pred_encoded + 0.5)
-                thk_val = max(0, min(1, thk_val))
-                thickness_pred = self.thickness_encoder.label_encoder.inverse_transform([thk_val])[0]
-                
-                # Calculate undercut using rule-based approach
-                undercut_pred = UndercutRuleBased.predict(offset_pred_rounded)
+                # Calculate undercut using rule-based approach (shared)
+                undercut_pred = UndercutRuleBased.predict(offset_pred)
                 
                 prediction_dict = {
-                    "offset": offset_pred_rounded,
+                    "offset": offset_pred,
                     "undercut": float(undercut_pred),
                     "thickness": float(thickness_pred),
                     "embrasure": int(embrasure_pred),
@@ -338,13 +368,27 @@ class Model(mlflow.pyfunc.PythonModel):
             context.artifacts["features_transformer"],
         )
         
-        # Load target encoders
         if "target_encoders" in context.artifacts:
             self.target_encoders = joblib.load(
                 context.artifacts["target_encoders"],
             )
         else:
             self.logger.warning("target_encoders artifact not found in context.")
+
+        # Load target classes
+        if "target_classes" in context.artifacts:
+            self.target_classes = joblib.load(
+                context.artifacts["target_classes"],
+            )
+        else:
+            self.logger.warning("target_classes artifact not found in context.")
+
+        # Load metadata
+        if "metadata" in context.artifacts:
+            with open(context.artifacts["metadata"], 'r') as f:
+                self.metadata = json.load(f)
+        else:
+            self.logger.warning("metadata artifact not found in context.")
 
         # Load the trained model. This could be a scikit-learn model, XGBoost, or any
         # other model that implements the predict() method.
