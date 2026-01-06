@@ -22,6 +22,9 @@ from src.inference.backend import Local
 from src.inference.feedback import FeedbackManager
 from src.common.training_utils import FeatureEngineeringTransformer
 from src.common.encoding import UndercutRuleBased
+from src.common.quadrant_consistency import enforce_quadrant_consistency
+
+
 
 # Get the directory where this file is located
 dashboard_dir = Path(__file__).parent
@@ -314,20 +317,19 @@ def api_predict():
 
 
 def _load_quadrant_model(quadrant: str, model_type: str = "xgboost", task_type: str = "regressor") -> mlflow.pyfunc.PyFuncModel:
-    """Load model for a specific quadrant, model type, and task type."""
-    model_name = f"appliance_{quadrant.lower()}_{model_type}_{task_type}"
-    model_key = f"{model_name}:latest"
+    """Load model for a specific quadrant, model type, and task type.
     
-    if model_key not in _models_cache:
-        app.logger.info(f"Loading model: {model_name}")
-        try:
-            model = mlflow.pyfunc.load_model(f"models:/{model_name}/latest")
-            _models_cache[model_key] = model
-        except Exception as e:
-            app.logger.error(f"Failed to load model {model_name}: {e}")
-            raise
-    else:
-        model = _models_cache[model_key]
+    NO CACHING - Always loads fresh model from MLflow to prevent stale predictions.
+    """
+    model_name = f"appliance_{quadrant.lower()}_{model_type}_{task_type}"
+    
+    # ALWAYS load fresh model (no caching)
+    app.logger.info(f"Loading model: {model_name} (no cache)")
+    try:
+        model = mlflow.pyfunc.load_model(f"models:/{model_name}/latest")
+    except Exception as e:
+        app.logger.error(f"Failed to load model {model_name}: {e}")
+        raise
     
     return model
 
@@ -356,7 +358,7 @@ def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str) -> list[di
     model_types = ['xgboost', 'random_forest']
     
     # Try to find an umpire model
-    umpire_types = ['bagging', 'extra_trees', 'gradient_boosting']
+    umpire_types = ['random_forest', 'xgboost']
     umpire_type = None
     
     results = []
@@ -377,9 +379,20 @@ def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str) -> list[di
         m1 = _load_quadrant_model(quadrant, 'xgboost', 'regressor')
         m2 = _load_quadrant_model(quadrant, 'random_forest', 'regressor')
         
-        # Get predictions
-        p1_all = m1.predict(df_for_prediction) # List of dicts
-        p2_all = m2.predict(df_for_prediction) # List of dicts
+        # Get predictions with safety checks
+        try:
+            p1_all = m1.predict(df_for_prediction) # List of dicts
+            if p1_all is None: p1_all = []
+        except Exception as e:
+            app.logger.error(f"Model 1 prediction failed: {e}")
+            p1_all = []
+            
+        try:
+            p2_all = m2.predict(df_for_prediction) # List of dicts
+            if p2_all is None: p2_all = []
+        except Exception as e:
+            app.logger.error(f"Model 2 prediction failed: {e}")
+            p2_all = []
         
         # Determine Umpire model if needed
         m3 = None
@@ -408,9 +421,11 @@ def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str) -> list[di
         
         for i in range(len(input_records)):
             input_row = input_records[i]
-            p1 = p1_all[i]
-            p2 = p2_all[i]
-            p3 = p3_all[i] if p3_all else None
+            
+            # Safe access to predictions
+            p1 = p1_all[i] if i < len(p1_all) else {}
+            p2 = p2_all[i] if i < len(p2_all) else {}
+            p3 = p3_all[i] if p3_all and i < len(p3_all) else None
             
             o1 = p1.get('offset', 0)
             o2 = p2.get('offset', 0)
@@ -449,9 +464,9 @@ def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str) -> list[di
                 "input": input_row,
                 "prediction": ensemble_pred,
                 "individual_predictions": {
-                    "xgboost": p1,
-                    "random_forest": p2,
-                    "umpire": p3
+                    "xgboost": p1 if p1 else None,
+                    "random_forest": p2 if p2 else None,
+                    "umpire": p3 if p3 else None
                 },
                 "conflict": has_conflict,
                 "decision_method": decision_method,
@@ -468,7 +483,10 @@ def _process_quadrant_batch(df_quadrant: pd.DataFrame, quadrant: str) -> list[di
                 "quadrant": quadrant,
                 "error": str(e)
             })
-            
+    
+    # Enforce quadrant consistency: all teeth in quadrant should have same target values
+    results = enforce_quadrant_consistency(results, quadrant)
+    
     return results
 
 
@@ -678,4 +696,5 @@ def api_upload_csv():
 if __name__ == "__main__":
     # Disable reloader to prevent "TypeError: stat: path should be string... not MockDbutils"
     # This error occurs when Werkzeug scanner encounters a mocked object in sys.modules
-    app.run(host="0.0.0.0", port=5001, debug=True, use_reloader=False)
+    port = int(os.getenv("DASHBOARD_PORT", 5001))
+    app.run(host="0.0.0.0", port=port, debug=True, use_reloader=False)

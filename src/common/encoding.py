@@ -531,8 +531,20 @@ class UndercutRuleBased:
     
     @classmethod
     def predict(cls, offset: float | np.ndarray) -> float | np.ndarray:
-        """Predict undercut from offset using rules."""
+        """Predict undercut from offset using rules.
+        
+        Handles both integer (1-7) and float (0.01-0.07) offset formats.
+        """
+        def _get_single_undercut(o):
+            val = float(o)
+            # If it's in 1-7 range, convert to 0.01-0.07 for lookup
+            if 1 <= val <= 7:
+                val = val / 100.0
+            # Round to 2 decimal places to ensure match
+            val = round(val, 2)
+            return cls.OFFSET_TO_UNDERCUT.get(val, 26.0)
+
         if isinstance(offset, np.ndarray):
-            return np.array([cls.OFFSET_TO_UNDERCUT.get(float(o), 26.0) for o in offset])
+            return np.array([_get_single_undercut(o) for o in offset])
         else:
-            return cls.OFFSET_TO_UNDERCUT.get(float(offset), 26.0)
+            return _get_single_undercut(offset)

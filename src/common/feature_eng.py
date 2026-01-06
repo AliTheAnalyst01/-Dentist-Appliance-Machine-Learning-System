@@ -13,15 +13,12 @@ def apply_feature_engineering(df: pd.DataFrame) -> pd.DataFrame:
     """
     Feature engineering wrapper.
     
-    IMPORTANT: The final model was trained on specific snake_case columns.
-    This function ensures that the dataframe has the correct column names
-    and does not introduce unexpected columns that would break the scaler
-    or model.
+    Creates the SAME engineered features that target encoders create during training.
+    This ensures training/inference consistency.
     """
     df = df.copy()
 
     # Required columns for the model
-    # These match raw_feature_cols in src/pipelines/training.py
     required_cols = [
         "global_height_mm",
         "lingual_height_mm",
@@ -49,44 +46,59 @@ def apply_feature_engineering(df: pd.DataFrame) -> pd.DataFrame:
     # Ensure all required columns exist
     for col in required_cols:
         if col not in df.columns:
-            pass
-
-    # Whitelist of allowed features (Raw + All potential Engineered features)
-    # This must include ALL columns that ANY encoder might add, otherwise they'll be dropped
-    # before reaching the scaler/model.
-    allowed_features = required_cols + [
-        # Embrasure features
-        'embrasure_global_height', 'embrasure_lingual_height', 'embrasure_buccal_height',
-        'embrasure_lingual_contour', 'embrasure_buccal_contour', 'embrasure_height_diff',
-        'embrasure_avg_height', 'embrasure_contour_diff',
-        # Thickness features
-        'thickness_lingual_undercut', 'thickness_buccal_undercut', 'thickness_max_undercut',
-        'thickness_avg_undercut', 'thickness_undercut_diff', 'thickness_abs_lingual_undercut',
-        'thickness_abs_buccal_undercut', 'thickness_global_height', 'thickness_avg_height',
-        'thickness_has_positive_undercut', 'thickness_undercut_severity'
-    ]
+            raise ValueError(f"Missing required column: {col}")
     
-    # 1. Standard technical cleanup (Drop IDs and anything else)
-    # We drop EVERYTHING that is not in our allowed_features whitelist
-    cols_to_keep = [c for c in df.columns if c in allowed_features]
-    df = df[cols_to_keep]
+    # Keep only the required raw columns initially
+    df = df[required_cols].copy()
     
-    # 2. Additional safety: drop any residual target encoded columns
-    # (specifically 'offset_target_encoded' which is technically in allowed_features prefix)
-    drop_patterns = ['_target_encoded']
-    for pattern in drop_patterns:
-        cols_to_drop = [c for c in df.columns if pattern in c]
-        if cols_to_drop:
-            df = df.drop(columns=cols_to_drop)
-
-    # ENFORCE ORDER: The scaler requires columns to be in the exact order as training
-    # 1. Required raw columns (in specific order)
-    # 2. Any additional columns (e.g. generated features) preserved in their current order
+    # ============================================================
+    # CREATE EMBRASURE FEATURES (matching EmbrasureTargetEncoder)
+    # ============================================================
+    df['embrasure_global_height'] = df['global_height_mm']
+    df['embrasure_lingual_height'] = df['lingual_height_mm']
+    df['embrasure_buccal_height'] = df['buccal_height_mm']
+    df['embrasure_lingual_contour'] = df['lingual_contour_mm']
+    df['embrasure_buccal_contour'] = df['buccal_contour_mm']
+    df['embrasure_height_diff'] = df['lingual_height_mm'] - df['buccal_height_mm']
+    df['embrasure_avg_height'] = (df['lingual_height_mm'] + df['buccal_height_mm']) / 2
+    df['embrasure_contour_diff'] = df['lingual_contour_mm'] - df['buccal_contour_mm']
     
-    ordered_required = [c for c in required_cols if c in df.columns]
-    other_cols = [c for c in df.columns if c not in ordered_required]
+    # ============================================================
+    # CREATE THICKNESS FEATURES (matching ThicknessTargetEncoder)
+    # ============================================================
+    df['thickness_lingual_undercut'] = df['lingual_undercut_mm']
+    df['thickness_buccal_undercut'] = df['buccal_undercut_mm']
+    df['thickness_max_undercut'] = df[['lingual_undercut_mm', 'buccal_undercut_mm']].max(axis=1)
+    df['thickness_avg_undercut'] = (df['lingual_undercut_mm'] + df['buccal_undercut_mm']) / 2
+    df['thickness_undercut_diff'] = df['lingual_undercut_mm'] - df['buccal_undercut_mm']
+    df['thickness_abs_lingual_undercut'] = df['lingual_undercut_mm'].abs()
+    df['thickness_abs_buccal_undercut'] = df['buccal_undercut_mm'].abs()
+    df['thickness_global_height'] = df['global_height_mm']
+    df['thickness_avg_height'] = (df['lingual_height_mm'] + df['buccal_height_mm']) / 2
+    df['thickness_has_positive_undercut'] = (
+        (df['lingual_undercut_mm'] > 0) | (df['buccal_undercut_mm'] > 0)
+    ).astype(int)
+    df['thickness_undercut_severity'] = (
+        df[['lingual_undercut_mm', 'buccal_undercut_mm']].max(axis=1).clip(lower=0)
+    )
     
-    # Apply order
-    final_order = ordered_required + other_cols
+    # ============================================================
+    # ENFORCE COLUMN ORDER: Raw features first, then engineered
+    # ============================================================
+    # This order must match what the scaler expects
+    final_columns = (
+        required_cols +  # 7 core features
+        [  # 8 embrasure features
+            'embrasure_global_height', 'embrasure_lingual_height', 'embrasure_buccal_height',
+            'embrasure_lingual_contour', 'embrasure_buccal_contour', 'embrasure_height_diff',
+            'embrasure_avg_height', 'embrasure_contour_diff'
+        ] +
+        [  # 11 thickness features
+            'thickness_lingual_undercut', 'thickness_buccal_undercut', 'thickness_max_undercut',
+            'thickness_avg_undercut', 'thickness_undercut_diff', 'thickness_abs_lingual_undercut',
+            'thickness_abs_buccal_undercut', 'thickness_global_height', 'thickness_avg_height',
+            'thickness_has_positive_undercut', 'thickness_undercut_severity'
+        ]
+    )
     
-    return df[final_order]
+    return df[final_columns]

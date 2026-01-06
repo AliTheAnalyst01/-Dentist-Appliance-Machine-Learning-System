@@ -348,6 +348,50 @@ class FeatureEngineeringTransformer:
         """Fit and transform."""
         return self.fit(X, y).transform(X)
 
+    def get_feature_names_out(self, input_features=None):
+        """Get output feature names for transformation.
+        
+        Returns the list of features that are guaranteed to be in the output
+        of apply_feature_engineering, which includes:
+        - 7 core measurement features
+        - 8 embrasure engineered features
+        - 11 thickness engineered features
+        Total: 26 features
+        """
+        return [
+            # 7 core features
+            "global_height_mm",
+            "lingual_height_mm",
+            "buccal_height_mm",
+            "lingual_contour_mm",
+            "buccal_contour_mm",
+            "lingual_undercut_mm",
+            "buccal_undercut_mm",
+            # 8 embrasure features
+            'embrasure_global_height',
+            'embrasure_lingual_height',
+            'embrasure_buccal_height',
+            'embrasure_lingual_contour',
+            'embrasure_buccal_contour',
+            'embrasure_height_diff',
+            'embrasure_avg_height',
+            'embrasure_contour_diff',
+            # 11 thickness features
+            'thickness_lingual_undercut',
+            'thickness_buccal_undercut',
+            'thickness_max_undercut',
+            'thickness_avg_undercut',
+            'thickness_undercut_diff',
+            'thickness_abs_lingual_undercut',
+            'thickness_abs_buccal_undercut',
+            'thickness_global_height',
+            'thickness_avg_height',
+            'thickness_has_positive_undercut',
+            'thickness_undercut_severity',
+        ]
+
+
+
 
 def create_comprehensive_visualizations(
     models=None,

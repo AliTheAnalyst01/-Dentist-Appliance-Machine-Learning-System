@@ -28,6 +28,8 @@ from src.common.training_utils import (
     create_comprehensive_visualizations,
     improved_stratified_split,
 )  # Training utilities are defined in `src/common/training_utils.py`
+from src.common.feature_eng import apply_feature_engineering
+
 
 from metaflow import (
     Parameter,
@@ -41,6 +43,61 @@ from src.common.pipeline import Pipeline
 
 environment_variables = {
     "KERAS_BACKEND": os.getenv("KERAS_BACKEND", "tensorflow"),
+}
+
+
+# Best hyperparameters - UPDATED to allow models to learn patterns
+# Previous max_depth=4 was too shallow, causing models to predict constants
+BEST_PARAMS = {
+    "xgboost": {
+        "n_estimators": 200,        # Increased from 100
+        "max_depth": 10,            # Increased from 4 to learn complex patterns
+        "learning_rate": 0.05,      # Reduced for better generalization
+        "random_state": 42
+    },
+    "random_forest": {
+        "n_estimators": 200,        # Increased from 100
+        "max_depth": 15,            # Increased from 4 to learn complex patterns
+        "min_samples_split": 5,
+        "min_samples_leaf": 2,
+        "random_state": 42
+    },
+    "gradient_boosting": {
+        "n_estimators": 150,        # Increased from 100
+        "max_depth": 8,             # Increased from 4
+        "learning_rate": 0.05,      # Reduced for better generalization
+        "random_state": 42
+    },
+    # Keep others as fallback
+    "bagging": {
+        "n_estimators": 150,        # Increased from 100
+        "max_samples": 0.8, 
+        "max_features": 0.8,
+        "bootstrap": True,
+        "random_state": 42
+    },
+    "extra_trees": {
+         "n_estimators": 150,       # Increased from 100
+         "max_depth": 12,           # Increased from 10
+         "min_samples_split": 5,
+         "min_samples_leaf": 2,
+         "max_features": 'sqrt',
+         "random_state": 42
+    },
+    "adaboost": {
+        "n_estimators": 150,        # Increased from 100
+        "learning_rate": 0.05,      # Reduced for stability
+        "loss": 'linear',
+        "random_state": 42
+    },
+    "lightgbm": {
+        "n_estimators": 200,        # Increased from 100
+        "max_depth": 12,            # Increased from 6
+        "learning_rate": 0.05,      # Reduced for better generalization
+        "num_leaves": 63,           # Increased from 31
+        "random_state": 42,
+        "verbose": -1
+    }
 }
 
 
@@ -487,20 +544,18 @@ class Training(Pipeline):
         test_data = test_data.dropna(subset=target_cols)
 
         # ============================================================
-        # STEP 2: EXTRACT RAW FEATURES
+        # STEP 2: FEATURE ENGINEERING
         # ============================================================
-        raw_feature_cols = [
-            "global_height_mm",
-            "lingual_height_mm",
-            "buccal_height_mm",
-            "lingual_contour_mm",
-            "buccal_contour_mm",
-            "lingual_undercut_mm",
-            "buccal_undercut_mm",
-        ]
-
-        X_train = train_data[raw_feature_cols].copy()
-        X_test = test_data[raw_feature_cols].copy()
+        self.logger.info("Applying feature engineering (26 features)...")
+        # Apply engineering to get full feature set (7 raw + 19 engineered = 26)
+        # Note: apply_feature_engineering handles column standardization internally
+        train_data_eng = apply_feature_engineering(train_data)
+        test_data_eng = apply_feature_engineering(test_data)
+        
+        # Extract features (now including engineered ones)
+        # We start with all columns from the engineered dataframe
+        X_train = train_data_eng.copy()
+        X_test = test_data_eng.copy()
 
         # ============================================================
         # STEP 3: ENCODE TARGETS (Classifier: one-hot, Regressor: target encoding)
@@ -635,6 +690,20 @@ class Training(Pipeline):
         id_cols = ['subject_id', 'tooth_label', 'tooth']
         X_train_features = X_train_features.drop(columns=id_cols, errors='ignore')
         X_test_features = X_test_features.drop(columns=id_cols, errors='ignore')
+
+        # CRITICAL: Dynamically select all numeric features (should be 26)
+        # We do NOT restrict to raw_feature_cols anymore, as we want the full engineered set.
+        # Ideally, we should double check we have 26 columns.
+        
+        if len(X_train_features.columns) != 26:
+            self.logger.warning(
+                "⚠️  Expected 26 features, but found %d. Columns: %s",
+                len(X_train_features.columns),
+                X_train_features.columns.tolist()
+            )
+        else:
+            self.logger.info("✅ Verified 26 input features for scaling")
+
         
         # Scale features
         scaler = StandardScaler()
@@ -2068,91 +2137,34 @@ class Training(Pipeline):
                         model = ModelClass(**filtered_params)
                     else:
                         self.logger.info(f"⚠️  Using hardcoded fallback parameters for {target_name}")
-                        # Create model with fixed hyperparameters based on model_type
-                        if self.model_type == "xgboost":
-                            model = ModelClass(
-                                n_estimators=300,
-                                max_depth=4,
-                                learning_rate=0.08,
-                                min_child_weight=5,
-                                subsample=0.8,
-                                colsample_bytree=0.8,
-                                reg_alpha=0.5,
-                                reg_lambda=1.5,
-                                gamma=0.05,
-                                random_state=42,
-                                n_jobs=-1,
-                            )
-                        elif self.model_type == "random_forest":
-                            model = ModelClass(
-                                n_estimators=100,
-                                max_depth=10,
-                                min_samples_split=5,
-                                min_samples_leaf=2,
-                                max_features='sqrt',
-                                bootstrap=True,
-                                random_state=42,
-                                n_jobs=-1,
-                            )
-                        elif self.model_type == "bagging":
-                            from sklearn.tree import DecisionTreeRegressor
-                            # Reduced max_depth and added regularization to prevent overfitting
-                            base_estimator = DecisionTreeRegressor(
-                                max_depth=4,  # Reduced from 10 to 4
-                                min_samples_split=10,  # Added regularization
-                                min_samples_leaf=4,  # Added regularization
-                                max_features='sqrt',  # Added regularization
-                                random_state=42
-                            )
-                            model = ModelClass(
-                                estimator=base_estimator,
-                                n_estimators=100,
-                                max_samples=0.8,  # Reduced from 1.0 to 0.8 for more diversity
-                                max_features=0.8,  # Reduced from 1.0 to 0.8 for more diversity
-                                bootstrap=True,
-                                random_state=42,
-                                n_jobs=-1,
-                            )
-                        elif self.model_type == "extra_trees":
-                            model = ModelClass(
-                                n_estimators=100,
-                                max_depth=10,
-                                min_samples_split=5,
-                                min_samples_leaf=2,
-                                max_features='sqrt',
-                                random_state=42,
-                                n_jobs=-1,
-                            )
-                        elif self.model_type == "adaboost":
-                            from sklearn.tree import DecisionTreeRegressor
-                            base_estimator = DecisionTreeRegressor(max_depth=3, random_state=42)
-                            model = ModelClass(
-                                estimator=base_estimator,
-                                n_estimators=100,
-                                learning_rate=0.1,
-                                loss='linear',
-                                random_state=42,
-                            )
-                        elif self.model_type == "gradient_boosting":
-                            model = ModelClass(
-                                n_estimators=100,
-                                max_depth=3,
-                                learning_rate=0.1,
-                                min_samples_split=2,
-                                min_samples_leaf=1,
-                                subsample=1.0,
-                                random_state=42,
-                            )
-                        elif self.model_type == "lightgbm":
-                            model = ModelClass(
-                                n_estimators=100,
-                                max_depth=6,
-                                learning_rate=0.1,
-                                num_leaves=31,
-                                random_state=42,
-                                n_jobs=-1,
-                                verbose=-1,
-                            )
+                        # Create model with fixed hyperparameters based on BEST_PARAMS
+                        if self.model_type in BEST_PARAMS:
+                            params = BEST_PARAMS[self.model_type].copy()
+                            
+                            # Handle special nested estimators if needed (bagging/adaboost)
+                            if self.model_type == "bagging":
+                                from sklearn.tree import DecisionTreeRegressor
+                                base_estimator = DecisionTreeRegressor(
+                                    max_depth=4, 
+                                    min_samples_split=10,
+                                    min_samples_leaf=4,
+                                    max_features='sqrt',
+                                    random_state=42
+                                )
+                                params['estimator'] = base_estimator
+                                # Remove keys that might be in BEST_PARAMS but not accepted by constructor if any
+                                # (Clean up for Bagging specific if needed, but dict above is clean)
+                                
+                            elif self.model_type == "adaboost":
+                                from sklearn.tree import DecisionTreeRegressor
+                                base_estimator = DecisionTreeRegressor(max_depth=3, random_state=42)
+                                params['estimator'] = base_estimator
+
+                            model = ModelClass(**params)
+                            
+                            # Set n_jobs if applicable
+                            if hasattr(model, 'n_jobs'):
+                                model.n_jobs = -1
                         else:
                             self.logger.warning(f"⚠️  No fixed parameters for {self.model_type}, using defaults")
                             model = ModelClass(random_state=42)
@@ -2916,11 +2928,11 @@ class Training(Pipeline):
         from src.common.feature_eng import apply_feature_engineering
         
         # apply_feature_engineering handles column standardization, 
-        # dropping IDs, and WHITELISTING approved features.
+        # dropping IDs, and creating engineered features.
         # This ensures training and inference always match.
         X_features = apply_feature_engineering(X)
         
-        # Scale features
+        # Scale ALL features (7 core + 19 engineered = 26 total)
         scaler = StandardScaler()
         X_scaled = scaler.fit_transform(X_features)
         
@@ -3049,7 +3061,32 @@ class Training(Pipeline):
                     continue
                 else:
                     # Tree-based models
-                    if self.model_type == "xgboost":
+                    # Use BEST_PARAMS for final model training as well
+                    if self.model_type in BEST_PARAMS:
+                        params = BEST_PARAMS[self.model_type].copy()
+                        
+                        # Handle special nested estimators if needed
+                        if self.model_type == "bagging":
+                            from sklearn.tree import DecisionTreeRegressor
+                            base_estimator = DecisionTreeRegressor(
+                                max_depth=4,
+                                random_state=42
+                            )
+                            params['estimator'] = base_estimator
+                        elif self.model_type == "adaboost":
+                            from sklearn.tree import DecisionTreeRegressor
+                            base_estimator = DecisionTreeRegressor(
+                                max_depth=3,
+                                random_state=42
+                            )
+                            params['estimator'] = base_estimator
+                            
+                        base_reg = ModelClass(**params)
+                        
+                        # Set n_jobs if applicable
+                        if hasattr(base_reg, 'n_jobs'):
+                            base_reg.n_jobs = -1
+                    elif self.model_type == "xgboost":
                         base_reg = ModelClass(
                             n_estimators=self.n_estimators,
                             max_depth=self.max_depth,
@@ -3057,73 +3094,11 @@ class Training(Pipeline):
                             random_state=42,
                             n_jobs=-1,
                         )
-                    elif self.model_type == "random_forest":
-                        base_reg = ModelClass(
-                            n_estimators=self.n_estimators,
-                            max_depth=self.max_depth,
-                            min_samples_split=5,
-                            min_samples_leaf=2,
-                            max_features='sqrt',
-                            random_state=42,
-                            n_jobs=-1,
-                        )
-                    elif self.model_type == "bagging":
-                        from sklearn.tree import DecisionTreeRegressor
-                        base_estimator = DecisionTreeRegressor(
-                            max_depth=self.max_depth if hasattr(self, 'max_depth') else 10,
-                            random_state=42,
-                        )
-                        base_reg = ModelClass(
-                            estimator=base_estimator,
-                            n_estimators=self.n_estimators if hasattr(self, 'n_estimators') else 100,
-                            max_samples=1.0,
-                            max_features=1.0,
-                            bootstrap=True,
-                            random_state=42,
-                            n_jobs=-1,
-                        )
-                    elif self.model_type == "extra_trees":
+                    elif self.model_type in ["random_forest", "bagging", "extra_trees", "adaboost", "gradient_boosting", "lightgbm"]:
+                        # Fallback for known types that happened to be missing from BEST_PARAMS
                         base_reg = ModelClass(
                             n_estimators=self.n_estimators if hasattr(self, 'n_estimators') else 100,
-                            max_depth=self.max_depth if hasattr(self, 'max_depth') else None,
-                            min_samples_split=5,
-                            min_samples_leaf=2,
-                            max_features='sqrt',
-                            random_state=42,
-                            n_jobs=-1,
-                        )
-                    elif self.model_type == "adaboost":
-                        from sklearn.tree import DecisionTreeRegressor
-                        base_estimator = DecisionTreeRegressor(
-                            max_depth=3,
-                            random_state=42,
-                        )
-                        base_reg = ModelClass(
-                            estimator=base_estimator,
-                            n_estimators=self.n_estimators if hasattr(self, 'n_estimators') else 100,
-                            learning_rate=self.learning_rate if hasattr(self, 'learning_rate') else 0.1,
-                            loss='linear',
-                            random_state=42,
-                        )
-                    elif self.model_type == "gradient_boosting":
-                        base_reg = ModelClass(
-                            n_estimators=self.n_estimators if hasattr(self, 'n_estimators') else 100,
-                            max_depth=self.max_depth if hasattr(self, 'max_depth') else 3,
-                            learning_rate=self.learning_rate if hasattr(self, 'learning_rate') else 0.1,
-                            min_samples_split=2,
-                            min_samples_leaf=1,
-                            subsample=1.0,
-                            random_state=42,
-                        )
-                    elif self.model_type == "lightgbm":
-                        base_reg = ModelClass(
-                            n_estimators=self.n_estimators if hasattr(self, 'n_estimators') else 100,
-                            max_depth=self.max_depth if hasattr(self, 'max_depth') else 6,
-                            learning_rate=self.learning_rate if hasattr(self, 'learning_rate') else 0.1,
-                            num_leaves=31,
-                            random_state=42,
-                            n_jobs=-1,
-                            verbose=-1,
+                            random_state=42
                         )
                     else:
                         raise ValueError(f"Unsupported model_type '{self.model_type}' for final training")

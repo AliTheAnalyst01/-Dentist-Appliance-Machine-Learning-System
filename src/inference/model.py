@@ -85,11 +85,12 @@ class Model(mlflow.pyfunc.PythonModel):
         
         # Initialize encoders from loaded artifacts if available
         if hasattr(self, 'target_encoders'):
+            self.offset_encoder = self.target_encoders.get('offset')
             self.embrasure_encoder = self.target_encoders.get('embrasure')
             self.thickness_encoder = self.target_encoders.get('thickness')
-            # Offset encoder might be needed too strictly speaking but process_output doesn't use it for decoding classes directly (it uses rounding)
         else:
             self.logger.warning("Target encoders not found in artifacts, initializing empty ones (inference may fail).")
+            self.offset_encoder = OffsetTargetEncoder()
             self.embrasure_encoder = EmbrasureTargetEncoder()
             self.thickness_encoder = ThicknessTargetEncoder()
         
@@ -199,22 +200,43 @@ class Model(mlflow.pyfunc.PythonModel):
 
             # 4. Adaptive Filtering: Ensure only features expected by the transformer are passed
             # This handles cases where different models (XGBoost vs RF) were trained with different feature sets
+            expected_features = None
             if hasattr(self.features_transformer, 'get_feature_names_out'):
                 with suppress(Exception):
                     expected_features = self.features_transformer.get_feature_names_out()
-                    # Filter payload to only include these features
-                    payload = payload[[c for c in expected_features if c in payload.columns]]
-            elif hasattr(self.features_transformer, 'feature_names_in_'):
-                expected_features = self.features_transformer.feature_names_in_
+            
+            # Fallback for expected_features: check feature_names_in_
+            if expected_features is None:
+                if hasattr(self.features_transformer, 'feature_names_in_'):
+                    expected_features = self.features_transformer.feature_names_in_
+                elif hasattr(self.features_transformer, 'steps'):
+                    # Search through pipeline steps for feature_names_in_ or similar
+                    for _, step in self.features_transformer.steps:
+                        if hasattr(step, 'feature_names_in_'):
+                            expected_features = step.feature_names_in_
+                            break
+
+            if expected_features is not None:
                 payload = payload[[c for c in expected_features if c in payload.columns]]
 
             # 5. Final transformation (Scaling) via the pipeline
             result = self.features_transformer.transform(payload)
             
             # 6. Return as DataFrame to preserve feature names for downstream models
-            if hasattr(self.features_transformer, 'get_feature_names_out'):
-                feature_names = self.features_transformer.get_feature_names_out()
+            try:
+                if hasattr(self.features_transformer, 'get_feature_names_out'):
+                    feature_names = self.features_transformer.get_feature_names_out()
+                elif expected_features is not None:
+                    feature_names = expected_features
+                else:
+                    # Generic names if all else fails
+                    feature_names = [f"f{i}" for i in range(result.shape[1])]
+                
                 result = pd.DataFrame(result, columns=feature_names)
+            except Exception:
+                # If DataFrame conversion fails, return as-is (numpy array)
+                # Downstream components should handle both
+                self.logger.warning("Could not convert transform result to DataFrame with names.")
         except Exception:
             self.logger.exception("There was an error processing the payload.")
             return None
@@ -276,19 +298,15 @@ class Model(mlflow.pyfunc.PythonModel):
                     thk_idx = max(0, min(len(thk_classes) - 1, thk_idx))
                     thickness_pred = float(thk_classes[thk_idx])
                 else:
-                    # REGRESSOR: Use decoding/rounding
-                    # Round offset to nearest category
-                    offset_pred = min(offset_categories, key=lambda x: abs(x - offset_val))
+                    # REGRESSOR: Use decoding via the encoders' inverse_transform
+                    # Decode offset
+                    offset_pred = self.offset_encoder.inverse_transform([offset_val])[0]
                     
-                    # Decode embrasure (target encoded back to class)
-                    emb_val = int(embrasure_val + 0.5)
-                    emb_val = max(0, min(3, emb_val))
-                    embrasure_pred = self.embrasure_encoder.label_encoder.inverse_transform([emb_val])[0]
+                    # Decode embrasure
+                    embrasure_pred = self.embrasure_encoder.inverse_transform([embrasure_val])[0]
                     
-                    # Decode thickness (target encoded back to class)
-                    thk_val = int(thickness_val + 0.5)
-                    thk_val = max(0, min(1, thk_val))
-                    thickness_pred = self.thickness_encoder.label_encoder.inverse_transform([thk_val])[0]
+                    # Decode thickness
+                    thickness_pred = self.thickness_encoder.inverse_transform([thickness_val])[0]
                 
                 # Calculate undercut using rule-based approach (shared)
                 undercut_pred = UndercutRuleBased.predict(offset_pred)

@@ -251,6 +251,12 @@
                 resultDiv.style.display = 'block';
 
                 if (result.success) {
+                    // Helper to safely format numbers
+                    const safeFixed = (val, dec = 3) => {
+                        if (val === undefined || val === null || isNaN(val)) return 'N/A';
+                        return typeof val === 'number' ? val.toFixed(dec) : val;
+                    };
+
                     resultDiv.className = 'result success';
                     resultDiv.innerHTML = `
                         <h3>✅ Processing Complete!</h3>
@@ -271,37 +277,43 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    ${result.results.map(r => `
+                                    ${result.results.map(r => {
+                        const pXgb = r.individual_predictions?.xgboost;
+                        const pRf = r.individual_predictions?.random_forest;
+                        const pEns = r.prediction;
+
+                        return `
                                         <tr style="border-bottom: 1px solid #eee; ${r.conflict ? 'background-color: #fff4f4;' : ''}">
-                                            <td style="padding: 10px;">${r.input.tooth_label}</td>
+                                            <td style="padding: 10px;">${r.input?.tooth_label || 'N/A'}</td>
                                             <td style="padding: 10px; font-size: 0.85em;">
-                                                ${r.individual_predictions?.xgboost ?
-                            `O:${r.individual_predictions.xgboost.offset.toFixed(3)}<br>
-                                                     U:${r.individual_predictions.xgboost.undercut.toFixed(3)}<br>
-                                                     T:${r.individual_predictions.xgboost.thickness.toFixed(1)}<br>
-                                                     E:${r.individual_predictions.xgboost.embrasure}` : 'N/A'}
+                                                ${pXgb ?
+                                `O:${safeFixed(pXgb.offset)}<br>
+                                                     U:${safeFixed(pXgb.undercut)}<br>
+                                                     T:${safeFixed(pXgb.thickness, 1)}<br>
+                                                     E:${pXgb.embrasure || 'N/A'}` : 'N/A'}
                                             </td>
                                             <td style="padding: 10px; font-size: 0.85em;">
-                                                ${r.individual_predictions?.random_forest ?
-                            `O:${r.individual_predictions.random_forest.offset.toFixed(3)}<br>
-                                                     U:${r.individual_predictions.random_forest.undercut.toFixed(3)}<br>
-                                                     T:${r.individual_predictions.random_forest.thickness.toFixed(1)}<br>
-                                                     E:${r.individual_predictions.random_forest.embrasure}` : 'N/A'}
+                                                ${pRf ?
+                                `O:${safeFixed(pRf.offset)}<br>
+                                                     U:${safeFixed(pRf.undercut)}<br>
+                                                     T:${safeFixed(pRf.thickness, 1)}<br>
+                                                     E:${pRf.embrasure || 'N/A'}` : 'N/A'}
                                             </td>
                                             <td style="padding: 10px; font-size: 0.85em;">
                                                 ${r.conflict ?
-                            `<span style="color: #dc3545; font-weight: bold;">Conflict</span><br><small>${r.decision_method}</small>` :
-                            '<span style="color: #28a745;">Agreement</span>'}
+                                `<span style="color: #dc3545; font-weight: bold;">Conflict</span><br><small>${r.decision_method}</small>` :
+                                '<span style="color: #28a745;">Agreement</span>'}
                                             </td>
                                             <td style="padding: 10px; font-size: 0.85em; font-weight: bold;">
-                                                ${r.prediction ?
-                            `O:${r.prediction.offset.toFixed(3)}<br>
-                                                     U:${r.prediction.undercut.toFixed(3)}<br>
-                                                     T:${r.prediction.thickness.toFixed(1)}<br>
-                                                     E:${r.prediction.embrasure}` : 'Error'}
+                                                ${pEns ?
+                                `O:${safeFixed(pEns.offset)}<br>
+                                                     U:${safeFixed(pEns.undercut)}<br>
+                                                     T:${safeFixed(pEns.thickness, 1)}<br>
+                                                     E:${pEns.embrasure || 'N/A'}` : 'N/A'}
                                             </td>
                                         </tr>
-                                    `).join('')}
+                                    `;
+                    }).join('')}
                                 </tbody>
                             </table>
                             <p style="font-size: 0.8em; color: #666; margin-top: 5px;">O: Offset, U: Undercut, T: Thickness, E: Embrasure</p>
